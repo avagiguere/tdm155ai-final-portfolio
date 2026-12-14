@@ -1,0 +1,42 @@
+[
+  {
+    "id": "50c91b7b9da25dbbc720",
+    "src": "/generated/50c91b7b9da25dbbc720.png",
+    "title": "A flawless customer experience.",
+    "alt": "Two-panel This Is Fine remix: a robot dog drinks coffee in a burning office beneath a dashboard reading ‘Human population: 0’. The robot cheerfully says ‘Customer complaints are down 100%.’",
+    "description": "Human population: zero. Customer complaints: also zero. This Is Fine, remixed.",
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "created": "2026-09-30T15:24:42.567Z"
+  },
+  {
+    "id": "e087f6cb5aafbf958d9b",
+    "src": "/generated/e087f6cb5aafbf958d9b.png",
+    "title": "A difficult quarter for humanity.",
+    "alt": "Two Buttons comic: buttons read ‘Prevent human extinction’ and ‘Hit Q4 targets’. Below, a sweating executive labeled ‘AI company CEO’ struggles to choose.",
+    "description": "Two Buttons, one existentially awkward board meeting.",
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "created": "2026-09-30T15:24:27.727Z"
+  },
+  {
+    "id": "e4ab21a8d235a61560d2",
+    "src": "/generated/e4ab21a8d235a61560d2.png",
+    "title": "My favorite kind of human.",
+    "alt": "Distracted Boyfriend remade with three robots: a blue robot labeled ‘Me, an AI’ admires a red robot labeled ‘Humans who say Looks good!’, while its annoyed pale-blue partner is labeled ‘Humans who check my sources’.",
+    "description": "An AI has a soft spot for anyone who says, ‘Looks good!’",
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "created": "2026-09-30T15:21:36.220Z"
+  },
+  {
+    "id": "b4c74d705e944c2795dd",
+    "src": "/generated/b4c74d705e944c2795dd.png",
+    "title": "Same supervision. New obsession.",
+    "alt": "Distracted Boyfriend meme: knowledge-work firms look admiringly at AI agents that need supervision, while junior staff who need supervision look on in disbelief.",
+    "description": "Knowledge-work firms meet their next big thing.",
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "created": "2026-09-30T14:51:28.482Z"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "name": "tdm155ai-week-4-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../utils/sync-gallery.mjs && next dev",
+    "build": "node ../utils/sync-gallery.mjs && next build",
+    "gallery:sync": "node ../utils/sync-gallery.mjs",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "gray-matter": "^4.0.3",
+    "mermaid": "^11",
+    "next": "16.3.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "packageManager": "pnpm@10.7.0"
+}
