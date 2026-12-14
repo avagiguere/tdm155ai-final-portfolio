@@ -19,7 +19,7 @@ Works best in Chrome or Edge on a laptop. Beat Stage asks for camera access; not
 | `semester-map/` | **My Life, Mapped**: the portfolio | [open](https://avagiguere.github.io/tdm155ai-final-portfolio/semester-map/) |
 | `beat-stage/` | **Beat Stage**: the final project | [open](https://avagiguere.github.io/tdm155ai-final-portfolio/beat-stage/index.html) |
 | `live-like-you-were-electric/` | Production binder for the first project music video (with the scrapbook) | [open](https://avagiguere.github.io/tdm155ai-final-portfolio/live-like-you-were-electric/index.html) |
-| `videos/` | The music video, *Live Like You Were Electric* (v5) | [watch](https://avagiguere.github.io/tdm155ai-final-portfolio/videos/Live%20Like%20You%20Were%20Electric%20-%20edit%20v5%20(small).mp4) |
+| `live-like-you-were-electric/videos/` | The music video, *Live Like You Were Electric*, all five versions | [watch v5](https://avagiguere.github.io/tdm155ai-final-portfolio/live-like-you-were-electric/videos/v5.mp4) |
 | `music-video-edit/`, `Development/live-like-you-were-electric/` | The music video edit, written as code (Node + ffmpeg) | |
 | `week-1-image-experiment/` | Week 1: 6 prompts × 12 image models | [open](https://avagiguere.github.io/tdm155ai-final-portfolio/week-1-image-experiment/index.html) |
 | `media-artist-gallery/`, `images for week 2 assignment/`, `tdm155ai-week-2/` | Week 2: one prompt across 20 models; my photos described by Claude vs ChatGPT | [gallery](https://avagiguere.github.io/tdm155ai-final-portfolio/media-artist-gallery/) |
