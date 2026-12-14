@@ -1,0 +1,25 @@
+/* /trumpet */
+.tp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.tp-bar select { max-width: 220px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--hover); color: var(--ink); font: inherit; }
+.tp-check { display: inline-flex; align-items: center; gap: 6px; }
+.tp-btn { padding: 9px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--hover); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.tp-btn.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.tp-btn.is-on { border-color: #ffd166; color: #ffd166; }
+.tp-overlay { position: absolute; inset: auto 50% 50% auto; transform: translate(50%, 50%); padding: 14px 24px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+.tp-note { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--wash); text-align: center; }
+.tp-note.is-playing { border-color: #ffd166; }
+.tp-note-name { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+.tp-note.is-playing .tp-note-name { color: #ffd166; }
+.tp-note-sub { color: var(--muted); font-size: 13px; }
+
+.tp-valves { display: inline-flex; gap: calc(var(--size) / 4); }
+.tp-valve { display: inline-flex; align-items: center; justify-content: center; width: var(--size); height: var(--size); border: 2px solid var(--muted); border-radius: 50%; color: var(--muted); font-size: calc(var(--size) * .42); font-weight: 700; }
+.tp-valve.is-down { border-color: #7fc787; background: #7fc787; color: #0b0c0b; }
+
+.tp-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.tp-chart li { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 5px; }
+.tp-chart li b { min-width: 32px; }
+.tp-chart li small { color: var(--muted); font-size: 11px; }
+.tp-chart li.is-now { background: rgba(255, 209, 102, .18); }
+.tp-chart .tp-valve { font-size: 0; border-width: 1.5px; }
