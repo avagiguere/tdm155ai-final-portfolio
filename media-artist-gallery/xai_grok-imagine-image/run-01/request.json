@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:26:57.057Z",
+  "provider": "fal",
+  "model": "xai/grok-imagine-image",
+  "url": "https://queue.fal.run/xai/grok-imagine-image",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

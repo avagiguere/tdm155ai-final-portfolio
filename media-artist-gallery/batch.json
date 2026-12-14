@@ -1,0 +1,189 @@
+{
+  "prompt": "media artist",
+  "provider": "fal",
+  "models": [
+    "fal-ai/flux/schnell",
+    "fal-ai/nano-banana-2",
+    "openai/gpt-image-2",
+    "fal-ai/nano-banana-pro",
+    "fal-ai/flux/dev",
+    "openai/gpt-image-2.5/sunburst/text-to-image",
+    "fal-ai/flux-2-pro",
+    "openai/gpt-image-2.5/flare/text-to-image",
+    "fal-ai/nano-banana",
+    "fal-ai/flux-pro/v1.1",
+    "bytedance/seedream/v5/pro/text-to-image",
+    "fal-ai/flux-pro/v1.1-ultra",
+    "google/nano-banana-2-lite",
+    "fal-ai/flux-2/klein/9b",
+    "fal-ai/z-image/turbo",
+    "fal-ai/flux-lora",
+    "fal-ai/bytedance/seedream/v4.5/text-to-image",
+    "fal-ai/bytedance/seedream/v4/text-to-image",
+    "fal-ai/flux-2",
+    "xai/grok-imagine-image"
+  ],
+  "n": 1,
+  "created": "2026-09-16T18:27:13.639Z",
+  "results": [
+    {
+      "model": "bytedance/seedream/v5/pro/text-to-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "bytedance_seedream_v5_pro_text-to-image\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_bytedance_seedream_v4.5_text-to-image\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/bytedance/seedream/v4/text-to-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_bytedance_seedream_v4_text-to-image\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-2",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-2\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-2-pro",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-2-pro\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-2/klein/9b",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-2_klein_9b\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-lora",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-lora\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-pro/v1.1",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-pro_v1.1\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux-pro/v1.1-ultra",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux-pro_v1.1-ultra\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux/dev",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux_dev\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/flux/schnell",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_flux_schnell\\run-01\\image-01.jpg"
+      ]
+    },
+    {
+      "model": "fal-ai/nano-banana",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_nano-banana\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "fal-ai/nano-banana-2",
+      "run": 1,
+      "status": "failed",
+      "images": [],
+      "error": "fal request 01a0ab77-48ca-7b92-a735-8d9184b65096; receipt: C:\\Users\\avagi\\OneDrive\\tdm155ai - ava giguere\\media-artist-gallery\\fal-ai_nano-banana-2\\run-01\\fal-request.json"
+    },
+    {
+      "model": "fal-ai/nano-banana-pro",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_nano-banana-pro\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "fal-ai/z-image/turbo",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "fal-ai_z-image_turbo\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "google/nano-banana-2-lite",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "google_nano-banana-2-lite\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "openai/gpt-image-2",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "openai_gpt-image-2\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "openai/gpt-image-2.5/flare/text-to-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "openai_gpt-image-2.5_flare_text-to-image\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "openai/gpt-image-2.5/sunburst/text-to-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "openai_gpt-image-2.5_sunburst_text-to-image\\run-01\\image-01.png"
+      ]
+    },
+    {
+      "model": "xai/grok-imagine-image",
+      "run": 1,
+      "status": "ok",
+      "images": [
+        "xai_grok-imagine-image\\run-01\\image-01.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:26:33.882Z",
+  "provider": "fal",
+  "model": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+  "url": "https://queue.fal.run/fal-ai/bytedance/seedream/v4.5/text-to-image",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

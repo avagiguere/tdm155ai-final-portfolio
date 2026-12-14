@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:26:26.588Z",
+  "provider": "fal",
+  "model": "fal-ai/flux-2/klein/9b",
+  "url": "https://queue.fal.run/fal-ai/flux-2/klein/9b",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

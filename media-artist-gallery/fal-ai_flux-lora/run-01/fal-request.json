@@ -1,0 +1,12 @@
+{
+  "status": "IN_QUEUE",
+  "request_id": "01a0ab78-6e1f-74c3-b5ec-973014011378",
+  "response_url": "https://queue.fal.run/fal-ai/flux-lora/requests/01a0ab78-6e1f-74c3-b5ec-973014011378",
+  "status_url": "https://queue.fal.run/fal-ai/flux-lora/requests/01a0ab78-6e1f-74c3-b5ec-973014011378/status",
+  "cancel_url": "https://queue.fal.run/fal-ai/flux-lora/requests/01a0ab78-6e1f-74c3-b5ec-973014011378/cancel",
+  "logs": null,
+  "metrics": {},
+  "queue_position": 0,
+  "kind": "image",
+  "model": "fal-ai/flux-lora"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:26:29.283Z",
+  "provider": "fal",
+  "model": "fal-ai/z-image/turbo",
+  "url": "https://queue.fal.run/fal-ai/z-image/turbo",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

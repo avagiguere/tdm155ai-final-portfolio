@@ -1,0 +1,12 @@
+{
+  "status": "IN_QUEUE",
+  "request_id": "01a0ab77-9260-77b2-9cd0-29993c9d0d94",
+  "response_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a0ab77-9260-77b2-9cd0-29993c9d0d94",
+  "status_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a0ab77-9260-77b2-9cd0-29993c9d0d94/status",
+  "cancel_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a0ab77-9260-77b2-9cd0-29993c9d0d94/cancel",
+  "logs": null,
+  "metrics": {},
+  "queue_position": 0,
+  "kind": "image",
+  "model": "openai/gpt-image-2.5/flare/text-to-image"
+}

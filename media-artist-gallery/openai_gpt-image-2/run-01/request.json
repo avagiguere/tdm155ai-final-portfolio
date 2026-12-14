@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:25:16.706Z",
+  "provider": "fal",
+  "model": "openai/gpt-image-2",
+  "url": "https://queue.fal.run/openai/gpt-image-2",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

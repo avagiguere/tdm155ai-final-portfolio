@@ -1,0 +1,12 @@
+{
+  "status": "IN_QUEUE",
+  "request_id": "01a0ab78-486f-7cf1-9ba7-b16279698602",
+  "response_url": "https://queue.fal.run/google/nano-banana-2-lite/requests/01a0ab78-486f-7cf1-9ba7-b16279698602",
+  "status_url": "https://queue.fal.run/google/nano-banana-2-lite/requests/01a0ab78-486f-7cf1-9ba7-b16279698602/status",
+  "cancel_url": "https://queue.fal.run/google/nano-banana-2-lite/requests/01a0ab78-486f-7cf1-9ba7-b16279698602/cancel",
+  "logs": null,
+  "metrics": {},
+  "queue_position": 0,
+  "kind": "image",
+  "model": "google/nano-banana-2-lite"
+}

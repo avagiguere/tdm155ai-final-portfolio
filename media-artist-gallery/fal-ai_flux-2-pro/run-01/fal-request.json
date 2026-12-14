@@ -1,0 +1,12 @@
+{
+  "status": "IN_QUEUE",
+  "request_id": "01a0ab77-72b8-7853-b6c2-d752e24e0bbb",
+  "response_url": "https://queue.fal.run/fal-ai/flux-2-pro/requests/01a0ab77-72b8-7853-b6c2-d752e24e0bbb",
+  "status_url": "https://queue.fal.run/fal-ai/flux-2-pro/requests/01a0ab77-72b8-7853-b6c2-d752e24e0bbb/status",
+  "cancel_url": "https://queue.fal.run/fal-ai/flux-2-pro/requests/01a0ab77-72b8-7853-b6c2-d752e24e0bbb/cancel",
+  "logs": null,
+  "metrics": {},
+  "queue_position": 0,
+  "kind": "image",
+  "model": "fal-ai/flux-2-pro"
+}

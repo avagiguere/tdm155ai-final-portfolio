@@ -1,0 +1,12 @@
+{
+  "status": "IN_QUEUE",
+  "request_id": "01a0ab77-48d6-7201-aa10-fdf45c2e5b79",
+  "response_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a0ab77-48d6-7201-aa10-fdf45c2e5b79",
+  "status_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a0ab77-48d6-7201-aa10-fdf45c2e5b79/status",
+  "cancel_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a0ab77-48d6-7201-aa10-fdf45c2e5b79/cancel",
+  "logs": null,
+  "metrics": {},
+  "queue_position": 0,
+  "kind": "image",
+  "model": "fal-ai/nano-banana-pro"
+}

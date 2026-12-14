@@ -1,0 +1,11 @@
+{
+  "kind": "image",
+  "created": "2026-09-16T18:25:16.670Z",
+  "provider": "fal",
+  "model": "fal-ai/flux/schnell",
+  "url": "https://queue.fal.run/fal-ai/flux/schnell",
+  "body": {
+    "prompt": "media artist"
+  },
+  "references": []
+}

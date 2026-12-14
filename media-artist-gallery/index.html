@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Artist — 20 fal Models</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f6f6f7; --border:#e2e2e5; --ink:#17171a;
+    --muted:#6b6b73; --accent:#3b5bdb; --shadow:0 1px 3px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f0f11; --panel:#17171a; --border:#2a2a30; --ink:#ececf0;
+      --muted:#9a9aa4; --accent:#8da2fb; --shadow:0 1px 3px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 16px 64px;background:var(--bg);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;}
+  .wrap{max-width:1400px;margin:0 auto}
+  header{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
+  .prompt{display:inline-block;background:var(--panel);border:1px solid var(--border);
+    border-radius:6px;padding:3px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+  .meta{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .controls{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=search]{flex:1 1 240px;min-width:0;padding:8px 12px;border:1px solid var(--border);
+    border-radius:6px;background:var(--panel);color:var(--ink);font-size:14px}
+  input[type=search]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .count{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+  figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .thumb{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--border);
+    cursor:zoom-in;border:0;padding:0}
+  figcaption{padding:11px 13px;border-top:1px solid var(--border)}
+  .id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink);
+    word-break:break-all;line-height:1.35}
+  .name{font-size:13px;color:var(--muted);margin-top:3px}
+  .specs{margin-top:7px;font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+  .specs span{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px}
+  .rank{float:right;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+  dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+  dialog::backdrop{background:rgba(0,0,0,.85)}
+  dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:8px}
+  dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:13px;
+    font-family:ui-monospace,Menlo,Consolas,monospace}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:13px}
+  .empty{grid-column:1/-1;color:var(--muted);padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Media Artist</h1>
+    <p style="margin:0">Same prompt — <span class="prompt">media artist</span> — across 20 fal text-to-image models.</p>
+    <p class="meta">Provider: fal · 20 of 20 models returned an image · Generated 9/16/2026, 2:27:13 PM · Listed in fal's own catalogue order</p>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Filter by model id or name…" autocomplete="off">
+      <span class="count" id="count"></span>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <figure data-search="fal-ai/flux/schnell flux.1 [schnell]">
+      <button class="thumb-btn" data-full="fal-ai_flux_schnell/run-01/image-01.jpg" data-id="fal-ai/flux/schnell" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux_schnell/run-01/image-01.jpg" alt="FLUX.1 [schnell] rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#1</span>
+        <div class="id">fal-ai/flux/schnell</div>
+        <div class="name">FLUX.1 [schnell]</div>
+        <div class="specs"><span>JPG</span><span>1024x768</span><span>320 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/nano-banana-2 nano banana 2">
+      <button class="thumb-btn" data-full="fal-ai_nano-banana-2/run-03/image-01.png" data-id="fal-ai/nano-banana-2" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_nano-banana-2/run-03/image-01.png" alt="Nano Banana 2 rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#2</span>
+        <div class="id">fal-ai/nano-banana-2</div>
+        <div class="name">Nano Banana 2</div>
+        <div class="specs"><span>PNG</span><span>1408x768</span><span>1948 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="openai/gpt-image-2 gpt image 2 api">
+      <button class="thumb-btn" data-full="openai_gpt-image-2/run-01/image-01.png" data-id="openai/gpt-image-2" style="border:0;padding:0;background:none">
+        <img class="thumb" src="openai_gpt-image-2/run-01/image-01.png" alt="GPT Image 2 API rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#3</span>
+        <div class="id">openai/gpt-image-2</div>
+        <div class="name">GPT Image 2 API</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>1213 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/nano-banana-pro nano banana pro">
+      <button class="thumb-btn" data-full="fal-ai_nano-banana-pro/run-01/image-01.png" data-id="fal-ai/nano-banana-pro" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_nano-banana-pro/run-01/image-01.png" alt="Nano Banana Pro rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#4</span>
+        <div class="id">fal-ai/nano-banana-pro</div>
+        <div class="name">Nano Banana Pro</div>
+        <div class="specs"><span>PNG</span><span>1024x1024</span><span>1726 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux/dev flux.1 [dev]">
+      <button class="thumb-btn" data-full="fal-ai_flux_dev/run-01/image-01.jpg" data-id="fal-ai/flux/dev" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux_dev/run-01/image-01.jpg" alt="FLUX.1 [dev] rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#5</span>
+        <div class="id">fal-ai/flux/dev</div>
+        <div class="name">FLUX.1 [dev]</div>
+        <div class="specs"><span>JPG</span><span>1024x768</span><span>704 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="openai/gpt-image-2.5/sunburst/text-to-image gpt image 2.5 sunburst text to image">
+      <button class="thumb-btn" data-full="openai_gpt-image-2.5_sunburst_text-to-image/run-01/image-01.png" data-id="openai/gpt-image-2.5/sunburst/text-to-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="openai_gpt-image-2.5_sunburst_text-to-image/run-01/image-01.png" alt="GPT Image 2.5 Sunburst Text to Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#6</span>
+        <div class="id">openai/gpt-image-2.5/sunburst/text-to-image</div>
+        <div class="name">GPT Image 2.5 Sunburst Text to Image</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>1139 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-2-pro flux 2 pro">
+      <button class="thumb-btn" data-full="fal-ai_flux-2-pro/run-01/image-01.jpg" data-id="fal-ai/flux-2-pro" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-2-pro/run-01/image-01.jpg" alt="Flux 2 Pro rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#7</span>
+        <div class="id">fal-ai/flux-2-pro</div>
+        <div class="name">Flux 2 Pro</div>
+        <div class="specs"><span>JPG</span><span>1024x768</span><span>338 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="openai/gpt-image-2.5/flare/text-to-image gpt image 2.5 flare text to image">
+      <button class="thumb-btn" data-full="openai_gpt-image-2.5_flare_text-to-image/run-01/image-01.png" data-id="openai/gpt-image-2.5/flare/text-to-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="openai_gpt-image-2.5_flare_text-to-image/run-01/image-01.png" alt="GPT Image 2.5 Flare Text to Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#8</span>
+        <div class="id">openai/gpt-image-2.5/flare/text-to-image</div>
+        <div class="name">GPT Image 2.5 Flare Text to Image</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>1249 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/nano-banana nano banana">
+      <button class="thumb-btn" data-full="fal-ai_nano-banana/run-01/image-01.png" data-id="fal-ai/nano-banana" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_nano-banana/run-01/image-01.png" alt="Nano Banana rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#9</span>
+        <div class="id">fal-ai/nano-banana</div>
+        <div class="name">Nano Banana</div>
+        <div class="specs"><span>PNG</span><span>1024x1024</span><span>1625 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-pro/v1.1 flux1.1 [pro]">
+      <button class="thumb-btn" data-full="fal-ai_flux-pro_v1.1/run-01/image-01.jpg" data-id="fal-ai/flux-pro/v1.1" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-pro_v1.1/run-01/image-01.jpg" alt="FLUX1.1 [pro] rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#10</span>
+        <div class="id">fal-ai/flux-pro/v1.1</div>
+        <div class="name">FLUX1.1 [pro]</div>
+        <div class="specs"><span>JPG</span><span>1024x768</span><span>331 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="bytedance/seedream/v5/pro/text-to-image seedream 5.0 pro text to image">
+      <button class="thumb-btn" data-full="bytedance_seedream_v5_pro_text-to-image/run-01/image-01.jpg" data-id="bytedance/seedream/v5/pro/text-to-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="bytedance_seedream_v5_pro_text-to-image/run-01/image-01.jpg" alt="Seedream 5.0 Pro Text to Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#11</span>
+        <div class="id">bytedance/seedream/v5/pro/text-to-image</div>
+        <div class="name">Seedream 5.0 Pro Text to Image</div>
+        <div class="specs"><span>JPG</span><span>1664x2496</span><span>481 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-pro/v1.1-ultra flux1.1 [pro] ultra">
+      <button class="thumb-btn" data-full="fal-ai_flux-pro_v1.1-ultra/run-01/image-01.jpg" data-id="fal-ai/flux-pro/v1.1-ultra" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-pro_v1.1-ultra/run-01/image-01.jpg" alt="FLUX1.1 [pro] ultra rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#12</span>
+        <div class="id">fal-ai/flux-pro/v1.1-ultra</div>
+        <div class="name">FLUX1.1 [pro] ultra</div>
+        <div class="specs"><span>JPG</span><span>2752x1536</span><span>1403 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="google/nano-banana-2-lite nano banana 2 lite">
+      <button class="thumb-btn" data-full="google_nano-banana-2-lite/run-01/image-01.png" data-id="google/nano-banana-2-lite" style="border:0;padding:0;background:none">
+        <img class="thumb" src="google_nano-banana-2-lite/run-01/image-01.png" alt="Nano Banana 2 Lite rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#13</span>
+        <div class="id">google/nano-banana-2-lite</div>
+        <div class="name">Nano Banana 2 Lite</div>
+        <div class="specs"><span>PNG</span><span>1408x768</span><span>1169 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-2/klein/9b flux.2 [klein] 9b">
+      <button class="thumb-btn" data-full="fal-ai_flux-2_klein_9b/run-01/image-01.png" data-id="fal-ai/flux-2/klein/9b" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-2_klein_9b/run-01/image-01.png" alt="FLUX.2 [klein] 9B rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#14</span>
+        <div class="id">fal-ai/flux-2/klein/9b</div>
+        <div class="name">FLUX.2 [klein] 9B</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>961 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/z-image/turbo z image turbo">
+      <button class="thumb-btn" data-full="fal-ai_z-image_turbo/run-01/image-01.png" data-id="fal-ai/z-image/turbo" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_z-image_turbo/run-01/image-01.png" alt="Z Image Turbo rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#15</span>
+        <div class="id">fal-ai/z-image/turbo</div>
+        <div class="name">Z Image Turbo</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>1019 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-lora flux.1 [dev] with loras">
+      <button class="thumb-btn" data-full="fal-ai_flux-lora/run-01/image-01.jpg" data-id="fal-ai/flux-lora" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-lora/run-01/image-01.jpg" alt="FLUX.1 [dev] with LoRAs rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#16</span>
+        <div class="id">fal-ai/flux-lora</div>
+        <div class="name">FLUX.1 [dev] with LoRAs</div>
+        <div class="specs"><span>JPG</span><span>1024x768</span><span>252 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/bytedance/seedream/v4.5/text-to-image bytedance seedream v4.5 text to image">
+      <button class="thumb-btn" data-full="fal-ai_bytedance_seedream_v4.5_text-to-image/run-01/image-01.jpg" data-id="fal-ai/bytedance/seedream/v4.5/text-to-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_bytedance_seedream_v4.5_text-to-image/run-01/image-01.jpg" alt="Bytedance Seedream V4.5 Text To Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#17</span>
+        <div class="id">fal-ai/bytedance/seedream/v4.5/text-to-image</div>
+        <div class="name">Bytedance Seedream V4.5 Text To Image</div>
+        <div class="specs"><span>JPG</span><span>2048x2048</span><span>873 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/bytedance/seedream/v4/text-to-image bytedance seedream v4 text to image">
+      <button class="thumb-btn" data-full="fal-ai_bytedance_seedream_v4_text-to-image/run-01/image-01.jpg" data-id="fal-ai/bytedance/seedream/v4/text-to-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_bytedance_seedream_v4_text-to-image/run-01/image-01.jpg" alt="Bytedance Seedream V4 Text To Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#18</span>
+        <div class="id">fal-ai/bytedance/seedream/v4/text-to-image</div>
+        <div class="name">Bytedance Seedream V4 Text To Image</div>
+        <div class="specs"><span>JPG</span><span>2048x2048</span><span>1303 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="fal-ai/flux-2 flux 2">
+      <button class="thumb-btn" data-full="fal-ai_flux-2/run-01/image-01.png" data-id="fal-ai/flux-2" style="border:0;padding:0;background:none">
+        <img class="thumb" src="fal-ai_flux-2/run-01/image-01.png" alt="FLUX 2 rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#19</span>
+        <div class="id">fal-ai/flux-2</div>
+        <div class="name">FLUX 2</div>
+        <div class="specs"><span>PNG</span><span>1024x768</span><span>828 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure data-search="xai/grok-imagine-image grok imagine image">
+      <button class="thumb-btn" data-full="xai_grok-imagine-image/run-01/image-01.jpg" data-id="xai/grok-imagine-image" style="border:0;padding:0;background:none">
+        <img class="thumb" src="xai_grok-imagine-image/run-01/image-01.jpg" alt="Grok Imagine Image rendering of the prompt" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="rank">#20</span>
+        <div class="id">xai/grok-imagine-image</div>
+        <div class="name">Grok Imagine Image</div>
+        <div class="specs"><span>JPG</span><span>1024x1024</span><span>459 KB</span></div>
+      </figcaption>
+    </figure>
+    <p class="empty" id="empty" hidden>No models match that filter.</p>
+  </div>
+
+  <footer>
+    Generated with <code>utils/batch-images.mjs</code> via fal · TDM 155AI week 2.
+    Full-resolution files and each run's <code>request.json</code> / <code>response.json</code> are in the per-model folders beside this page.
+  </footer>
+</div>
+
+<dialog id="lb">
+  <form method="dialog"><button style="position:absolute;inset:0;opacity:0;cursor:zoom-out" aria-label="Close"></button></form>
+  <img id="lbImg" alt=""><p id="lbCap"></p>
+</dialog>
+
+<script>
+  const grid = document.getElementById('grid');
+  const figures = [...grid.querySelectorAll('figure')];
+  const q = document.getElementById('q');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+
+  function applyFilter() {
+    const needle = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const f of figures) {
+      const hit = !needle || f.dataset.search.includes(needle);
+      f.hidden = !hit;
+      if (hit) shown++;
+    }
+    count.textContent = shown + ' of ' + figures.length + ' shown';
+    empty.hidden = shown !== 0;
+  }
+  q.addEventListener('input', applyFilter);
+  applyFilter();
+
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('.thumb-btn');
+    if (!btn) return;
+    lbImg.src = btn.dataset.full;
+    lbCap.textContent = btn.dataset.id;
+    lb.showModal();
+  });
+  lb.addEventListener('close', () => { lbImg.src = ''; });
+</script>
+</body>
+</html>

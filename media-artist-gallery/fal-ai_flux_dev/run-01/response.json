@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0aaaafe8/0Rcxm_y1RfDOgV7aupZZ9.jpg",
+      "width": 1024,
+      "height": 768,
+      "content_type": "image/jpeg"
+    }
+  ],
+  "timings": {
+    "inference": 3.058997738000471
+  },
+  "seed": 1501754244,
+  "has_nsfw_concepts": [
+    false
+  ],
+  "prompt": "media artist"
+}

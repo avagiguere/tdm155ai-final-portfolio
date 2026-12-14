@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Descriptions, Captions &amp; Alt Text &mdash; Week 2</title>
+<style>
+  :root {
+    --bg: #faf8f6;
+    --surface: #ffffff;
+    --ink: #1c1a19;
+    --muted: #6b6560;
+    --line: #e6e1dc;
+    --accent: #8c1515;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17161a;
+      --surface: #201f24;
+      --ink: #f2efec;
+      --muted: #a8a29b;
+      --line: #322f36;
+      --accent: #e0857f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 16px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { max-width: 1120px; margin: 0 auto 40px; }
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .rule { height: 3px; width: 52px; background: var(--accent); border-radius: 2px; margin: 20px 0 0; }
+  .grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .card {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .frame {
+    background: #0e0d10;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  figcaption { padding: 16px 18px 20px; }
+  .fname {
+    display: block;
+    font: 600 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  figcaption .field + .field { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .flabel {
+    display: block;
+    font: 600 0.66rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  figcaption p { margin: 0; }
+  .f-desc { font-size: 0.94rem; line-height: 1.5; color: var(--ink); }
+  .f-cap { font-size: 1rem; line-height: 1.45; color: var(--ink); font-style: italic; }
+  .f-alt { font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+  footer {
+    max-width: 1120px;
+    margin: 48px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Descriptions, Captions &amp; Alt&nbsp;Text</h1>
+    <p class="sub">TDM 155AI &middot; Week 2 assignment &middot; 12 images &middot; three text treatments each</p>
+    <div class="rule"></div>
+  </header>
+  <main class="grid">
+
+      <figure class="card">
+        <div class="frame"><img src="bentonville-square-sunset.JPG" alt="A town square at sunset. Silhouetted trees fill the middle of the frame with a white and blue water tower labeled Bentonville rising behind them. At right stands a red brick building with arched windows and a tall black conical spire. Cars are parked along the curb and an empty brick-paved street crosses the foreground. The low sun glows pale orange at the left horizon under a clear blue-grey sky." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">bentonville-square-sunset.JPG</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Sunset over a small downtown square, with the &ldquo;Bentonville&rdquo; water tower rising behind trees and a red-brick church with a black spire.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">golden hour hit the square and the water tower photobombed</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A town square at sunset. Silhouetted trees fill the middle of the frame with a white and blue water tower labeled Bentonville rising behind them. At right stands a red brick building with arched windows and a tall black conical spire. Cars are parked along the curb and an empty brick-paved street crosses the foreground. The low sun glows pale orange at the left horizon under a clear blue-grey sky.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="holding-dog-in-kitchen.jpg" alt="A young woman stands in a white kitchen smiling at the camera, cradling a large black and white curly-haired dog upright against her chest. She wears a purple T-shirt and black athletic shorts; the dog wears a lavender harness. Behind her a stainless steel refrigerator is covered in photographs and magnets, and white cabinets and a counter run along the right side of the room." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">holding-dog-in-kitchen.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">A smiling young woman in a purple tee holding a large black-and-white doodle dog in a white kitchen.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">he is not a lap dog but nobody has told him</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A young woman stands in a white kitchen smiling at the camera, cradling a large black and white curly-haired dog upright against her chest. She wears a purple T-shirt and black athletic shorts; the dog wears a lavender harness. Behind her a stainless steel refrigerator is covered in photographs and magnets, and white cabinets and a counter run along the right side of the room.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="under-uhaul-truck-hitch.jpg" alt="A young woman lies on her back on asphalt beneath the rear bumper of a white U-Haul box truck, both arms reaching up toward the trailer hitch above her face. She wears a black tank top, black shorts, white socks and white sneakers. The truck's diamond-plate bumper, license plate, and yellow and red warning labels fill the top half of the frame." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">under-uhaul-truck-hitch.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">A young woman lying on the pavement under the back bumper of a U-Haul truck, reaching up toward the hitch.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">move-in day: the hitch and I had words</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A young woman lies on her back on asphalt beneath the rear bumper of a white U-Haul box truck, both arms reaching up toward the trailer hitch above her face. She wears a black tank top, black shorts, white socks and white sneakers. The truck&rsquo;s diamond-plate bumper, license plate, and yellow and red warning labels fill the top half of the frame.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="rugby-team-pyramid-harvard-backdrop.jpg" alt="Seven young women in black, white and crimson rugby jerseys and shorts pose in a stacked pyramid on green turf, all smiling at the camera. One stands at the top, two kneel below her, three more kneel at the base, and one lies across the front. Behind them a backdrop repeats a crimson Harvard shield with the letter H, along with the words Ivy, Harvard, 1636 and the hashtag ONECRIMSON." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">rugby-team-pyramid-harvard-backdrop.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Seven women in black-and-crimson rugby kit stacked in a pyramid pose in front of a Harvard &ldquo;H&rdquo; step-and-repeat backdrop.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">pyramid scheme, but make it rugby</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">Seven young women in black, white and crimson rugby jerseys and shorts pose in a stacked pyramid on green turf, all smiling at the camera. One stands at the top, two kneel below her, three more kneel at the base, and one lies across the front. Behind them a backdrop repeats a crimson Harvard shield with the letter H, along with the words Ivy, Harvard, 1636 and the hashtag ONECRIMSON.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="snowy-charles-river-path.jpg" alt="A young woman stands smiling on a snow-packed path at dusk, wearing a black Harvard jacket and light blue jeans and carrying a large black duffel bag. Bare-branched trees and lit buildings line the path on the right; a flat snow-covered field and distant rooftops stretch away on the left under a flat grey sky." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">snowy-charles-river-path.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">A woman in a Harvard jacket standing on a snow-packed path along the Charles River at dusk.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">walking the Charles in February, still smiling somehow</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A young woman stands smiling on a snow-packed path at dusk, wearing a black Harvard jacket and light blue jeans and carrying a large black duffel bag. Bare-branched trees and lit buildings line the path on the right; a flat snow-covered field and distant rooftops stretch away on the left under a flat grey sky.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="hot-air-balloon-festival.jpg" alt="Five inflated hot air balloons stand on a grassy field at dusk beneath a deep blue sky. A green and yellow striped balloon with a band of black shamrocks glows from within at the center of the frame. A large white and green balloon fills the upper left, with red, striped and blue balloons behind. Small groups of spectators, trucks and trailers are spread across the field in the foreground." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">hot-air-balloon-festival.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Hot air balloons inflating and glowing at a balloon festival under a deep blue evening sky.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">balloons lit up like lanterns before they ever left the ground</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">Five inflated hot air balloons stand on a grassy field at dusk beneath a deep blue sky. A green and yellow striped balloon with a band of black shamrocks glows from within at the center of the frame. A large white and green balloon fills the upper left, with red, striped and blue balloons behind. Small groups of spectators, trucks and trailers are spread across the field in the foreground.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="puppy-on-pink-fabric-sewing.jpg" alt="A small black and white curly-haired puppy stands squarely on a square of salmon pink fabric spread on a beige tile floor, looking up at the camera with its tail raised. A long length of the same pink fabric lies to the left, a finished pink pillow at the bottom right, and a green pillow at the right edge. Black-handled scissors, a pencil and a pair of eyeglasses rest on the floor nearby, with wooden spindle-back chairs behind." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">puppy-on-pink-fabric-sewing.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">A black-and-white doodle puppy standing on pink fabric on a tile floor beside scissors and a pillow being sewn.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">standing directly on the pattern, as is tradition</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A small black and white curly-haired puppy stands squarely on a square of salmon pink fabric spread on a beige tile floor, looking up at the camera with its tail raised. A long length of the same pink fabric lies to the left, a finished pink pillow at the bottom right, and a green pillow at the right edge. Black-handled scissors, a pencil and a pair of eyeglasses rest on the floor nearby, with wooden spindle-back chairs behind.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="dog-watching-snow-through-window.jpg" alt="Close-up side profile of a curly-coated black dog with a white chest and muzzle sitting at a window, its nose close to the glass. Through the window is a snow-covered yard with a small shed, a low fence, bare trees and falling snow. The white painted window sill runs across the bottom of the frame." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">dog-watching-snow-through-window.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Close-up profile of the same curly black dog gazing out a window at a snowy yard.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">snow day supervisor, reporting for duty</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">Close-up side profile of a curly-coated black dog with a white chest and muzzle sitting at a window, its nose close to the glass. Through the window is a snow-covered yard with a small shed, a low fence, bare trees and falling snow. The white painted window sill runs across the bottom of the frame.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="iphone-lockscreen-cambridge.PNG" alt="An iPhone lock screen photographed over a wallpaper of pale clouds. The top reads Tuesday 22, Cambridge, with the time 9:02 in large white numerals. Below it a weather readout shows 58 degrees and cloudy, high 65 and low 53, with dials for an air quality index of 17 and a UV index of 2. A music player at the bottom shows the song I Can Still Make Cheyenne by George Strait, paused 28 seconds in, with rewind, pause and skip controls. The status bar shows Verizon, full signal, Wi-Fi and 96 percent battery." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">iphone-lockscreen-cambridge.PNG</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">iPhone lock screen at 9:02 in Cambridge (58&deg;, cloudy) with George Strait&rsquo;s &ldquo;I Can Still Make Cheyenne&rdquo; playing.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">9:02 in Cambridge, 58 and cloudy, George Strait carrying the morning</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">An iPhone lock screen photographed over a wallpaper of pale clouds. The top reads Tuesday 22, Cambridge, with the time 9:02 in large white numerals. Below it a weather readout shows 58 degrees and cloudy, high 65 and low 53, with dials for an air quality index of 17 and a UV index of 2. A music player at the bottom shows the song I Can Still Make Cheyenne by George Strait, paused 28 seconds in, with rewind, pause and skip controls. The status bar shows Verizon, full signal, Wi-Fi and 96 percent battery.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="girl-with-sparkler-backyard.jpg" alt="A young girl stands on grass in a wooded backyard at dusk, holding a lit sparkler out in front of her and watching it closely. White sparks arc down toward the ground in a bright shower. She wears a purple T-shirt with a printed design and plaid shorts with grey sneakers. Two folding camp chairs, a tall stack of wooden pallets and a low stone wall stand behind her; a flare of orange light glows at the left edge of the frame." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">girl-with-sparkler-backyard.jpg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">A young girl holding a lit sparkler in a wooded backyard at dusk, with a pallet bonfire stack behind her.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">full concentration, one sparkler, zero fear</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">A young girl stands on grass in a wooded backyard at dusk, holding a lit sparkler out in front of her and watching it closely. White sparks arc down toward the ground in a bright shower. She wears a purple T-shirt with a printed design and plaid shorts with grey sneakers. Two folding camp chairs, a tall stack of wooden pallets and a low stone wall stand behind her; a flare of orange light glows at the left edge of the frame.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="friends-milkshakes-convenience-store.jpeg" alt="Two young women stand side by side inside a convenience store, each drinking a milkshake through a straw and looking toward the camera. The one on the left wears a maroon sweatshirt and black shorts and holds up a phone; the one on the right wears a black sweatshirt and black pants and carries a clear plastic bag. Shelves stocked with snacks and candy line the aisle behind them, and a checkout counter is visible at the edge of the frame." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">friends-milkshakes-convenience-store.jpeg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Two friends posing with milkshakes inside a convenience store.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">milkshake run, no further explanation needed</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">Two young women stand side by side inside a convenience store, each drinking a milkshake through a straw and looking toward the camera. The one on the left wears a maroon sweatshirt and black shorts and holds up a phone; the one on the right wears a black sweatshirt and black pants and carries a clear plastic bag. Shelves stocked with snacks and candy line the aisle behind them, and a checkout counter is visible at the edge of the frame.</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="frame"><img src="friends-walking-sidewalk-harvard-crewneck.jpeg" alt="Three young women walk along a sunny concrete sidewalk beside a road, casting long shadows across the pavement. One wears a grey Harvard crewneck sweatshirt and holds a drink, another wears a black jacket and dark sunglasses, and the third is closest to the camera in black with a bag over her shoulder. Dry grass and a painted road line border the sidewalk." loading="lazy"></div>
+        <figcaption>
+          <span class="fname">friends-walking-sidewalk-harvard-crewneck.jpeg</span>
+          <div class="field"><span class="flabel">Description</span><p class="f-desc">Three friends walking along a sunny sidewalk, one in a Harvard crewneck.</p></div>
+          <div class="field"><span class="flabel">Caption</span><p class="f-cap">sunny sidewalk, nowhere urgent to be</p></div>
+          <div class="field"><span class="flabel">Alt text</span><p class="f-alt">Three young women walk along a sunny concrete sidewalk beside a road, casting long shadows across the pavement. One wears a grey Harvard crewneck sweatshirt and holds a drink, another wears a black jacket and dark sunglasses, and the third is closest to the camera in black with a bag over her shoulder. Dry grass and a painted road line border the sidewalk.</p></div>
+        </figcaption>
+      </figure>
+
+  </main>
+  <footer>Images shown at reduced resolution and auto-rotated to their correct orientation.</footer>
+</body>
+</html>
