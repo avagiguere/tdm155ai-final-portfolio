@@ -1,0 +1,2205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Live Like You Were Electric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a production binder. One sticky tab rail, then each tab is a working surface: summary first, detail below.
+   Two worlds run through the whole page: McGraw (dusty sand, muted) and Oasis (electric blue), with lightning yellow for hits. */
+:root {
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --sunk: #e3e6eb;
+  --fg: #15171c;
+  --muted: #5b6270;
+  --line: #d2d6de;
+  --accent: #1e5eff;
+  --accent-ink: #ffffff;
+  --mcg: #9b7b52;
+  --mcg-soft: #efe6d9;
+  --oas: #1e5eff;
+  --oas-soft: #dfe8ff;
+  --bolt: #f5c400;
+  --bolt-ink: #1b1600;
+  --ok: #1f8a4c;
+  --ok-soft: #dcf2e4;
+  --warn: #b5560b;
+  --warn-soft: #fbe9d8;
+  --bad: #c22d3b;
+  --bad-soft: #f9dfe2;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1014; --panel: #171a20; --sunk: #1f232b; --fg: #e9ecf1; --muted: #9aa2b1; --line: #2c313b;
+    --accent: #6c9cff; --accent-ink: #0b1020; --mcg: #c9a77a; --mcg-soft: #2a241b; --oas: #6c9cff; --oas-soft: #18223a;
+    --bolt: #ffd84a; --bolt-ink: #1b1600; --ok: #5fd08f; --ok-soft: #15291e; --warn: #f0a25a; --warn-soft: #2e2015; --bad: #ff7d88; --bad-soft: #321a1d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1014; --panel: #171a20; --sunk: #1f232b; --fg: #e9ecf1; --muted: #9aa2b1; --line: #2c313b;
+  --accent: #6c9cff; --accent-ink: #0b1020; --mcg: #c9a77a; --mcg-soft: #2a241b; --oas: #6c9cff; --oas-soft: #18223a;
+  --bolt: #ffd84a; --bolt-ink: #1b1600; --ok: #5fd08f; --ok-soft: #15291e; --warn: #f0a25a; --warn-soft: #2e2015; --bad: #ff7d88; --bad-soft: #321a1d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); padding-inline: 16px; padding-block: 0 64px; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Masthead */
+.mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; padding-block: 28px 18px; }
+.mast h1 { margin: 0; font: 900 clamp(40px, 7vw, 76px)/.86 var(--display); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
+.mast h1 .m { color: var(--mcg); }
+.mast h1 .o { color: var(--oas); }
+.mast p { margin: 10px 0 0; color: var(--muted); max-width: 60ch; }
+.count { text-align: right; font-family: var(--mono); }
+.count strong { display: block; font: 900 64px/.9 var(--display); color: var(--fg); }
+.count span { color: var(--muted); font-size: 12px; }
+@media (max-width: 640px) { .mast { grid-template-columns: 1fr; } .count { text-align: left; } }
+
+/* Tabs */
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: -16px; padding: 8px 16px; }
+.tabs { max-width: 1180px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+.tabs a { flex: none; padding: 8px 13px; border-radius: 6px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.tabs a:hover { color: var(--fg); background: var(--sunk); }
+.tabs a[aria-current="page"] { background: var(--fg); color: var(--bg); }
+.status { max-width: 1180px; margin: 6px auto 0; font-size: 12px; color: var(--muted); min-height: 1.4em; }
+.status.bad { color: var(--bad); }
+
+section.tab { display: grid; gap: 22px; padding-top: 24px; }
+section.tab[hidden] { display: none; }
+h2 { margin: 0; font: 800 32px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+h3 { margin: 0 0 10px; font: 700 17px/1.3 var(--body); }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; align-items: start; }
+.eyebrow { font: 600 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.prose { max-width: 70ch; }
+.prose p, .prose li { margin: 0 0 8px; }
+.prose ol, .prose ul { padding-left: 1.3em; margin: 0 0 10px; }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn:disabled { opacity: .45; cursor: default; }
+input[type="text"], input[type="date"], input[type="url"], select, textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; min-width: 0; }
+textarea { width: 100%; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: var(--panel); padding: 6px 10px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* Chips */
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.chip.prep { background: var(--sunk); color: var(--fg); }
+.chip.music { background: var(--bolt); color: var(--bolt-ink); }
+.chip.film { background: var(--oas-soft); color: var(--oas); }
+.chip.edit { background: var(--ok-soft); color: var(--ok); }
+.chip.admin { background: var(--mcg-soft); color: var(--mcg); }
+.chip.class { background: var(--fg); color: var(--bg); }
+.chip.late { background: var(--bad-soft); color: var(--bad); }
+.chip.M { background: var(--mcg-soft); color: var(--mcg); }
+.chip.O { background: var(--oas-soft); color: var(--oas); }
+
+/* Plan */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.stat b { display: block; font: 800 30px/1 var(--display); }
+.bar { height: 6px; border-radius: 6px; background: var(--sunk); overflow: hidden; margin-top: 10px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.week { display: grid; gap: 6px; }
+.week + .week { margin-top: 18px; }
+.week > header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--fg); padding-bottom: 6px; }
+.week > header h3 { margin: 0; font: 800 20px/1 var(--display); text-transform: uppercase; }
+.task { display: grid; grid-template-columns: 26px 64px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.task.done .t-title { text-decoration: line-through; color: var(--muted); }
+.task input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ok); }
+.t-date { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.t-title { font-weight: 600; }
+.t-meta { grid-column: 3; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.t-tools { display: flex; gap: 2px; }
+.icon { border: 0; background: none; padding: 2px 6px; border-radius: 5px; cursor: pointer; color: var(--muted); font-size: 13px; }
+.icon:hover { background: var(--sunk); color: var(--fg); }
+.t-notes { grid-column: 3 / 5; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
+@media (max-width: 520px) { .task { grid-template-columns: 26px minmax(0, 1fr) auto; } .t-date { grid-column: 2; grid-row: 2; } .t-meta, .t-notes { grid-column: 2 / 4; } }
+.editor { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); padding: 12px; background: var(--sunk); border-radius: 8px; }
+.editor .full { grid-column: 1 / -1; }
+.editor label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* Shots */
+.dayhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.shot { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.shot .n { font: 800 22px/1 var(--display); }
+.shot .d { font-weight: 600; }
+.shot .meta { font-size: 12px; color: var(--muted); }
+.st { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.st[data-s="idea"] { color: var(--muted); }
+.st[data-s="ready"] { background: var(--mcg-soft); color: var(--mcg); border-color: transparent; }
+.st[data-s="shot"] { background: var(--oas-soft); color: var(--oas); border-color: transparent; }
+.st[data-s="in edit"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.stack { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--sunk); }
+.stack i { display: block; height: 100%; }
+.when { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: baseline; margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: var(--sunk); font-size: 12px; }
+.when + .when { margin-top: 4px; }
+.when .tc { font: 600 12px/1.4 var(--mono); }
+.when .tc.est { font-style: italic; color: var(--muted); }
+.when q { font-style: italic; font-weight: 600; }
+.when .ed { font: 12px/1.4 var(--mono); color: var(--muted); }
+.when .why { color: var(--muted); }
+.when a { font: 600 11px/1 var(--mono); text-decoration: none; }
+.when .out { color: var(--warn); font-weight: 600; }
+
+/* Footage */
+.footgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; align-items: start; }
+.foot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; min-width: 0; }
+.foot video, .foot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; }
+.foot .body { padding: 10px 12px 12px; display: grid; gap: 8px; }
+.foot .fn { display: flex; justify-content: space-between; gap: 8px; font: 11px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.foot textarea { font-size: 14px; min-height: 66px; field-sizing: content; }
+.foot select { width: 100%; font-size: 13px; }
+.foot .row { justify-content: space-between; }
+.footlink { font-size: 12px; }
+.footgroup > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; border-bottom: 2px solid var(--fg); padding-bottom: 6px; margin-bottom: 12px; }
+.footgroup > header h3 { margin: 0; font: 800 22px/1.1 var(--display); text-transform: uppercase; }
+.footgroup > header h3 .num { color: var(--accent); margin-right: 6px; }
+.confirm { display: grid; gap: 8px; padding: 10px; border-radius: 8px; background: var(--bad-soft); color: var(--bad); font-size: 13px; font-weight: 600; }
+.confirm .row { justify-content: flex-start; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+/* Scrapbook */
+.scrap-video video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+.scrap-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.scrap-pages figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; min-width: 0; }
+.scrap-pages img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.scrap-pages figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+.scrap-pages figcaption b { color: var(--fg); font-size: 14px; }
+
+/* Featured video */
+.hero { margin: 0 auto 26px; display: grid; gap: 14px; }
+.hero .screen { position: relative; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(30, 94, 255, .22), 0 4px 14px rgba(0, 0, 0, .25); }
+.hero video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.hero .cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; }
+.hero .cap .ttl { font: 900 clamp(26px, 4vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.hero .cap .ttl .m { color: var(--mcg); } .hero .cap .ttl .o { color: var(--oas); }
+.hero .cap .meta { font: 13px/1.5 var(--mono); color: var(--muted); }
+.hero .cap .links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Video edit iterations */
+.iters { display: grid; gap: 22px; }
+.iter { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 3fr) minmax(min(100%, 300px), 2fr); min-width: 0; }
+@media (max-width: 860px) { .iter { grid-template-columns: 1fr; } }
+.iter video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.iter .media { background: #000; display: grid; align-content: center; }
+.iter .pending { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #c7ccd6; font-size: 14px; padding: 18px; text-align: center; }
+.iter .body { padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.iter .vnum { font: 900 44px/.9 var(--display); color: var(--accent); }
+.iter h3 { margin: 0; font: 800 22px/1.1 var(--display); text-transform: uppercase; }
+.iter .meta { font: 12px/1.4 var(--mono); color: var(--muted); }
+.iter ul { margin: 0; padding-left: 1.2em; font-size: 13px; }
+.iter li { margin-bottom: 4px; }
+.iter .fb { border-top: 1px solid var(--line); padding-top: 10px; }
+.iter .fb .eyebrow { margin-bottom: 6px; }
+.iter.latest { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+
+/* Inspiration */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.clip { display: grid; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.clip.using { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.clip .ttl { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.clip .ttl a { color: var(--fg); text-decoration: none; }
+.clip .ttl a:hover { color: var(--accent); text-decoration: underline; }
+.clip .src { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.clip .comp { font-size: 13px; padding: 6px 8px; background: var(--sunk); border-radius: 6px; }
+.clip .copy { font-size: 14px; }
+.play { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--fg); color: var(--bg); text-decoration: none; justify-self: start; }
+.play:hover { background: var(--accent); color: var(--accent-ink); }
+.diff { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.diff.easy { color: var(--ok); } .diff.medium { color: var(--warn); } .diff.hard { color: var(--bad); }
+
+/* Music */
+.facts { width: 100%; border-collapse: collapse; font-size: 14px; }
+.facts th, .facts td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.facts th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.scroll { overflow-x: auto; }
+.cue { display: grid; grid-template-columns: 22px 92px minmax(0, 1fr) 66px; gap: 6px 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.cue input[type="text"] { width: 100%; font-family: var(--mono); font-size: 13px; padding: 4px 6px; }
+.cue input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+.cue .lbl { font: 600 13px/1 var(--mono); }
+.cue .len { font: 12px/1 var(--mono); color: var(--muted); text-align: right; }
+.est { font-style: italic; color: var(--muted); }
+.timeline { position: relative; height: 54px; border-radius: 8px; overflow: hidden; background: var(--sunk); display: flex; }
+.timeline div { height: 100%; border-right: 2px solid var(--panel); padding: 5px 6px; font: 600 11px/1.2 var(--mono); overflow: hidden; white-space: nowrap; min-width: 0; }
+.timeline .M { background: var(--mcg); color: var(--panel); }
+.timeline .O { background: var(--oas); color: var(--accent-ink); }
+.timeline .gap { background: repeating-linear-gradient(135deg, var(--bolt) 0 6px, var(--bolt-ink) 6px 9px); }
+.bigtime { font: 900 46px/1 var(--display); }
+
+/* Mood */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.sw { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.sw i { display: block; height: 58px; }
+.sw span { display: block; padding: 6px 8px; font-size: 12px; font-weight: 600; }
+.sw code { display: block; padding: 0 8px 6px; font: 11px var(--mono); color: var(--muted); }
+.moodgrid { columns: 3 220px; column-gap: 12px; }
+.mood { break-inside: avoid; margin-bottom: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.mood img { display: block; width: 100%; height: auto; }
+.mood .cap { padding: 8px 10px; font-size: 13px; display: grid; gap: 6px; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--accent); color: var(--accent); }
+
+/* Checklists */
+.check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: start; cursor: pointer; }
+.check input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--ok); }
+.check.on span { color: var(--muted); text-decoration: line-through; }
+.tree { font: 13px/1.7 var(--mono); background: var(--sunk); border-radius: 8px; padding: 14px; overflow-x: auto; white-space: pre; }
+.steps { counter-reset: s; display: grid; gap: 10px; }
+.steps > div { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
+.steps > div::before { content: counter(s); font: 800 26px/1 var(--display); color: var(--accent); }
+.steps b { display: block; }
+
+/* Logistics */
+.place { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+.place .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.dec { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.dec .q { font-weight: 600; }
+.dec.decided .q { color: var(--muted); }
+.empty { padding: 18px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); }
+
+/* People */
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.person { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.person .nm { font: 800 24px/1 var(--display); text-transform: uppercase; }
+.person ol { margin: 0; padding-left: 1.2em; font-size: 13px; }
+.person ol li { margin-bottom: 3px; }
+.who-sel { font-size: 12px; padding: 1px 4px; border-radius: 5px; }
+
+/* On set */
+.call { font: 900 44px/1 var(--display); text-transform: uppercase; }
+.call.go { color: var(--ok); } .call.postpone { color: var(--bad); } .call.pending { color: var(--warn); }
+.suggest { padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.suggest.go { background: var(--ok-soft); color: var(--ok); }
+.suggest.risky { background: var(--warn-soft); color: var(--warn); }
+.suggest.postpone { background: var(--bad-soft); color: var(--bad); }
+.suggest.indoor { background: var(--sunk); color: var(--fg); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; }
+.fields label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.fields input, .fields select { width: 100%; }
+.sun { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.sun div { background: var(--sunk); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+.sun b { display: block; font: 600 18px/1.3 var(--mono); color: var(--fg); }
+.sun .gold { background: var(--bolt); color: var(--bolt-ink); }
+.sun .gold b { color: var(--bolt-ink); }
+.shotlog { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.shotlog .top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
+.shotlog .n { font: 800 22px/1 var(--display); }
+.take { display: grid; grid-template-columns: 44px auto minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 6px 0 6px 52px; border-top: 1px dashed var(--line); }
+.take .tn { font: 600 13px var(--mono); }
+.take input[type="text"] { width: 100%; font-size: 13px; padding: 4px 7px; }
+.take .fname { grid-column: 3 / 5; font: 11px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .take { padding-left: 0; grid-template-columns: 40px auto minmax(0, 1fr); } .take .t-tools { grid-column: 1 / -1; } .take .fname { grid-column: 1 / -1; } }
+.fc { display: grid; grid-template-columns: repeat(7, minmax(132px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.fcd { border: 1px solid var(--line); border-radius: 9px; padding: 10px; display: grid; gap: 6px; align-content: start; background: var(--panel); text-align: left; font: inherit; color: inherit; }
+button.fcd { cursor: pointer; }
+button.fcd:hover { border-color: var(--fg); }
+.fcd.shoot { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.fcd.sel { outline: 2px solid var(--fg); outline-offset: -2px; }
+.fcd .dn { font: 800 18px/1 var(--display); text-transform: uppercase; }
+.fcd .sky { font-size: 12px; color: var(--muted); min-height: 2.6em; }
+.fcd .tmp { font: 600 16px/1 var(--mono); }
+.fcd .tmp span { color: var(--muted); font-weight: 400; }
+.rain { display: grid; grid-template-columns: minmax(0, 1fr) 38px; gap: 6px; align-items: center; font: 12px var(--mono); }
+.rain i { display: block; height: 6px; border-radius: 6px; background: var(--sunk); overflow: hidden; }
+.rain i b { display: block; height: 100%; background: var(--accent); }
+.fcd .wd { font: 12px var(--mono); color: var(--muted); }
+.vchip { justify-self: start; }
+.vchip.go { background: var(--ok-soft); color: var(--ok); }
+.vchip.risky { background: var(--warn-soft); color: var(--warn); }
+.vchip.postpone { background: var(--bad-soft); color: var(--bad); }
+.mark { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--panel); color: var(--muted); white-space: nowrap; }
+.mark[data-m="good"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.mark[data-m="ok"] { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.mark[data-m="bad"] { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+
+/* The link */
+.concept { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px 22px; }
+.concept div b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.logline { font: 600 19px/1.4 var(--body); max-width: 62ch; margin: 0 0 14px; }
+.seam { display: flex; min-height: 70px; border-radius: 8px; overflow: hidden; background: var(--sunk); }
+.seam div { min-width: 0; padding: 6px 8px; border-right: 2px solid var(--panel); font: 600 11px/1.25 var(--mono); overflow: hidden; }
+.seam .A { background: var(--oas); color: var(--accent-ink); }
+.seam .B { background: var(--mcg); color: var(--panel); }
+.seam .X { background: repeating-linear-gradient(135deg, var(--bolt) 0 6px, var(--bolt-ink) 6px 9px); color: transparent; }
+.seam .S { background: var(--fg); color: var(--bg); }
+.seam.mo .A { background: var(--mcg); color: var(--panel); }
+.seam.mo .B { background: var(--oas); color: var(--accent-ink); }
+.beat { display: grid; grid-template-columns: 30px minmax(0, 1fr) 84px; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.beat .k { font: 800 22px/1 var(--display); color: var(--accent); }
+.beat .pic { font-weight: 600; }
+.beat .snd { font-size: 13px; color: var(--muted); }
+.beat input { width: 100%; font-family: var(--mono); font-size: 13px; padding: 4px 6px; text-align: right; }
+.audio-slot { display: grid; gap: 8px; }
+.afile { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; }
+.afile .nm { color: var(--muted); overflow-wrap: anywhere; }
+.pulse { width: 74px; height: 74px; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; font: 900 34px/1 var(--display); color: var(--muted); flex: none; }
+.pulse.on { background: var(--bolt); color: var(--bolt-ink); }
+.pulse.count { background: var(--fg); color: var(--bg); }
+.prog { height: 8px; border-radius: 6px; background: var(--sunk); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); width: 0; }
+.math { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 8px; }
+.math div { background: var(--sunk); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+.math b { display: block; font: 600 18px/1.3 var(--mono); color: var(--fg); }
+.tap { width: 100%; padding: 18px; font: 800 22px/1 var(--display); text-transform: uppercase; border-radius: 10px; border: 2px solid var(--fg); background: var(--panel); cursor: pointer; }
+.tap:active { background: var(--bolt); color: var(--bolt-ink); }
+@media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">TDM 155AI · Unit 2 · Ava + Felicity</div>
+      <h1><span class="m">Live like you were</span> <span class="o">electric</span></h1>
+      <p>Our production board for the two-song music video: what to prep, film, and edit, and when. Everything you tick here is shared, so we both see the same plan.</p>
+    </div>
+    <div class="count"><strong id="daysLeft">–</strong><span id="dueLine">days until the final is due (Fri, Nov 6)</span></div>
+  </header>
+  <section class="hero" aria-label="The finished music video">
+    <div class="screen"><video src="/_blob/6d5b3f274f6d9ea4a2bc1596f75c9c14" poster="/_blob/b6d1af019862506473e77396a8027fbf" controls playsinline preload="metadata"></video></div>
+    <div class="cap">
+      <div>
+        <div class="eyebrow">The finished video · v5</div>
+        <div class="ttl"><span class="m">Live like you were</span> <span class="o">electric</span></div>
+        <div class="meta">5:36 · "She's Electric" × "Live Like You Were Dying" · Ava + Felicity</div>
+      </div>
+      <div class="links">
+        <a class="btn" href="#iterations">Every version →</a>
+        <a class="btn" href="#credits">Credits →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="rail" aria-label="Sections">
+  <div class="tabs" id="tabs">
+    <a href="#plan">Plan</a>
+    <a href="#shots">Shots</a>
+    <a href="#footage">Footage</a>
+    <a href="#scrapbook">Scrapbook</a>
+    <a href="#iterations">Video edit iterations</a>
+    <a href="#onset">On set</a>
+    <a href="#link">The link</a>
+    <a href="#music">Music</a>
+    <a href="#practice">Lip-sync practice</a>
+    <a href="#inspiration">Inspiration</a>
+    <a href="#mood">Mood board</a>
+    <a href="#files">Files</a>
+    <a href="#editing">Editing</a>
+    <a href="#logistics">Locations &amp; gear</a>
+    <a href="#credits">Credits</a>
+  </div>
+  <div class="status" id="status" role="status">Connecting to the shared board…</div>
+</nav>
+
+<main class="wrap">
+
+<!-- PLAN -->
+<section class="tab" id="tab-plan" aria-labelledby="h-plan">
+  <div class="head">
+    <div>
+      <h2 id="h-plan">The plan</h2>
+      <p class="lede">Every prep, filming, music and editing job from now to Nov 6, by week. Tick things off as you go; add anything we forgot.</p>
+    </div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Show tasks for">
+        <button type="button" data-who="" aria-pressed="true">Both of us</button>
+        <button type="button" data-who="Ava" aria-pressed="false">Ava</button>
+        <button type="button" data-who="Felicity" aria-pressed="false">Felicity</button>
+      </div>
+      <label class="small row"><input type="checkbox" id="hideDone"> Hide done</label>
+      <button type="button" class="btn primary" id="addTask">+ Add task</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="people" id="people"></div>
+  <div id="taskEditorSlot"></div>
+  <div class="panel" id="thisWeek"></div>
+  <div class="panel" id="weeks"></div>
+</section>
+
+<!-- SHOTS -->
+<section class="tab" id="tab-shots" aria-labelledby="h-shots" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-shots">Shot list &amp; call sheets</h2>
+      <p class="lede">Every shot we filmed, grouped by where we filmed it. "In edit" means it's in the finished video (v5).</p>
+      <p class="lede small">Each shot shows <b>where it plays</b>: the song and the moment in it, and the exact time in v5. The lip-synced takes are placed by matching the song in the room audio (the green screen) or playing quietly on a phone (Harvard Square).</p>
+    </div>
+    <button type="button" class="btn primary" id="addShot">+ Add shot</button>
+  </div>
+  <div class="panel">
+    <div class="stack" id="shotStack" aria-hidden="true"></div>
+    <p class="small muted" id="shotSummary" style="margin:8px 0 0"></p>
+  </div>
+  <div id="shotEditorSlot"></div>
+  <div id="shotDays" class="grid2"></div>
+</section>
+
+<!-- FOOTAGE -->
+<section class="tab" id="tab-footage" aria-labelledby="h-foot" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-foot">Footage</h2>
+      <p class="lede">Every clip and photo we've filmed, in one place, so we can both watch them and plan the edit. Clips are filed under the shot they're for; change a card's shot menu to move it. Edits save for both of us.</p>
+    </div>
+    <label class="btn primary" id="footUploadLabel">+ Upload videos &amp; photos<input type="file" id="footFile" accept="image/*,video/*" multiple hidden></label>
+  </div>
+  <div class="drop" id="footDrop">Drop videos or photos here. Up to 20 MB each: for long iPhone clips, trim them or AirDrop a copy exported at "Most Compatible" first. Originals stay on our phones and in the shared folder; these copies are for watching and notes.</div>
+  <div class="row">
+    <div class="filters" id="footFilters"></div>
+    <span class="small muted" id="footCount"></span>
+  </div>
+  <div id="footGrid" style="display:grid;gap:22px"></div>
+</section>
+
+<!-- SCRAPBOOK -->
+<section class="tab" id="tab-scrapbook" aria-labelledby="h-scrap" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-scrap">Scrapbook</h2>
+      <p class="lede">The photo album the older self flips through: eleven spreads that run from childhood to Harvard, with both of our photos mixed together on every page, built on our Canva template. It fills the moments we didn't film.</p>
+    </div>
+    <a class="btn" href="scrapbook/scrapbook_flip.mp4" target="_blank" rel="noopener">Open the video full size ↗</a>
+  </div>
+  <div class="panel scrap-video">
+    <video src="scrapbook/scrapbook_flip.mp4" poster="scrapbook/poster.jpg" controls playsinline preload="metadata"></video>
+    <div class="grid2" style="margin-top:14px">
+      <ul class="small" style="margin:0;padding-left:1.2em">
+        <li>This flip is the standalone version: <b>39 seconds</b>, ten spreads, 2 bars each.</li>
+        <li><b>In the music video (v5):</b> eight spreads flip one per bar of She's Electric verse 2 (2:08–2:23 in the song), including spread 11, "wheels up".</li>
+      </ul>
+      <ul class="small" style="margin:0;padding-left:1.2em">
+        <li><b>And at the end:</b> every spread floats in black and white around the white room before the title, like the photo collage at the end of the official McGraw video.</li>
+        <li>Spreads 1–5 are childhood, 6–11 are us now.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scrap-pages">
+    <figure><a href="scrapbook/01_where-it-all-started.jpg" target="_blank" rel="noopener"><img src="scrapbook/01_where-it-all-started.jpg" alt="Spread 1, Where it all started: Baby photos, the bucket hat, birthday balloons, the duck hug, the pedal car and the school-uniform trio" loading="lazy"></a><figcaption><b>1 · Where it all started</b>Baby photos, the bucket hat, birthday balloons, the duck hug, the pedal car and the school-uniform trio</figcaption></figure>
+    <figure><a href="scrapbook/02_dressed-for-the-occasion.jpg" target="_blank" rel="noopener"><img src="scrapbook/02_dressed-for-the-occasion.jpg" alt="Spread 2, style, established early: The plaid outfit, the Easter dress, the Backyardigans look and the Grinch dress" loading="lazy"></a><figcaption><b>2 · style, established early</b>The plaid outfit, the Easter dress, the Backyardigans look and the Grinch dress</figcaption></figure>
+    <figure><a href="scrapbook/03_silly-since-day-one.jpg" target="_blank" rel="noopener"><img src="scrapbook/03_silly-since-day-one.jpg" alt="Spread 3, Silly since day one: The dog-filter selfie, three little kids in a row and a big laugh" loading="lazy"></a><figcaption><b>3 · Silly since day one</b>The dog-filter selfie, three little kids in a row and a big laugh</figcaption></figure>
+    <figure><a href="scrapbook/04_looking-back.jpg" target="_blank" rel="noopener"><img src="scrapbook/04_looking-back.jpg" alt="Spread 4, Looking back: The bandana photo, arms up in the yard, a piggyback: Some things you only see clearly when you look back." loading="lazy"></a><figcaption><b>4 · Looking back</b>The bandana photo, arms up in the yard, a piggyback: “Some things you only see clearly when you look back.”</figcaption></figure>
+    <figure><a href="scrapbook/05_the-early-years.jpg" target="_blank" rel="noopener"><img src="scrapbook/05_the-early-years.jpg" alt="Spread 5, The early years: Snow days and sunshine: the family on the bench, the pink jackets, the snowsuit" loading="lazy"></a><figcaption><b>5 · The early years</b>Snow days and sunshine: the family on the bench, the pink jackets, the snowsuit</figcaption></figure>
+    <figure><a href="scrapbook/06_best-friends.jpg" target="_blank" rel="noopener"><img src="scrapbook/06_best-friends.jpg" alt="Spread 6, Best friends and a lot of sunsets: Lying on the pavement at night, the helmets selfie, a beach sunset and the jellyfish" loading="lazy"></a><figcaption><b>6 · Best friends &amp; a lot of sunsets</b>Lying on the pavement at night, the helmets selfie, a beach sunset and the jellyfish</figcaption></figure>
+    <figure><a href="scrapbook/07_our-bucket-list.jpg" target="_blank" rel="noopener"><img src="scrapbook/07_our-bucket-list.jpg" alt="Spread 7, Our Bucket List: The plane selfie and the suitcase at dusk: the list starts now" loading="lazy"></a><figcaption><b>7 · Our Bucket List</b>The plane selfie and the suitcase at dusk: the list starts now</figcaption></figure>
+    <figure><a href="scrapbook/08_lets-go-on-an-adventure.jpg" target="_blank" rel="noopener"><img src="scrapbook/08_lets-go-on-an-adventure.jpg" alt="Spread 8, Let's go on an Adventure!: Ski summit, the dunes walk, the frozen lake and the climb" loading="lazy"></a><figcaption><b>8 · Let's go on an Adventure!</b>Ski summit, the dunes walk, the frozen lake and the climb</figcaption></figure>
+    <figure><a href="scrapbook/09_our-harvard-stories.jpg" target="_blank" rel="noopener"><img src="scrapbook/09_our-harvard-stories.jpg" alt="Spread 9, Our Harvard Stories: The team on the grass, the stadium selfie, the H pyramid and a rooftop sunset" loading="lazy"></a><figcaption><b>9 · Our Harvard Stories</b>The team on the grass, the stadium selfie, the H pyramid and a rooftop sunset</figcaption></figure>
+    <figure><a href="scrapbook/10_so-much-to-see.jpg" target="_blank" rel="noopener"><img src="scrapbook/10_so-much-to-see.jpg" alt="Spread 10, So much to see: The sunset group by the water, Fenway, the firepit and a bike ride by the Charles" loading="lazy"></a><figcaption><b>10 · So much to see</b>The sunset group by the water, Fenway, the firepit and a bike ride by the Charles</figcaption></figure>
+    <figure><a href="scrapbook/11_wheels-up.jpg" target="_blank" rel="noopener"><img src="scrapbook/11_wheels-up.jpg" alt="Spread 11, wheels up, window seat: The wing at sunset and the two plane-seat selfies" loading="lazy"></a><figcaption><b>11 · wheels up, window seat</b>The wing at sunset and the two plane-seat selfies (added for the music video)</figcaption></figure>
+  </div>
+  <p class="small muted">Want a different photo or line on a spread? Ask Claude to swap it; the pages and the video rebuild in a couple of minutes. Full-size pages (2000×1600) are in <code>tracker/album/final/</code> in the notebook folder.</p>
+</section>
+
+<!-- VIDEO EDIT ITERATIONS -->
+<section class="tab" id="tab-iterations" aria-labelledby="h-iter" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-iter">Video edit iterations</h2>
+      <p class="lede">Every cut of the music video so far, oldest first, with what changed in each and the notes that shaped the next one. These are web-sized copies (960×540); the full 1080p files are in the <code>videos</code> folder.</p>
+    </div>
+  </div>
+  <div class="iters">
+    <article class="iter">
+      <div class="media"><video src="/_blob/832f76d5172e32e014ff20dd015b6023" poster="/_blob/dffe6cb28d10cc233fb1078053a27fec" controls playsinline preload="none"></video></div>
+      <div class="body">
+        <div class="vnum">v1</div>
+        <h3>Green screen only</h3>
+        <div class="meta">Nov 3 · 4:43 · Oasis, then McGraw</div>
+        <ul>
+          <li>Built only from the Learning Lab green-screen shoot.</li>
+          <li>She's Electric first: a laser-stage title, a bucket-list montage, then the lip-synced lightning chorus.</li>
+          <li>A tape stop on a freeze frame, which drains to black and white onto a floating screen.</li>
+          <li>Live Like You Were Dying in a white room like the official video: the green screen keyed by hand, black-and-white screens of the bucket list floating around, punch-ins on the performer.</li>
+          <li>Ends on the scrapbook as a floating photo collage.</li>
+        </ul>
+        <div class="fb"><div class="eyebrow">Notes that led to v2</div>
+          <ul>
+            <li>Add the Harvard Square, airport and plane footage from the Footage tab.</li>
+            <li>Use the scrapbook, and the fish.</li>
+            <li>Go back and forth between the songs instead of one after the other.</li>
+            <li>Only use the green-screen parts where we're lined up with the background, not the lead-up.</li>
+            <li>Skydiving and Rocky Mountain climbing on those words; lip-sync the She's Electric takes.</li>
+          </ul></div>
+      </div>
+    </article>
+    <article class="iter">
+      <div class="media"><video src="/_blob/8809930432d898e9e67485e8ec112c43" poster="/_blob/9772604e2e6c746435ee084958c3538c" controls playsinline preload="none"></video></div>
+      <div class="body">
+        <div class="vnum">v2</div>
+        <h3>Intercut, with our footage</h3>
+        <div class="meta">Nov 3 · 5:27 · six blocks, switching songs five times</div>
+        <ul>
+          <li>The songs alternate at phrase ends: a tape stop into McGraw, a static riser back into Oasis.</li>
+          <li>Harvard Square, CVS, Joe's, the clock, the store, the T station, the airport dances, hacky sack and the plane, all from the Footage tab.</li>
+          <li>Phone takes lip-synced by matching the song playing quietly in each clip (CVS, the life-decision take, the T station), plus the lightning chorus.</li>
+          <li>Skydiving, Rocky Mountain and the bull on "I went skydiving…", in both choruses.</li>
+          <li>The fish rebuilt: you on the clean dock photo, whole body in frame.</li>
+          <li>The scrapbook flips a page per bar through verse 2.</li>
+        </ul>
+        <div class="fb"><div class="eyebrow">Notes that led to v3</div>
+          <ul>
+            <li>X-rays on Ava's hands at "x-rays". Swap the Joe's clip so the mouth matches; the second energy-drink clip should be dancing.</li>
+            <li>Slow the clock down for "time". Smoother song transitions, like Spotify's mix.</li>
+            <li>Hold skydiving, climbing and the bull for their whole lines; use the second bull clip.</li>
+            <li>Less hacky sack; plane photos into the album, keep the takeoff video; more of the guitar on the electric stage, earlier.</li>
+            <li>Song lyrics at the bottom in a style that fits each song.</li>
+          </ul></div>
+      </div>
+    </article>
+    <article class="iter">
+      <div class="media"><video src="/_blob/79b9aaf6e26ca7a2998625defd254737" poster="/_blob/15dd1cc231562a9cdf06ab2d13586fd0" controls playsinline preload="none"></video></div>
+      <div class="body">
+        <div class="vnum">v3</div>
+        <h3>Polish pass</h3>
+        <div class="meta">Nov 4 · 5:36</div>
+        <ul>
+          <li>X-ray hands on "looking at the x-rays", timed to the palms-up moment.</li>
+          <li>The Joe's take (which never forms the words) replaced by the CVS take: cans to the camera, then dancing with them.</li>
+          <li>The clock goes into slow motion on "time".</li>
+          <li>Song changes are now 3-second mixes: one song filters down while the other opens up, with a dissolve.</li>
+          <li>Skydiving, climbing and the bull held for their full lines; the better bull clip in both choruses.</li>
+          <li>Less hacky sack; the plane selfies moved into a new scrapbook page ("wheels up, window seat"); the takeoff stays; the guitar on the laser stage opens the lead-in and comes back three more times.</li>
+          <li>Captions ready in two styles (electric and glowing for Oasis, warm italic for McGraw). They appear once the lines are typed into <code>lyrics.json</code>.</li>
+        </ul>
+        <div class="fb"><div class="eyebrow">Notes that led to v4</div>
+          <ul>
+            <li>Use some of our other footage in the black-and-white boxes so there's not so much repeat footage.</li>
+          </ul></div>
+      </div>
+    </article>
+    <article class="iter">
+      <div class="media"><video src="/_blob/85e56cb6479c3bd8faac38e530011a50" poster="/_blob/094979aefe0a3205c2163d0917c56070" controls playsinline preload="none"></video></div>
+      <div class="body">
+        <div class="vnum">v4</div>
+        <h3>More home videos in the screens</h3>
+        <div class="meta">Nov 4 · 5:36</div>
+        <ul>
+          <li>The floating black-and-white screens in the McGraw half now show childhood home videos: swimming at the red rocks, the playground spring rider, leaning on the rink fence, the trumpet in the living room, the giant fun slide and the swing ride.</li>
+          <li>Each screen shows a different clip or moment, so nothing repeats, and the screens no longer replay the Joe's, CVS, airport and T-station footage that's already full-screen in the Oasis half.</li>
+          <li>Everything else is the same as v3.</li>
+        </ul>
+        <div class="fb"><div class="eyebrow">Notes that led to v5</div>
+          <ul>
+            <li>After about 3:30 it gets choppier and makes less sense than the first half: make it a more coherent music video.</li>
+            <li>Borrow from official music videos by popular artists, and add special effects that match each song's vibe.</li>
+          </ul></div>
+      </div>
+    </article>
+    <article class="iter latest">
+      <div class="media"><video src="/_blob/6d5b3f274f6d9ea4a2bc1596f75c9c14" poster="/_blob/b6d1af019862506473e77396a8027fbf" controls playsinline preload="none"></video></div>
+      <div class="body">
+        <div class="vnum">v5</div>
+        <h3>A rebuilt second half</h3>
+        <div class="meta">Nov 5 · 5:36 · latest</div>
+        <ul>
+          <li>The first half is the same as v4; everything after the scrapbook (about 3:00) is rebuilt around one arc, from the adventures to the climax to looking back.</li>
+          <li>A wall of TVs, a nod to the TV grid in the Oasis lyric video: the screens switch on one per beat with the adventures (skydiving, the mountain, the bull, the climb, the cliff, the guitar stage).</li>
+          <li>The fish and the cliff full-screen, building into the guitar on the laser stage with a strobe on every beat.</li>
+          <li>The lightning chorus as the climax: a zoom punch on every beat, flash and RGB-split hits on the downbeats, and a lip-synced TV wall of nine framings on "lots and lots for us to see".</li>
+          <li>A VHS rewind into McGraw: the end of the chorus runs backwards like worn tape while the song rewinds, then dissolves into the white room.</li>
+          <li>A McGraw finale in the style of the official video: long takes with slow push-ins, soft glow and grain, and dips through white. The bucket list plays in warm color, then the home-video screens come back in full color around you both before the scrapbook collage.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ON SET -->
+<section class="tab" id="tab-onset" aria-labelledby="h-onset" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-onset">On set</h2>
+      <p class="lede">For shoot days: make the go or no-go call by 10 am, then log every take while you film, so whoever edits knows which takes to use without rewatching everything.</p>
+    </div>
+    <label class="small row" style="font-weight:600">Shoot day <select id="osDay" aria-label="Shoot day"></select></label>
+  </div>
+  <div class="panel" id="forecastPanel"></div>
+  <div class="grid2">
+    <div class="panel" id="gonogo"></div>
+    <div class="panel" id="sunPanel"></div>
+  </div>
+  <div class="panel" id="takeLog"></div>
+</section>
+
+<!-- THE LINK -->
+<section class="tab" id="tab-link" aria-labelledby="h-link" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-link">The link</h2>
+      <p class="lede">Where one song hands over to the other: the story beat, the sound, the timing, and the shots it needs. Switch the order to compare both versions. This switch changes the order for both of you, here and on the Music tab.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Song order" data-orderseg></div>
+  </div>
+  <div class="panel" id="linkConcept"></div>
+  <div class="panel">
+    <div class="head"><div><div class="eyebrow">The seam, beat by beat</div><div class="bigtime mono" id="seamTotal">–</div></div><span class="small muted" id="seamHint"></span></div>
+    <div class="seam" id="seamBar" style="margin-top:12px" aria-hidden="true"></div>
+    <div id="seamBeats" style="margin-top:8px"></div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Hear the seam</h3>
+      <p class="small muted" style="margin-top:-4px">Load our two song files (they stay on your device and are never uploaded), set the out and in points, and play the handover. The defaults are v5's first switch, as a mix. With no files loaded you'll hear click tracks at each song's tempo.</p>
+      <div class="audio-slot" data-audioslot></div>
+      <div class="fields" id="seamFields" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn primary" id="seamPlay">▶ Play the seam</button>
+        <button type="button" class="btn" id="seamStop">Stop</button>
+        <span class="small muted mono" id="seamNow"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Tempo and mix math</h3>
+      <p class="small muted" style="margin-top:-4px">Tap along to the kick drum (8 or more taps), then save it to the song. Every number on this tab updates.</p>
+      <button type="button" class="tap" id="tapBtn">Tap</button>
+      <div class="row" style="margin-top:8px"><span class="mono" id="tapOut">– BPM</span>
+        <button type="button" class="btn" id="tapSaveO">Save as Oasis</button>
+        <button type="button" class="btn" id="tapSaveM">Save as McGraw</button>
+        <button type="button" class="icon" id="tapReset">Reset</button></div>
+      <div class="math" id="tempoMath" style="margin-top:12px"></div>
+      <div class="prose small" id="tempoNotes" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Shots the link needs</h3><p class="small muted" style="margin-top:-4px">The mixes are made in the edit, so v5's switches need no extra shots. Switch to "McGraw first" to see the shots the original treatment needed.</p><div id="linkShots"></div></div>
+    <div class="panel"><h3 id="landTitle">Making the ending land</h3><div class="prose small" id="landNotes"></div><div data-checklist="link"></div></div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="tab" id="tab-practice" aria-labelledby="h-prac" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-prac">Lip-sync practice</h2>
+      <p class="lede">Loop any section of either song, slowed down if needed, with a four-beat count-in like on set. Section times come from the cue sheets on the Music tab. Practice until the words land without thinking.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Our audio</h3><p class="small muted" style="margin-top:-4px">Use the same files as the master. They're only kept on this device.</p><div class="audio-slot" data-audioslot></div></div>
+    <div class="panel">
+      <div class="row" style="gap:16px;align-items:center">
+        <div class="pulse" id="pulse" aria-hidden="true">·</div>
+        <div style="flex:1 1 200px;display:grid;gap:6px">
+          <div class="mono" id="pracNow" style="font-size:20px">Pick a section</div>
+          <div class="prog"><i id="pracProg"></i></div>
+          <div class="small muted" id="pracHint">With no file loaded you'll practise to a click at the song's tempo.</div>
+        </div>
+      </div>
+      <div class="fields" style="margin-top:14px">
+        <label>Song<select id="pracSong"><option value="O">Oasis</option><option value="M">McGraw</option></select></label>
+        <label>Section<select id="pracSec"></select></label>
+        <label>Speed<select id="pracSpeed"><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.9">90%</option><option value="1" selected>100%</option></select></label>
+        <label>Count-in<select id="pracCount"><option value="4">4 beats</option><option value="8">8 beats</option><option value="0">None</option></select></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn primary" id="pracPlay">▶ Play</button>
+        <button type="button" class="btn" id="pracStop">Stop</button>
+        <label class="small row"><input type="checkbox" id="pracLoop" checked> Loop</label>
+        <label class="small row"><input type="checkbox" id="pracClick"> Click over the song</label>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="lyricsPanel"></div>
+  <div class="panel prose small">
+    <h3>Practice routine (10 minutes a section)</h3>
+    <ol>
+      <li>Listen twice at 100% with the lyrics open and mark every breath.</li>
+      <li>Mouth along at 75% until you never lag; exaggerate consonants (p, b, m, f) because those are what the camera reads.</li>
+      <li>Back up to 100% and film yourself on a phone. Watch it muted: if you can tell which line it is, it works.</li>
+      <li>On set, the playback must come from a wired speaker or the phone itself. Bluetooth runs late.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- INSPIRATION -->
+<section class="tab" id="tab-inspiration" aria-labelledby="h-insp" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-insp">Inspiration to copy</h2>
+      <p class="lede">Moments from the two original videos, plus videos and tutorials we can replicate for each part of ours. Each button opens YouTube at the right second. Mark what we're using.</p>
+    </div>
+  </div>
+  <div class="filters" id="clipFilters"></div>
+  <div class="grid3" id="clips"></div>
+  <div class="panel">
+    <h3>Add something we found</h3>
+    <form id="findForm" class="editor">
+      <label class="full">Link<input type="url" id="findUrl" required placeholder="https://www.youtube.com/watch?v=…&amp;t=42s"></label>
+      <label>Title<input type="text" id="findTitle" required></label>
+      <label>For which part<input type="text" id="findFor" placeholder="e.g. TV wall, transition"></label>
+      <label class="full">What to copy<input type="text" id="findNote"></label>
+      <div class="full"><button class="btn primary" type="submit">Save find</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="tab" id="tab-music" aria-labelledby="h-music" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-music">The music</h2>
+      <p class="lede" id="musicLede">One soundtrack, built and locked before we film. Type the real section start times from our own files and the running order recalculates.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Song order" data-orderseg></div>
+  </div>
+  <div class="panel">
+    <div class="head">
+      <div><div class="eyebrow">Our cut</div><div class="bigtime mono" id="cutTotal">–</div></div>
+      <div class="row small">
+        <span class="muted">Every song change is a 3-second mix; the last is a VHS rewind.</span>
+      </div>
+    </div>
+    <div class="timeline" id="cutBar" style="margin-top:12px"></div>
+    <div class="scroll"><table class="facts" style="margin-top:12px"><thead><tr><th>v5 time</th><th>Song</th><th>Song time</th><th>Length</th><th>What we see</th></tr></thead><tbody id="cutRows"></tbody></table></div>
+    <p class="small muted" id="cutNote"></p>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>McGraw cue sheet</h3><p class="small muted">Tick the sections we keep. Grey italic times are estimates; replace them with the start times from our audio file.</p><div id="cueM"></div></div>
+    <div class="panel"><h3>Oasis cue sheet</h3><p class="small muted">Section starts on the first downbeat. Check whether the pre-chorus starts a beat early with a pickup.</p><div id="cueO"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel prose" id="switchPanel"></div>
+    <div class="panel">
+      <h3>Song facts</h3>
+      <div class="scroll"><table class="facts">
+        <thead><tr><th></th><th>McGraw</th><th>Oasis</th></tr></thead>
+        <tbody>
+          <tr><th>Tempo</th><td class="mono">80 BPM</td><td class="mono">125.5 BPM (measured)</td></tr>
+          <tr><th>Key</th><td>G major</td><td>E major</td></tr>
+          <tr><th>One bar</th><td class="mono">3.0 s</td><td class="mono">1.91 s</td></tr>
+          <tr><th>Our file</th><td class="mono">4:27 (video version)</td><td class="mono">3:42</td></tr>
+          <tr><th>In v5</th><td>0:17–1:29, 2:50–4:18 (verse 1, chorus 1, end of chorus 2, bridge, final chorus)</td><td>0:13–1:41, 2:08–3:21 (intro to chorus 1, verse 2 to the outro)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted">Tempos measured from our files. Keys from Hooktheory and Wikipedia.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Build the playback master (Audacity, free)</h3>
+      <div class="steps small">
+        <div><span><b>Get clean audio files.</b> Buy or download the album versions; avoid ripping YouTube audio. Note which file we use; every time here comes from it.</span></div>
+        <div><span><b>Map both songs.</b> Import both, add a Label Track, press Ctrl/Cmd+B at each section's first downbeat. Export the labels as our cue sheet and type them in above.</span></div>
+        <div><span><b>Cut and arrange.</b> Trim McGraw to intro, V1, CH1 and the bridge; cut on downbeats with 10–20 ms fades so nothing clicks.</span></div>
+        <div><span><b>Make the riser.</b> Record a radio between stations or a buzzing light, or use a Freesound clip (check the license). Rise, then cut dead on the Oasis downbeat.</span></div>
+        <div><span><b>Match loudness</b> to about −14 LUFS so the songs feel equally loud.</span></div>
+        <div><span><b>Export and lock</b> <code>MASTER_v1_2026-10-15.wav</code> (48 kHz WAV). From the first shoot on, never change timing; if we must, make v2 and write down what moved.</span></div>
+        <div><span><b>Make playback clips</b> for each section with a beep and a 4-beat count-in. Play them from a wired speaker or the phone's own speaker, never Bluetooth (it makes mouths look late).</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Music checklist</h3>
+      <div data-checklist="music"></div>
+      <p class="small muted" style="margin-top:10px"><b>Copyright (not legal advice):</b> both songs are under copyright. Class showing is the safe zone; YouTube Content ID will almost certainly flag both if posted publicly. Post unlisted if we share it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOOD BOARD -->
+<section class="tab" id="tab-mood" aria-labelledby="h-mood" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-mood">Mood board</h2>
+      <p class="lede">Two worlds that meet in one frame: the older self in a dusty, faded void, and the young selves in electric color. Our <a href="https://ca.pinterest.com/ava_giguere/tdm-155ai-project-1/" target="_blank" rel="noopener">Pinterest board</a> is copied below (55 of its 81 pins), each sorted into a world with a note on what to take from it. Add more by dropping in screenshots.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3><span class="chip M">McGraw world</span> Then: the older self</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#f4f1ea"></i><span>White void</span><code>#F4F1EA</code></div>
+        <div class="sw"><i style="background:#b8a888"></i><span>Dusty sand</span><code>#B8A888</code></div>
+        <div class="sw"><i style="background:#6f6a5f"></i><span>Faded denim grey</span><code>#6F6A5F</code></div>
+        <div class="sw"><i style="background:#8c6a43"></i><span>Hat-brim brown</span><code>#8C6A43</code></div>
+        <div class="sw"><i style="background:#2f3437"></i><span>Shadow teal</span><code>#2F3437</code></div>
+      </div>
+      <ul class="small" style="margin:12px 0 0;padding-left:1.2em">
+        <li>Saturation 30–50%, lifted blacks, soft vignette; one lamp from the side.</li>
+        <li>Cowboy hat, cardigan, white shirt, jeans; barefoot like McGraw, or boots.</li>
+        <li>A blown-out white room with black-and-white home-movie screens drifting around.</li>
+        <li>Slow push-ins, long takes, dissolves and fades through white.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="chip O">Oasis world</span> Now: the young selves</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#1e5eff"></i><span>Electric blue</span><code>#1E5EFF</code></div>
+        <div class="sw"><i style="background:#ff4fa3"></i><span>Eye-badge pink</span><code>#FF4FA3</code></div>
+        <div class="sw"><i style="background:#ffd400"></i><span>Lightning yellow</span><code>#FFD400</code></div>
+        <div class="sw"><i style="background:#a3122a"></i><span>Crimson brick</span><code>#A3122A</code></div>
+        <div class="sw"><i style="background:#111111"></i><span>Sunglasses black</span><code>#111111</code></div>
+      </div>
+      <ul class="small" style="margin:12px 0 0;padding-left:1.2em">
+        <li>Full saturation, daylight and neon; RGB light flashes on the hook.</li>
+        <li>Sunglasses, bright jackets, Harvard Square brick and shop signs.</li>
+        <li>Cut-out collage energy: frames tumbling, TV walls, lightning on the word.</li>
+        <li>Handheld, cuts every 1–2 s, walking in step on the beat.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="head"><h3 style="margin:0">Our board</h3>
+      <div class="row">
+        <select id="moodWorld" aria-label="Which world"><option value="both">Both worlds</option><option value="M">McGraw world</option><option value="O">Oasis world</option></select>
+        <label class="btn" id="moodUploadLabel">Upload images<input type="file" id="moodFile" accept="image/*" multiple hidden></label>
+      </div>
+    </div>
+    <div class="drop" id="moodDrop" style="margin:12px 0">Drop pin screenshots or photos here (or paste with Ctrl/Cmd+V).</div>
+    <form id="moodNoteForm" class="row" style="margin-bottom:14px">
+      <input type="text" id="moodNote" placeholder="Add a note or a link to the board" style="flex:1 1 240px">
+      <button class="btn" type="submit">Add note</button>
+    </form>
+    <div class="filters" id="moodFilters" style="margin-bottom:12px"></div>
+    <div class="moodgrid" id="moodGrid"></div>
+  </div>
+</section>
+
+<!-- FILES -->
+<section class="tab" id="tab-files" aria-labelledby="h-files" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-files">Keeping our files together</h2>
+      <p class="lede">One shared cloud folder for media, one person holding the edit project, and names that sort themselves. Video never goes in the git notebook; notes and docs do.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Where everything is</h3>
+      <div class="tree">tdm155ai - ava giguere/  (OneDrive)
+├── videos/
+│   ├── Live Like You Were Electric - edit v1 … v5.mp4   (1080p)
+│   ├── … (small).mp4                                    (720p to share)
+│   └── the two songs' official videos (our audio source)
+├── music-video-edit/   the edit scripts (render5.mjs = v5),
+│                       lyrics.json (caption slots), screen clips
+└── Development/tdm155ai-week-5/
+    ├── tracker/album/  the scrapbook: photos, template, pages
+    └── notebook/       our notes
+Downloads/
+├── hyper_a … hyper_d.mp4   the Learning Lab recordings (4K)
+└── IMG_0153 … IMG_1985.MOV the home videos</div>
+      <p class="small muted" style="margin-top:10px">Phone clips live on the Footage tab (uploaded copies). The board's video copies are web-sized; the full files are in <code>videos/</code>.</p>
+    </div>
+    <div class="panel">
+      <h3>Naming that sorts itself</h3>
+      <p class="small">Rename clips the evening of each shoot, while we still remember them:</p>
+      <div class="tree">2026-10-18_CVS_S10_T03_A.mov
+│          │          │   │   └ camera (A/B) or who filmed
+│          │          │   └ take number
+│          │          └ shot number from the Shots tab
+│          └ location, no spaces
+└ shoot date (sorts by day)</div>
+      <ul class="small" style="margin:12px 0 0;padding-left:1.2em">
+        <li>Exports: <code>Live Like You Were Electric - edit v5.mp4</code>. Never overwrite; bump the version.</li>
+        <li>Keep a one-line shot log in each footage folder (<code>log.txt</code>): best takes, problems.</li>
+        <li>Backups: phone → shared folder the same day, then a laptop copy before deleting anything from phones.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel prose">
+      <h3>Who holds what</h3>
+      <p><b>The edit is a script</b> (<code>music-video-edit/render5.mjs</code>) that Claude runs: every shot, sync offset and effect is a line in it, so a change re-renders in minutes. We review each version on the Video edit iterations tab and send notes.</p>
+      <p><b>Footage:</b> whoever filmed uploads it that day into the dated folder. Phone videos: AirDrop or the Drive app at original quality; don't send through iMessage or WhatsApp (they compress).</p>
+      <p><b>The notebook repo</b> (<code>tdm155ai-week-5</code>) keeps the how-tos, research and our written notes. Big media stays out of git.</p>
+    </div>
+    <div class="panel"><h3>Files checklist</h3><div data-checklist="files"></div></div>
+  </div>
+</section>
+
+<!-- EDITING -->
+<section class="tab" id="tab-editing" aria-labelledby="h-edit" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-edit">Editing</h2>
+      <p class="lede">How the video was actually cut: Claude edited it with ffmpeg, driven by a script, from our notes on each version (see Video edit iterations). The steps below are the real ones.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>The order of work</h3>
+      <div class="steps small">
+<div><span><b>Measure the songs.</b> Tempo and beat grid for each (Oasis 125.5 BPM, McGraw 80 BPM), and where each section starts, so every cut can land on a beat.</span></div>
+        <div><span><b>Sync the takes.</b> The green-screen takes are matched to the songs through the room audio; the phone takes through the song playing quietly on a phone. Felicity's Joe's take had no sync, so it's used as a reaction shot.</span></div>
+        <div><span><b>Build the blocks.</b> Six blocks of the two songs, five switches. Every shot is placed by song time, so lip-sync survives every change.</span></div>
+        <div><span><b>Key the green screen.</b> The clean camera is keyed into the white room; the live composites are used only where we're lined up with the background. The fish is rebuilt on the clean dock photo.</span></div>
+        <div><span><b>White room and screens.</b> Floating black-and-white screens of our footage and home videos, punch-ins that follow whoever is performing, x-ray hands on the x-rays line.</span></div>
+        <div><span><b>Effects.</b> Beat punches, flashes and RGB split on the lightning chorus, a wall of TVs, a strobing build, slow motion on the clock, glow and grain in the McGraw finale.</span></div>
+        <div><span><b>Switches.</b> 3-second mixes with a dissolve; the last is a VHS rewind.</span></div>
+        <div><span><b>Captions.</b> Ready in two styles; they appear once the lines are typed into <code>lyrics.json</code>.</span></div>
+        <div><span><b>Export.</b> H.264, 1080p, 24 fps, AAC 320 kb/s, both songs levelled to about −14 LUFS. A 720p copy to share and a 960×540 copy for this board.</span></div>
+      </div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr">
+      <div class="panel"><h3>Editing checklist</h3><div data-checklist="edit"></div></div>
+      <div class="panel prose">
+        <h3>When it looks wrong</h3>
+        <ul class="small">
+          <li><b>Mouths late:</b> slip the clip 2–4 frames earlier. If every clip is late, the playback was Bluetooth.</li>
+          <li><b>Green edges around hair or the hat:</b> raise the key's clean black, add a light edge erode, spill suppression on.</li>
+          <li><b>Boxes look messy:</b> fewer boxes, typed positions, same border and gutter everywhere.</li>
+          <li><b>Timeline stutters:</b> render the box grid in place or make proxies.</li>
+          <li><b>Cut feels abrupt at the switch:</b> add the riser under a 2–4 frame white flash, or move the cut one beat.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="tab" id="tab-logistics" aria-labelledby="h-log" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-log">Locations &amp; gear</h2>
+      <p class="lede">Where we film, what's still undecided, and what to pack for each shoot.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="head"><h3 style="margin:0">Where we film</h3><button type="button" class="btn" id="addPlace">+ Add place</button></div><div id="places"></div></div>
+    <div class="panel"><div class="head"><h3 style="margin:0">Decisions to make together</h3><button type="button" class="btn" id="addDecision">+ Add question</button></div><div id="decisions"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Shoot-day gear checklist</h3><p class="small muted">Untick everything with "Reset" before each shoot.</p><div data-checklist="gear"></div><button type="button" class="btn" id="resetGear" style="margin-top:10px">Reset gear list</button></div>
+    <div class="panel prose">
+      <h3>Shoot-day reminders</h3>
+      <ul class="small">
+        <li>Check the weather two days before and the morning of; decide go or no-go by 10 am and tell everyone. Log the call on the <a href="#onset">On set</a> tab.</li>
+        <li>Exact sunset, golden hour and blue hour for each shoot day are on the <a href="#onset">On set</a> tab.</li>
+        <li>Clap-slate every take so clips sync by waveform.</li>
+        <li>Keep walkways clear and the speaker at a friendly volume; don't make strangers the subject of a shot.</li>
+        <li>Upload and rename footage the same evening.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section class="tab" id="tab-credits" aria-labelledby="h-credits" hidden>
+  <div class="head">
+    <div>
+      <h2 id="h-credits">Credits</h2>
+      <p class="lede">Live Like You Were Electric: a music video by Ava Giguere and Felicity for TDM 155AI, Making Stuff in the Age of AI (Harvard, fall 2026), Unit 2.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel prose">
+      <h3>Music</h3>
+      <p><b>"She's Electric"</b> by Oasis. Written by Noel Gallagher. From <i>(What's the Story) Morning Glory?</i> (Creation Records, 1995).</p>
+      <p><b>"Live Like You Were Dying"</b> by Tim McGraw. Written by Tim Nichols and Craig Wiseman (Curb Records, 2004).</p>
+      <p class="small muted">Both songs are under copyright and used here for a class project only. The audio comes from the official videos. If the video is shared outside class, post it unlisted.</p>
+      <h3>Made by</h3>
+      <p><b>Ava Giguere and Felicity:</b> concept, performance, filming, footage notes and direction.</p>
+      <p><b>With</b> our friends in the airport, plane and hacky-sack footage (including Lily and Maya).</p>
+      <p><b>Editing:</b> Claude (Anthropic), from our notes on each version, with ffmpeg. <b>Production board:</b> built with Claude.</p>
+    </div>
+    <div class="panel prose">
+      <h3>Footage and photos</h3>
+      <p><b>Green screen:</b> filmed in the Harvard Learning Lab, Oct 29.</p>
+      <p><b>Harvard Square:</b> CVS, Joe's Pizza, C'est Bon, the clock outside the bank, the sidewalks; the Harvard T station; a clothing store on Newbury Street.</p>
+      <p><b>Travel:</b> the airport, the takeoff and the plane photos.</p>
+      <p><b>Home videos and childhood photos:</b> our families.</p>
+      <p><b>Scrapbook:</b> our photos on a Canva template.</p>
+      <h3>Green-screen backgrounds</h3>
+      <p class="small">Keyed live during the shoot from videos and stock pages open in the browser, as their titles appeared on screen. Not separately licensed; used for class only.</p>
+      <ul class="small">
+        <li>Skydiving: "Falling Through Clouds – POV Skydive" and a POV skydive clip watermarked "Czer0"</li>
+        <li>Rocky Mountain: "Would you climb this in Rocky Mountain National Park?"</li>
+        <li>Bull ride: "Montana Custom Bull Ride (GoPro) – Chickasha Rodeo (June 2014)"</li>
+        <li>Lightning: "Electricity Flowing – 4K Relaxing Screensaver"</li>
+        <li>Cliff edge: iStock (cliff stock photos)</li>
+        <li>Fishing dock: Adobe Stock ("fishing dock")</li>
+        <li>Rock climbing and the concert laser stages: YouTube videos (titles not visible in the recording)</li>
+      </ul>
+      <h3>Type</h3>
+      <p class="small">Big Shoulders Display, Playfair Display, Figtree and IBM Plex Mono (Google Fonts).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  // ---------- small helpers ----------
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "style") el.setAttribute("style", v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return el;
+  };
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const parseDay = (s) => { const [y, m, d] = String(s || "").split("-").map(Number); return y ? new Date(y, m - 1, d) : null; };
+  const fmtDay = (s) => { const d = parseDay(s); return d ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "No date"; };
+  const fmtShort = (s) => { const d = parseDay(s); return d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "—"; };
+  const mondayOf = (s) => { const d = parseDay(s); if (!d) return null; const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d; };
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const secs = (t) => { const v = String(t ?? "").trim(); if (!v) return NaN; const p = v.split(":").map(Number); if (p.some((x) => !Number.isFinite(x))) return NaN; return p.reduce((a, b) => a * 60 + b, 0); };
+  const clock = (s) => { if (!Number.isFinite(s)) return "–"; const m = Math.floor(s / 60); return `${m}:${String(Math.round(s - m * 60)).padStart(2, "0")}`; };
+  const statusEl = $("#status");
+  const say = (msg, bad = false) => { statusEl.textContent = msg; statusEl.classList.toggle("bad", bad); };
+
+  // ---------- countdown ----------
+  const due = new Date(2026, 10, 6);
+  const left = Math.ceil((due - parseDay(today())) / 86400000);
+  $("#daysLeft").textContent = left >= 0 ? left : 0;
+  if (left < 0) $("#dueLine").textContent = "the final was due Nov 6";
+
+  // ---------- tabs ----------
+  const tabIds = ["plan", "shots", "footage", "scrapbook", "iterations", "onset", "link", "music", "practice", "inspiration", "mood", "files", "editing", "logistics", "credits"];
+  const showTab = (id) => {
+    if (!tabIds.includes(id)) id = "plan";
+    for (const t of tabIds) $(`#tab-${t}`).hidden = t !== id;
+    for (const a of document.querySelectorAll("#tabs a")) a.setAttribute("aria-current", a.getAttribute("href") === `#${id}` ? "page" : "false");
+    store("lle-tab", id);
+  };
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+  showTab(location.hash.slice(1) || store("lle-tab") || "plan");
+
+  // ---------- shared state ----------
+  const state = { tasks: [], shots: [], footage: [], places: [], decisions: [], finds: [], mood: [], takes: [], shootdays: [], checks: {}, clips: {}, music: {}, link: {}, forecast: {} };
+  let db = null, assets = null, downloads = null, canWrite = true;
+  const write = async (fn, okMsg) => {
+    if (!db) { say("The shared board isn't connected, so changes can't be saved right now.", true); return false; }
+    if (!canWrite) { say("You can view this board, but only editors can change it.", true); return false; }
+    try { await fn(); if (okMsg) say(okMsg); return true; }
+    catch (e) {
+      if (e?.code === "invalid_argument") { canWrite = false; say("This board is read-only for you. Ask Ava to share it with you as an editor.", true); }
+      else if (e?.code === "quota_exceeded") say("The board is full. Delete some old tasks or images and try again.", true);
+      else say(`Couldn't save: ${e?.message || "try again in a moment"}.`, true);
+      return false;
+    }
+  };
+
+  // Merge a few fields into a shared document, creating it on first use, so two people ticking at once don't overwrite each other.
+  const mergeDoc = async (path, patch) => {
+    try { await db.doc(path).update(patch); }
+    catch (e) { if (e?.code === "invalid_argument") await db.doc(path).set({ ...(path === "state/checks" ? state.checks : path === "state/clips" ? state.clips : {}), ...patch }); else throw e; }
+  };
+
+  // ---------- PLAN ----------
+  const phases = { prep: "Prep", music: "Music", film: "Film", edit: "Edit", admin: "Admin", class: "Class" };
+  const phaseTab = { music: "music", film: "shots", edit: "editing", admin: "logistics", prep: "logistics" };
+  let who = store("lle-who") || "";
+  let hideDone = store("lle-hide") === "1";
+  $("#hideDone").checked = hideDone;
+  $("#hideDone").addEventListener("change", (e) => { hideDone = e.target.checked; store("lle-hide", hideDone ? "1" : "0"); renderPlan(); });
+  for (const b of document.querySelectorAll("[data-who]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.who === who));
+    b.addEventListener("click", () => { who = b.dataset.who; store("lle-who", who); document.querySelectorAll("[data-who]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderPlan(); });
+  }
+  const mine = (t) => !who || t.who === who || t.who === "Both" || !t.who;
+
+  function taskEditor(task, slot) {
+    const t = task || { title: "", due: today(), who: "Both", phase: "prep", notes: "" };
+    const f = h("form", { class: "editor" },
+      h("label", { class: "full" }, "Task", h("input", { type: "text", id: "te-title", required: true, value: t.title })),
+      h("label", {}, "Due", h("input", { type: "date", id: "te-due", value: t.due || "" })),
+      h("label", {}, "Who", h("select", { id: "te-who" }, ["Both", "Ava", "Felicity"].map((w) => h("option", { value: w, selected: t.who === w }, w)))),
+      h("label", {}, "Type", h("select", { id: "te-phase" }, Object.entries(phases).map(([k, v]) => h("option", { value: k, selected: t.phase === k }, v)))),
+      h("label", { class: "full" }, "How / notes", h("textarea", { id: "te-notes", rows: 2 }, t.notes || "")),
+      h("div", { class: "full row" },
+        h("button", { class: "btn primary", type: "submit" }, task ? "Save" : "Add task"),
+        h("button", { class: "btn", type: "button", onclick: () => slot.replaceChildren() }, "Cancel"),
+        task ? h("button", { class: "btn", type: "button", style: "margin-left:auto", onclick: async () => { if (await write(() => db.doc(`tasks/${task.id}`).delete(), "Task deleted.")) slot.replaceChildren(); } }, "Delete") : null));
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = { title: $("#te-title", f).value.trim(), due: $("#te-due", f).value, who: $("#te-who", f).value, phase: $("#te-phase", f).value, notes: $("#te-notes", f).value.trim(), done: task?.done || false };
+      if (!body.title) return;
+      const ok = await write(() => task ? db.doc(`tasks/${task.id}`).update(body) : db.collection("tasks").add({ ...body, created: Date.now() }), task ? "Saved." : "Task added.");
+      if (ok) slot.replaceChildren();
+    });
+    slot.replaceChildren(f);
+    $("#te-title", f).focus();
+  }
+  $("#addTask").addEventListener("click", () => taskEditor(null, $("#taskEditorSlot")));
+
+  function taskRow(t) {
+    const late = !t.done && t.due && t.due < today();
+    const editSlot = h("div", { class: "t-notes" });
+    return h("div", { class: `task${t.done ? " done" : ""}` },
+      h("input", { type: "checkbox", checked: t.done, "aria-label": `Done: ${t.title}`, onchange: (e) => write(() => db.doc(`tasks/${t.id}`).update({ done: e.target.checked, doneAt: e.target.checked ? Date.now() : null })) }),
+      h("span", { class: "t-date" }, fmtShort(t.due)),
+      h("span", { class: "t-title" }, t.title),
+      h("span", { class: "t-tools" },
+        (t.tab || phaseTab[t.phase]) ? h("a", { class: "icon", href: `#${t.tab || phaseTab[t.phase]}`, title: "How to do it" }, "How →") : null,
+        h("button", { class: "icon", type: "button", title: "Edit task", onclick: () => taskEditor(t, editSlot) }, "Edit")),
+      h("span", { class: "t-meta" }, h("span", { class: `chip ${t.phase}` }, phases[t.phase] || t.phase), h("select", { class: "who-sel", "aria-label": `Who does: ${t.title}`, title: "Who's on it", onchange: (e) => write(() => db.doc(`tasks/${t.id}`).update({ who: e.target.value }), `Assigned to ${e.target.value === "Both" ? "both of us" : e.target.value}.`) }, ["Both", "Ava", "Felicity"].map((w) => h("option", { value: w, selected: (t.who || "Both") === w }, w === "Both" ? "Both of us" : w))), late ? h("span", { class: "chip late" }, "Overdue") : null),
+      t.notes ? h("span", { class: "t-notes" }, t.notes) : null,
+      editSlot);
+  }
+
+  function renderPlan() {
+    const all = state.tasks.slice().sort((a, b) => (a.due || "9").localeCompare(b.due || "9") || (a.created || 0) - (b.created || 0));
+    const visible = all.filter(mine);
+    // stats
+    const count = (list) => [list.filter((t) => t.done).length, list.length];
+    const statBox = (label, [d, n], extra) => h("div", { class: "stat" }, h("div", { class: "eyebrow" }, label), h("b", { class: "mono" }, n ? `${d}/${n}` : "–"), extra ? h("span", { class: "small muted" }, extra) : null, h("div", { class: "bar" }, h("i", { style: `width:${n ? Math.round((d / n) * 100) : 0}%` })));
+    const overdue = visible.filter((t) => !t.done && t.due && t.due < today()).length;
+    const shotDone = state.shots.filter((s) => s.status === "shot" || s.status === "in edit").length;
+    $("#stats").replaceChildren(
+      statBox("All tasks", count(visible), overdue ? `${overdue} overdue` : "on track"),
+      statBox("Prep", count(visible.filter((t) => t.phase === "prep" || t.phase === "admin"))),
+      statBox("Music", count(visible.filter((t) => t.phase === "music"))),
+      statBox("Shots filmed", [shotDone, state.shots.length]),
+      statBox("Editing", count(visible.filter((t) => t.phase === "edit"))));
+    // who's on what
+    const horizon7 = iso(new Date(parseDay(today()).getTime() + 7 * 86400000));
+    const unassigned = all.filter((t) => !t.done && (!t.who || t.who === "Both")).length;
+    $("#people").replaceChildren(...["Ava", "Felicity"].map((p) => {
+      const own = all.filter((t) => !t.done && t.who === p);
+      const shared = all.filter((t) => !t.done && (!t.who || t.who === "Both"));
+      const od = own.filter((t) => t.due && t.due < today()).length;
+      const wk = own.filter((t) => t.due && t.due <= horizon7).length;
+      const doneN = all.filter((t) => t.done && t.who === p).length;
+      const next = own.slice(0, 4);
+      return h("div", { class: "person" },
+        h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "nm" }, p),
+          h("button", { type: "button", class: "btn", "aria-pressed": String(who === p), onclick: () => { const b = document.querySelector(`[data-who="${who === p ? "" : p}"]`); b?.click(); } }, who === p ? "Show both" : `Only ${p}'s`)),
+        h("div", { class: "small mono muted" }, `${own.length} open · ${wk} due this week${od ? ` · ${od} overdue` : ""} · ${doneN} done`),
+        next.length ? h("ol", {}, next.map((t) => h("li", {}, h("span", { class: "mono muted" }, fmtShort(t.due), " "), t.title))) : h("p", { class: "small muted", style: "margin:0" }, own.length ? "" : `Nothing assigned to ${p} yet. Use the name menu on any task.`),
+        h("div", { class: "small muted" }, `Plus ${shared.length} shared task${shared.length === 1 ? "" : "s"}.`));
+    }));
+    if (unassigned) $("#people").append(h("p", { class: "small muted", style: "grid-column:1/-1;margin:0" }, `${unassigned} open tasks are still marked "Both of us". Pick a name on each so nothing falls through the gap.`));
+    // this week (overdue + next 7 days)
+    const horizon = iso(new Date(parseDay(today()).getTime() + 7 * 86400000));
+    const soon = visible.filter((t) => !t.done && (!t.due || t.due <= horizon));
+    $("#thisWeek").replaceChildren(
+      h("div", { class: "head" }, h("h3", { style: "margin:0" }, "Next 7 days"), h("span", { class: "small muted" }, `${soon.length} to do, including anything overdue`)),
+      soon.length ? h("div", {}, soon.map(taskRow)) : h("p", { class: "empty" }, state.tasks.length ? "Nothing due this week. Nice." : "No tasks yet. Use “+ Add task” to start the plan."));
+    // by week
+    const groups = new Map();
+    for (const t of visible) {
+      if (hideDone && t.done) continue;
+      const m = mondayOf(t.due);
+      const key = m ? iso(m) : "none";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(t);
+    }
+    const weeks = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const weekName = (k) => {
+      if (k === "none") return ["No date", ""];
+      const m = parseDay(k), e = new Date(m); e.setDate(e.getDate() + 6);
+      const labels = { "2026-10-12": "Week 6 · Studies", "2026-10-19": "Week 7 · Editing", "2026-10-26": "Week 8 · Podcast", "2026-11-02": "Final week" };
+      return [labels[k] || "Week", `${fmtShort(k)} – ${fmtShort(iso(e))}`];
+    };
+    $("#weeks").replaceChildren(
+      h("h3", {}, "Everything, by week"),
+      ...weeks.length ? weeks.map(([k, list]) => { const [name, range] = weekName(k); const done = list.filter((t) => t.done).length; return h("div", { class: "week" }, h("header", {}, h("h3", {}, name), h("span", { class: "small muted mono" }, `${range} · ${done}/${list.length} done`)), list.map(taskRow)); })
+        : [h("p", { class: "empty" }, "Tasks appear here by week once they're added.")]);
+  }
+
+  // ---------- SHOTS ----------
+  const shotStates = ["idea", "ready", "shot", "in edit"];
+  const shotColors = { idea: "var(--line)", ready: "var(--mcg)", shot: "var(--oas)", "in edit": "var(--ok)" };
+  function shotEditor(shot, slot) {
+    const s = shot || { n: String(state.shots.length + 1), section: "", desc: "", location: "", framing: "", move: "", day: "", est: "", notes: "", status: "idea" };
+    const f = h("form", { class: "editor" },
+      h("label", {}, "#", h("input", { type: "text", id: "se-n", value: s.n })),
+      h("label", {}, "Section", h("input", { type: "text", id: "se-section", value: s.section, placeholder: "M-CH1, O-OUTRO…" })),
+      h("label", { class: "full" }, "What we see", h("input", { type: "text", id: "se-desc", required: true, value: s.desc })),
+      h("label", {}, "Location", h("input", { type: "text", id: "se-loc", value: s.location })),
+      h("label", {}, "Framing", h("input", { type: "text", id: "se-framing", value: s.framing })),
+      h("label", {}, "Camera move", h("input", { type: "text", id: "se-move", value: s.move })),
+      h("label", {}, "Time", h("input", { type: "text", id: "se-est", value: s.est, placeholder: "20 min" })),
+      h("label", { class: "full" }, "Notes", h("input", { type: "text", id: "se-notes", value: s.notes })),
+      h("div", { class: "full row" },
+        h("button", { class: "btn primary", type: "submit" }, shot ? "Save shot" : "Add shot"),
+        h("button", { class: "btn", type: "button", onclick: () => slot.replaceChildren() }, "Cancel"),
+        shot ? h("button", { class: "btn", type: "button", style: "margin-left:auto", onclick: async () => { if (await write(() => db.doc(`shots/${shot.id}`).delete(), "Shot deleted.")) slot.replaceChildren(); } }, "Delete") : null));
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = (id) => $(`#${id}`, f).value.trim();
+      const body = { n: v("se-n"), section: v("se-section"), day: s.day || "", desc: v("se-desc"), location: v("se-loc"), framing: v("se-framing"), move: v("se-move"), est: v("se-est"), notes: v("se-notes"), status: s.status };
+      if (await write(() => shot ? db.doc(`shots/${shot.id}`).update(body) : db.collection("shots").add(body), "Shot saved.")) slot.replaceChildren();
+    });
+    slot.replaceChildren(f);
+  }
+  $("#addShot").addEventListener("click", () => shotEditor(null, $("#shotEditorSlot")));
+  // The finished cut (v5): six blocks, the two songs trading places, joined by 3-second mixes (the last a VHS rewind).
+  // Song times in seconds; t0 is where each block starts in the video. Block 4 jumps inside the McGraw chorus.
+  const V5 = [
+    { song: "O", from: 13.4, to: 47.822, t0: 0, see: "Harvard Square: the title over the walk, CVS (\u201cShe's electric\u201d), Joe's, the clock, the store, the guitar on the laser stage" },
+    { song: "M", from: 16.546, to: 76.546, t0: 37.422, see: "The white room: verse 1 (x-ray hands), home-video screens; skydiving, Rocky Mountain and the bull on their lines" },
+    { song: "O", from: 47.822, to: 101.368, t0: 100.422, see: "The guitar stage, the C'est Bon lip-sync, the airport and takeoff, the T station, lightning on the hook" },
+    { song: "M", from: 76.546, to: 88.546, jumpTo: 169.542, jumpEnd: 187.542, t0: 156.968, see: "The white room: chorus 1 ends, then a seamless jump to the end of chorus 2 (the black dress)" },
+    { song: "O", from: 128.141, to: 200.792, t0: 189.928, see: "Scrapbook flip, a wall of TVs, the fish and the cliff, the strobing guitar, then chorus 2 in the lightning with beat hits" },
+    { song: "M", from: 187.542, to: 257.5, t0: 265.597, see: "The finale: the bucket list again in color, both of us together, the home videos return in color, the scrapbook collage and title" },
+  ];
+  const V5_TOTAL = 335.555, V5_MIX = 3;
+  const blockLen = (b) => (b.jumpTo ? b.to - b.from + b.jumpEnd - b.jumpTo - 0.04 : b.to - b.from);
+  const v5Out = (song, t) => { for (const b of V5) { if (b.song !== song) continue; if (t >= b.from && t < b.to) return b.t0 + t - b.from; if (b.jumpTo && t >= b.jumpTo && t < b.jumpEnd) return b.t0 + b.to - b.from - 0.04 + t - b.jumpTo; } return null; };
+  // Each shot's uses: [{ song, from, to, note }] in song seconds; the v5 time is worked out from the cut above.
+  function whenLines(s) {
+    const uses = Array.isArray(s.uses) ? s.uses : [];
+    if (!uses.length) return s.status === "in edit" ? null : h("div", { class: "when" }, h("span", { class: "out" }, "Not in v5"));
+    return uses.map((u) => {
+      const a = v5Out(u.song, u.from), b = v5Out(u.song, u.to - 0.01), v = VIDEO[u.song];
+      return h("div", { class: "when" },
+        h("span", { class: `chip ${u.song}` }, songName[u.song]),
+        h("span", { class: "tc", title: "Time in the song" }, `${clock(u.from)}–${clock(u.to)}`),
+        u.note ? h("span", { class: "why" }, u.note) : null,
+        a !== null && b !== null ? h("span", { class: "ed" }, `· v5 ${clock(a)}–${clock(b)}`) : h("span", { class: "out" }, "· not in v5"),
+        v ? h("a", { href: `https://www.youtube.com/watch?v=${v.id}&t=${Math.round(u.from)}s`, target: "_blank", rel: "noopener", title: "Hear it on YouTube" }, "▶ hear it") : null);
+    });
+  }
+  const mins = (est) => { const m = String(est || "").match(/(\d+)\s*min/); const hr = String(est || "").match(/(\d+(?:\.\d+)?)\s*h/); return (m ? +m[1] : 0) + (hr ? +hr[1] * 60 : 0); };
+
+  // Location groups for the shot list: the first pattern that matches a shot's location wins.
+  const PLACES = [
+    ["Learning Lab (green screen)", /learning lab|green screen/i],
+    ["Harvard Square", /square|joe's|cvs|c'est bon/i],
+    ["Harvard T station", /t station/i],
+    ["Newbury Street", /newbury/i],
+    ["The airport and the plane", /airport|plane/i],
+    ["Home videos and the scrapbook", /home video|scrapbook/i],
+  ];
+  const placeGroup = (loc) => { const l = String(loc || "").trim(); if (!l) return "Somewhere not set"; const hit = PLACES.find(([, rx]) => rx.test(l)); return hit ? hit[0] : l; };
+  function renderShots() {
+    const shots = state.shots.slice().sort((a, b) => (parseFloat(a.n) || 0) - (parseFloat(b.n) || 0));
+    const n = shots.length || 1;
+    $("#shotStack").replaceChildren(...shotStates.map((s) => h("i", { style: `width:${(shots.filter((x) => x.status === s).length / n) * 100}%;background:${shotColors[s]}` })));
+    $("#shotSummary").textContent = shots.length ? shotStates.map((s) => `${shots.filter((x) => x.status === s).length} ${s}`).join(" · ") : "";
+    const byPlace = new Map();
+    for (const s of shots) { const k = placeGroup(s.location); if (!byPlace.has(k)) byPlace.set(k, []); byPlace.get(k).push(s); }
+    const order = PLACES.map((x) => x[0]);
+    const rank = (k) => { const i = order.indexOf(k); return i < 0 ? (k === "Somewhere not set" ? 999 : 500) : i; };
+    const days = [...byPlace.entries()].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
+    if (!shots.length) { $("#shotDays").replaceChildren(h("p", { class: "empty" }, "No shots yet.")); return; }
+    $("#shotDays").replaceChildren(...days.map(([day, list]) => {
+      const total = list.reduce((a, s) => a + mins(s.est), 0);
+      const done = list.filter((s) => s.status === "shot" || s.status === "in edit").length;
+      const places = [...new Set(list.map((s) => s.location).filter(Boolean))];
+      return h("div", { class: "panel" },
+        h("div", { class: "dayhead" }, h("h3", { style: "margin:0" }, day), h("span", { class: "small muted mono" }, `${list.filter((x) => x.status === "in edit").length} of ${list.length} in v5`)),
+        places.length ? h("p", { class: "small muted", style: "margin:4px 0 8px" }, places.join(" · ")) : null,
+        list.map((s) => {
+          const slot = h("div", { style: "grid-column:1/-1" });
+          return h("div", { class: "shot" },
+            h("span", { class: "n" }, s.n),
+            h("div", {}, h("div", { class: "d" }, s.desc), h("div", { class: "meta" }, [s.section, s.location, s.framing, s.move, s.est].filter(Boolean).join(" · ")), s.notes ? h("div", { class: "meta" }, s.notes) : null, whenLines(s), takeSummary(s), footageOf(s.id).length ? h("a", { class: "footlink", href: "#footage" }, `▶ ${footageOf(s.id).length} clip${footageOf(s.id).length === 1 ? "" : "s"} filmed`) : null),
+            h("div", { class: "row", style: "justify-content:flex-end" },
+              h("button", { class: "st", type: "button", "data-s": s.status || "idea", title: "Move to the next status", onclick: () => write(() => db.doc(`shots/${s.id}`).update({ status: shotStates[(shotStates.indexOf(s.status) + 1) % shotStates.length] })) }, s.status || "idea"),
+              h("button", { class: "icon", type: "button", onclick: () => shotEditor(s, slot) }, "Edit")),
+            slot);
+        }));
+    }));
+  }
+
+  // ---------- INSPIRATION ----------
+  let clips = [];
+  const catNames = {
+    "original-mcgraw": "McGraw original", "original-oasis": "Oasis original", "walk-and-attitude": "Walk & attitude",
+    "levitation": "Floating chair", "green-screen": "Green screen", "pip-grid": "Picture-in-picture", "electric-fx": "Electric effects",
+    "color-transition": "Color & old film", "match-cut": "Match cuts", "collage-animation": "Collage & album", "lip-sync": "Lip-sync",
+    "music-edit": "Music editing", "story": "Story references", "ours": "Our finds",
+  };
+  let clipCat = store("lle-cat") || "all";
+  const clipStates = [["", "Not yet"], ["want", "Want to try"], ["tried", "Tried it"], ["using", "Using it"]];
+  const ytLink = (c) => {
+    if (c.url) return c.url;
+    return c.id ? `https://www.youtube.com/watch?v=${c.id}${c.start ? `&t=${c.start}s` : ""}` : "#";
+  };
+  function renderClips() {
+    const ours = state.finds.map((f) => ({ key: `find-${f.id}`, url: f.url, title: f.title, channel: "Added by us", category: "ours", component: f.forPart, copy: f.note, start: 0, find: f }));
+    const list = clips.map((c, i) => ({ ...c, key: c.id ? `${c.id}-${c.start || 0}` : `c${i}` })).concat(ours);
+    const cats = ["all", ...Object.keys(catNames).filter((k) => list.some((c) => c.category === k))];
+    if (!cats.includes(clipCat)) clipCat = "all";
+    $("#clipFilters").replaceChildren(...cats.map((k) => h("button", { type: "button", "aria-pressed": String(clipCat === k), onclick: () => { clipCat = k; store("lle-cat", k); renderClips(); } },
+      k === "all" ? `All (${list.length})` : `${catNames[k]} (${list.filter((c) => c.category === k).length})`)),
+      h("button", { type: "button", "aria-pressed": String(clipCat === "using"), onclick: () => { clipCat = "using"; renderClips(); } }, `Using (${list.filter((c) => state.clips[c.key] === "using").length})`));
+    const shown = list.filter((c) => clipCat === "all" || c.category === clipCat || (clipCat === "using" && state.clips[c.key] === "using"));
+    if (!list.length) { $("#clips").replaceChildren(h("p", { class: "empty" }, "Loading the clip library…")); return; }
+    $("#clips").replaceChildren(...shown.map((c) => {
+      const st = state.clips[c.key] || "";
+      return h("article", { class: `clip${st === "using" ? " using" : ""}` },
+        h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, catNames[c.category] || c.category), c.difficulty ? h("span", { class: `diff ${c.difficulty}` }, c.difficulty) : null),
+        h("div", { class: "ttl" }, h("a", { href: ytLink(c), target: "_blank", rel: "noopener" }, c.title)),
+        c.channel ? h("div", { class: "src" }, c.channel) : null,
+        h("a", { class: "play", href: ytLink(c), target: "_blank", rel: "noopener" }, "▶ ", c.start ? `Watch from ${clock(c.start)}` : "Watch"),
+        c.component ? h("div", { class: "comp" }, h("b", {}, "For: "), c.component) : null,
+        c.copy ? h("div", { class: "copy" }, c.copy) : null,
+        c.note ? h("div", { class: "small muted" }, c.note) : null,
+        h("select", { "aria-label": `Status of ${c.title}`, onchange: (e) => write(() => mergeDoc("state/clips", { [c.key]: e.target.value })) }, clipStates.map(([v, l]) => h("option", { value: v, selected: st === v }, l))),
+        c.find ? h("button", { class: "icon", type: "button", style: "justify-self:start", onclick: () => write(() => db.doc(`finds/${c.find.id}`).delete(), "Removed.") }, "Remove find") : null);
+    }));
+  }
+  $("#findForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const url = $("#findUrl").value.trim();
+    if (!/^https?:\/\//i.test(url)) { say("Links need to start with https://", true); return; }
+    const ok = await write(() => db.collection("finds").add({ url, title: $("#findTitle").value.trim(), forPart: $("#findFor").value.trim(), note: $("#findNote").value.trim(), created: Date.now() }), "Saved to Our finds.");
+    if (ok) e.target.reset();
+  });
+  fetch("clips.json").then((r) => r.ok ? r.json() : []).then((data) => { clips = Array.isArray(data) ? data : []; renderClips(); }).catch(() => { clips = []; renderClips(); });
+
+  // ---------- MUSIC ----------
+  const songs = {
+    // Section starts measured from our files (the official videos' audio); bridge and outro starts are estimates.
+    M: { len: 266.7, sections: [["M-INTRO", 0, ""], ["M-V1", 25.3, ""], ["M-CH1", 63.9, ""], ["M-V2", 106.3, ""], ["M-CH2", 144.9, ""], ["M-BRIDGE", 182, ""], ["M-CH3", 195.9, ""], ["M-OUTRO", 238.5, ""]] },
+    O: { len: 222.3, sections: [["O-INTRO", 0, ""], ["O-V1", 24.9, ""], ["O-PRE1", 55, ""], ["O-CH1", 83, ""], ["O-V2", 117, ""], ["O-PRE2", 143.1, ""], ["O-CH2", 171.1, ""], ["O-OUTRO", 189, ""]] },
+  };
+  const defaultKeep = { "M-INTRO": true, "M-V1": true, "M-CH1": true, "M-CH2": true, "M-BRIDGE": true, "M-CH3": true, "M-OUTRO": true, "O-INTRO": true, "O-V1": true, "O-PRE1": true, "O-CH1": true, "O-V2": true, "O-PRE2": true, "O-CH2": true, "O-OUTRO": true };
+  const musicVal = (song, label) => { const v = state.music?.starts?.[label]; return Number.isFinite(v) ? v : null; };
+  const startOf = (song, label) => musicVal(song, label) ?? songs[song].sections.find((s) => s[0] === label)[1];
+  const lenOf = (song) => (Number.isFinite(state.music?.len?.[song]) ? state.music.len[song] : songs[song].len);
+  const kept = (label) => (state.music?.keep && label in state.music.keep ? state.music.keep[label] : !!defaultKeep[label]);
+  let musicSaving = Promise.resolve();
+  const saveMusic = (patch) => {
+    const next = { ...state.music, starts: { ...(state.music.starts || {}) }, len: { ...(state.music.len || {}) }, keep: { ...(state.music.keep || {}) }, bpm: { ...(state.music.bpm || {}) }, gap: state.music.gap ?? 3, ...patch };
+    state.music = next;
+    renderMusic();
+    musicSaving = musicSaving.then(() => write(() => db.doc("state/music").set(next), "Cue sheet saved."));
+  };
+  function cueSheet(song) {
+    const secs_ = songs[song].sections;
+    const rows = secs_.map(([label], i) => {
+      const start = startOf(song, label);
+      const next = i + 1 < secs_.length ? startOf(song, secs_[i + 1][0]) : lenOf(song);
+      const isEst = musicVal(song, label) === null;
+      const input = h("input", { type: "text", value: clock(start), class: isEst ? "est" : "", "aria-label": `${label} start`, onchange: (e) => { const v = secs(e.target.value); if (Number.isFinite(v)) saveMusic({ starts: { ...(state.music.starts || {}), [label]: v } }); else e.target.value = clock(start); } });
+      return h("div", { class: "cue" },
+        h("input", { type: "checkbox", checked: kept(label), "aria-label": `Keep ${label}`, onchange: (e) => saveMusic({ keep: { ...(state.music.keep || {}), [label]: e.target.checked } }) }),
+        h("span", { class: "lbl" }, label), input, h("span", { class: "len" }, clock(next - start)));
+    });
+    const lenIsEst = !Number.isFinite(state.music?.len?.[song]);
+    rows.push(h("div", { class: "cue" }, h("span"), h("span", { class: "lbl" }, "Song ends"),
+      h("input", { type: "text", value: clock(lenOf(song)), class: lenIsEst ? "est" : "", "aria-label": "Song length", onchange: (e) => { const v = secs(e.target.value); if (Number.isFinite(v)) saveMusic({ len: { ...(state.music.len || {}), [song]: v } }); } }), h("span")));
+    return rows;
+  }
+  function renderMusic() {
+    $("#cueM").replaceChildren(...cueSheet("M"));
+    $("#cueO").replaceChildren(...cueSheet("O"));
+    $("#musicLede").textContent = "Our soundtrack as cut in v5: She's Electric (125.5 BPM, E major) and Live Like You Were Dying (80 BPM, G major) trade places six times, joined by 3-second mixes. The cue sheets below are each song's sections, measured from our files.";
+    renderSwitchPanel();
+    renderOrderSegs();
+    // The v5 running order: six blocks and the mixes between them.
+    const parts = [];
+    V5.forEach((b, i) => {
+      const range = b.jumpTo ? `${clock(b.from)}–${clock(b.to)}, ${clock(b.jumpTo)}–${clock(b.jumpEnd)}` : `${clock(b.from)}–${clock(b.to)}`;
+      parts.push({ song: b.song, at: b.t0, dur: blockLen(b), label: range, see: b.see });
+      if (i < V5.length - 1) parts.push({ song: "gap", at: b.t0 + blockLen(b), dur: V5_MIX, label: i === 4 ? "VHS rewind" : "Mix", see: i === 4 ? "The chorus runs backwards like worn tape while the song rewinds; then the white room fades in" : "One song filters down and fades while the next opens up; the picture dissolves" });
+    });
+    $("#cutTotal").textContent = clock(V5_TOTAL);
+    $("#cutBar").replaceChildren(...parts.map((p) => h("div", { class: p.song === "gap" ? "gap" : p.song, style: `flex:${Math.max(p.dur, 0.5)} 1 0`, title: `${p.label} · v5 ${clock(p.at)}` }, p.song === "gap" ? "" : songName[p.song])));
+    $("#cutRows").replaceChildren(...parts.map((p) => h("tr", {}, h("td", { class: "mono" }, clock(p.at)), h("td", {}, p.song === "gap" ? h("span", { class: "chip music" }, "Switch") : h("span", { class: `chip ${p.song}` }, songName[p.song])), h("td", { class: "mono" }, p.label), h("td", { class: "mono" }, clock(p.dur)), h("td", { class: "small" }, p.see))));
+    $("#cutNote").textContent = "Times in the song and in the video are exact for v5: the cut was built on the songs' measured beat grids.";
+    renderShots(); // shot timings follow the cue sheets and song order
+  }
+
+  // ---------- CHECKLISTS ----------
+  const lists = {
+    music: ["Get audio files for both songs (v5 uses the official videos' audio)", "Tap the tempo of both songs at the cut points", "Map every section in Audacity; type the starts into the cue sheets", "Decide where each song's blocks start and end", "Try versions of the switch (tape stop, riser, mix) and pick one: v5 uses mixes", "Measure each song's tempo and beat grid", "Match loudness (about −14 LUFS)", "Export and lock MASTER_v1", "Make per-section playback clips with a count-in", "Load playback clips offline on the playback phone"],
+    files: ["Create the shared MV_LiveLikeElectric folder with the 7 subfolders", "Share it with each other as editors", "Put the source songs, MASTER and playback clips in 02_audio", "Decide who holds the edit project", "After each shoot: upload the same day at original quality", "Rename clips with date_location_shot_take", "Write a log.txt with best takes in each footage folder", "Back up to a laptop before deleting anything from phones", "Save call sheets and shoot notes in 00_admin", "Note each composite background's source (see the Credits tab)"],
+    edit: ["Project at 30 fps, 1080p; master track locked", "Markers on every section start, hook and the switch", "All takes synced to the master; camera audio muted", "Assembly cut v1 (full length)", "Rough cut v2 shown to someone", "Green-screen key with a garbage matte", "Floating black-and-white screens in the white room", "Electric hits on the hook markers", "Color: black-and-white memories, warm color at the end", "Credits: songs, friends, footage sources (Credits tab)", "Final export checked on a phone and a laptop"],
+    link: ["Put every song change on a downbeat of the outgoing song", "Keep each mix to 3 s, both songs filtered so the keys don't clash", "Dissolve the picture under each mix", "Make the last switch a VHS rewind out of the lightning chorus", "Rough-cut each switch (5 s before to 10 s after) and check it on headphones", "Show the switches to 3 friends without explaining them; ask what happened", "Lock the ending: the home videos come back in color"],
+    gear: ["Phones charged, storage cleared, settings checked (30 fps; 60 for slow-mo)", "Battery pack and cables", "Tripod or gimbal, phone clamp", "Wired speaker or phone for playback (no Bluetooth), plus a backup", "Playback clips downloaded offline; playback phone on Do Not Disturb", "Earbuds for indoor takes", "LED light and the color-changing light, spare batteries", "Sunglasses (plus spares), cowboy hat, costume pieces", "Green paper and tape for the chair (green-screen day)", "Bucket list prop and pen", "Shot list and lyrics on a phone", "A jacket or bag to hide our stuff out of frame", "Water and snacks"],
+  };
+  const keyOf = (list, i) => `${list}-${i}`;
+  function renderChecklists() {
+    for (const el of document.querySelectorAll("[data-checklist]")) {
+      const name = el.dataset.checklist;
+      el.replaceChildren(...lists[name].map((text, i) => {
+        const on = !!state.checks[keyOf(name, i)];
+        return h("label", { class: `check${on ? " on" : ""}` }, h("input", { type: "checkbox", checked: on, onchange: (e) => write(() => mergeDoc("state/checks", { [keyOf(name, i)]: e.target.checked })) }), h("span", {}, text));
+      }));
+    }
+  }
+  $("#resetGear").addEventListener("click", () => { const next = { ...state.checks }; lists.gear.forEach((_, i) => { next[keyOf("gear", i)] = false; }); write(() => mergeDoc("state/checks", next), "Gear list reset."); });
+
+  // ---------- MOOD ----------
+  let moodFilter = store("lle-mood") || "all";
+  function renderMood() {
+    const all = state.mood.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+    const n = (w) => all.filter((m) => (m.world || "both") === w).length;
+    $("#moodFilters").replaceChildren(...[["all", `All (${all.length})`], ["M", `McGraw world (${n("M")})`], ["O", `Oasis world (${n("O")})`], ["both", `Both (${n("both")})`]].map(([k, label]) =>
+      h("button", { type: "button", "aria-pressed": String(moodFilter === k), onclick: () => { moodFilter = k; store("lle-mood", k); renderMood(); } }, label)));
+    const items = all.filter((m) => moodFilter === "all" || (m.world || "both") === moodFilter);
+    if (!all.length) { $("#moodGrid").replaceChildren(h("p", { class: "empty" }, "Nothing on the board yet. Upload screenshots of our pins, or add a note.")); return; }
+    $("#moodGrid").replaceChildren(...items.map((m) => h("figure", { class: "mood", style: "margin:0 0 12px" },
+      m.assetId ? h("img", { src: `/_blob/${m.assetId}`, alt: m.text || "Mood board image", loading: "lazy" }) : null,
+      h("figcaption", { class: "cap" },
+        h("div", { class: "row" }, h("span", { class: `chip ${m.world === "M" ? "M" : m.world === "O" ? "O" : ""}` }, m.world === "M" ? "McGraw" : m.world === "O" ? "Oasis" : "Both")),
+        m.text ? (/^https?:\/\//.test(m.text) ? h("a", { href: m.text, target: "_blank", rel: "noopener", style: "overflow-wrap:anywhere" }, m.text) : h("span", {}, m.text)) : null,
+        m.link ? h("a", { href: m.link, target: "_blank", rel: "noopener", class: "small" }, "Open on Pinterest ↗") : null,
+        h("button", { class: "icon", type: "button", style: "justify-self:start", onclick: async () => { if (await write(() => db.doc(`mood/${m.id}`).delete(), "Removed from the board.")) { if (m.assetId && assets) assets.delete(m.assetId).catch(() => {}); } } }, "Remove")))));
+  }
+  async function uploadImages(files) {
+    if (!assets) { say("Image uploads aren't available in this view. Add a note or link instead.", true); return; }
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) continue;
+      say(`Uploading ${file.name || "image"}…`);
+      try {
+        const res = await assets.upload(file);
+        await write(() => db.collection("mood").add({ assetId: res.id, text: (file.name || "").replace(/\.[a-z0-9]+$/i, ""), world: $("#moodWorld").value, created: Date.now() }), "Added to the board.");
+      } catch (e) { say(`Couldn't upload ${file.name || "that image"}: ${e?.message || "try a smaller image"}.`, true); }
+    }
+  }
+  $("#moodFile").addEventListener("change", (e) => { uploadImages([...e.target.files]); e.target.value = ""; });
+  const drop = $("#moodDrop");
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); uploadImages([...e.dataTransfer.files]); });
+  document.addEventListener("paste", (e) => { if ($("#tab-mood").hidden) return; const files = [...(e.clipboardData?.files || [])]; if (files.length) { e.preventDefault(); uploadImages(files); } });
+  $("#moodNoteForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = $("#moodNote").value.trim();
+    if (!text) return;
+    if (await write(() => db.collection("mood").add({ text, world: $("#moodWorld").value, created: Date.now() }), "Note added.")) $("#moodNote").value = "";
+  });
+
+  // ---------- FOOTAGE ----------
+  let footFilter = store("lle-foot") || "all";
+  const footSrc = (f) => f.url || `/_blob/${f.assetId}`;
+  const shotLabel = (s) => `#${s.n} ${String(s.desc || "").slice(0, 50)}`;
+  function renderFootage() {
+    const all = state.footage.slice().sort((a, b) => (a.taken || a.created || 0) - (b.taken || b.created || 0));
+    const n = (k) => all.filter((f) => f.kind === k).length;
+    const untagged = all.filter((f) => !f.shot).length;
+    $("#footFilters").replaceChildren(...[["all", `All (${all.length})`], ["video", `Videos (${n("video")})`], ["image", `Photos (${n("image")})`], ["untagged", `No shot yet (${untagged})`]].map(([k, l]) =>
+      h("button", { type: "button", "aria-pressed": String(footFilter === k), onclick: () => { footFilter = k; store("lle-foot", k); renderFootage(); } }, l)));
+    const shown = all.filter((f) => footFilter === "all" || (footFilter === "untagged" ? !f.shot : f.kind === footFilter));
+    $("#footCount").textContent = all.length ? `${all.filter((f) => f.desc).length} of ${all.length} described` : "";
+    if (!all.length) { $("#footGrid").replaceChildren(h("p", { class: "empty" }, "No footage yet. Upload clips and photos from a shoot to see them here.")); return; }
+    const shots = state.shots.slice().sort(byN);
+    const card = (f) => {
+      const tools = h("div", { class: "row" });
+      const showTools = () => tools.replaceChildren(
+        h("a", { class: "icon", href: footSrc(f), target: "_blank", rel: "noopener" }, "Open full size ↗"),
+        h("button", { class: "icon", type: "button", onclick: askRemove }, "Remove"));
+      // In-page confirmation: the page runs sandboxed, where the browser's confirm() pop-up is blocked.
+      function askRemove() {
+        tools.replaceChildren(h("div", { class: "confirm", style: "width:100%" },
+          `Are you sure you want to remove ${f.name || "this file"}? It's removed for both of us and can't be undone.`,
+          h("div", { class: "row" },
+            h("button", { class: "btn danger", type: "button", onclick: async (e) => {
+              e.target.disabled = true; e.target.textContent = "Removing…";
+              const ok = await write(() => db.doc(`footage/${f.id}`).delete(), `${f.name || "File"} removed.`);
+              if (ok) { if (f.assetId && assets) assets.delete(f.assetId).catch(() => {}); } else showTools();
+            } }, "Yes, remove"),
+            h("button", { class: "btn", type: "button", onclick: showTools }, "Cancel"))));
+        tools.querySelector(".btn.danger").focus();
+      }
+      showTools();
+      return h("figure", { class: "foot", style: "margin:0" },
+        f.kind === "video" ? h("video", { src: footSrc(f), controls: true, preload: "metadata", playsinline: true }) : h("a", { href: footSrc(f), target: "_blank", rel: "noopener" }, h("img", { src: footSrc(f), alt: f.desc || f.name || "Photo", loading: "lazy" })),
+        h("figcaption", { class: "body" },
+          h("div", { class: "fn" }, h("span", {}, f.name || (f.kind === "video" ? "Video" : "Photo")), h("span", {}, f.taken ? new Date(f.taken).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "")),
+          h("textarea", { rows: 3, placeholder: "What's in it? e.g. Ava dancing outside Joe's, best at 0:08", "aria-label": `Description of ${f.name || "this file"}`, onchange: (e) => write(() => db.doc(`footage/${f.id}`).update({ desc: e.target.value.trim() }), "Description saved.") }, f.desc || ""),
+          h("select", { "aria-label": "Which shot it's for", onchange: (e) => write(() => db.doc(`footage/${f.id}`).update({ shot: e.target.value }), "Moved.") },
+            h("option", { value: "" }, "For which shot? (none yet)"), shots.map((s) => h("option", { value: s.id, selected: f.shot === s.id }, shotLabel(s)))),
+          tools));
+    };
+    // One section per shot, in shot-number order; untagged clips last.
+    const groups = new Map();
+    for (const f of shown) { const k = shots.some((s) => s.id === f.shot) ? f.shot : ""; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+    const order = [...shots.map((s) => s.id).filter((id) => groups.has(id)), ...(groups.has("") ? [""] : [])];
+    if (!order.length) { $("#footGrid").replaceChildren(h("p", { class: "empty" }, "Nothing matches this filter.")); return; }
+    $("#footGrid").replaceChildren(...order.map((k) => {
+      const s = shots.find((x) => x.id === k), list = groups.get(k);
+      const vids = list.filter((f) => f.kind === "video").length, pics = list.length - vids;
+      return h("section", { class: "footgroup" },
+        h("header", {},
+          h("h3", {}, s ? [h("span", { class: "num" }, `#${s.n}`), s.desc] : "No shot yet"),
+          h("span", { class: "small muted mono" }, [s ? [s.section, s.location].filter(Boolean).join(" · ") : "Pick a shot on each card to file it", [vids ? `${vids} video${vids === 1 ? "" : "s"}` : "", pics ? `${pics} photo${pics === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ")].filter(Boolean).join(" · "))),
+        h("div", { class: "footgrid" }, list.map(card)));
+    }));
+  }
+  const footageOf = (shotId) => state.footage.filter((f) => f.shot === shotId);
+  async function uploadFootage(files) {
+    if (!assets) { say("Uploads need edit access to the board.", true); return; }
+    for (const file of files) {
+      const kind = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") ? "image" : null;
+      if (!kind) continue;
+      if (file.size > 20 * 1024 * 1024) { say(`${file.name} is ${(file.size / 1048576).toFixed(0)} MB; the limit is 20 MB. Trim it or export at "Most Compatible" first.`, true); continue; }
+      say(`Uploading ${file.name}…`);
+      try {
+        const res = await assets.upload(file);
+        await write(() => db.collection("footage").add({ assetId: res.id, url: res.url, kind, name: file.name || "", desc: "", shot: "", taken: file.lastModified || Date.now(), created: Date.now() }), `${file.name} added.`);
+      } catch (e) { say(`Couldn't upload ${file.name}: ${e?.message || "try again"}.`, true); }
+    }
+  }
+  $("#footFile").addEventListener("change", (e) => { uploadFootage([...e.target.files]); e.target.value = ""; });
+  const footDrop = $("#footDrop");
+  footDrop.addEventListener("dragover", (e) => { e.preventDefault(); footDrop.classList.add("over"); });
+  footDrop.addEventListener("dragleave", () => footDrop.classList.remove("over"));
+  footDrop.addEventListener("drop", (e) => { e.preventDefault(); footDrop.classList.remove("over"); uploadFootage([...e.dataTransfer.files]); });
+
+  // ---------- LOGISTICS ----------
+  function renderPlaces() {
+    const list = state.places.slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    $("#places").replaceChildren(...(list.length ? list.map((p) => {
+      const slot = h("div");
+      const shots = state.shots.filter((s) => s.location && p.name && (s.location.toLowerCase().includes(p.name.split(" (")[0].toLowerCase()) || p.name.toLowerCase().includes(s.location.toLowerCase()))).map((s) => `#${s.n}`);
+      return h("div", { class: "place" },
+        h("div", { class: "top" }, h("b", {}, p.name), shots.length ? h("span", { class: "small muted mono" }, `Shots ${shots.join(", ")}`) : null),
+        p.notes ? h("div", { class: "small muted" }, p.notes) : null,
+        h("button", { class: "icon", type: "button", style: "justify-self:start", onclick: () => placeEditor(p, slot) }, "Edit"), slot);
+    }) : [h("p", { class: "empty" }, "No places yet.")]));
+  }
+  function placeEditor(p, slot) {
+    const f = h("form", { class: "editor" },
+      h("label", { class: "full" }, "Place", h("input", { type: "text", id: "pe-name", required: true, value: p?.name || "" })),
+      h("label", { class: "full" }, "Notes", h("input", { type: "text", id: "pe-notes", value: p?.notes || "" })),
+      h("div", { class: "full row" }, h("button", { class: "btn primary", type: "submit" }, "Save"), h("button", { class: "btn", type: "button", onclick: () => slot.replaceChildren() }, "Cancel"),
+        p ? h("button", { class: "btn", type: "button", style: "margin-left:auto", onclick: () => write(() => db.doc(`places/${p.id}`).delete(), "Place removed.") }, "Delete") : null));
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = { name: $("#pe-name", f).value.trim(), notes: $("#pe-notes", f).value.trim() };
+      if (await write(() => p ? db.doc(`places/${p.id}`).update(body) : db.collection("places").add({ ...body, order: 99 }), "Saved.")) slot.replaceChildren();
+    });
+    slot.replaceChildren(f);
+  }
+  $("#addPlace").addEventListener("click", (e) => { const slot = h("div"); $("#places").prepend(slot); placeEditor(null, slot); });
+  function renderDecisions() {
+    const list = state.decisions.slice().sort((a, b) => (a.status === "decided") - (b.status === "decided") || (a.order ?? 99) - (b.order ?? 99));
+    $("#decisions").replaceChildren(...(list.length ? list.map((d) => {
+      const answer = h("input", { type: "text", value: d.answer || "", placeholder: "Our answer…", "aria-label": `Answer: ${d.q}`, onchange: (e) => write(() => db.doc(`decisions/${d.id}`).update({ answer: e.target.value.trim(), status: e.target.value.trim() ? "decided" : "open" }), "Decision saved.") });
+      return h("div", { class: `dec${d.status === "decided" ? " decided" : ""}` },
+        h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "q" }, d.q), h("span", { class: `chip ${d.status === "decided" ? "edit" : "late"}` }, d.status === "decided" ? "Decided" : "Open")),
+        d.why ? h("div", { class: "small muted" }, d.why) : null, answer,
+        h("button", { class: "icon", type: "button", style: "justify-self:start", onclick: () => write(() => db.doc(`decisions/${d.id}`).delete(), "Removed.") }, "Remove"));
+    }) : [h("p", { class: "empty" }, "No open questions.")]));
+  }
+  $("#addDecision").addEventListener("click", () => {
+    const f = h("form", { class: "row" }, h("input", { type: "text", id: "dq", placeholder: "What do we need to decide?", style: "flex:1 1 220px", required: true }), h("button", { class: "btn primary", type: "submit" }, "Add"));
+    f.addEventListener("submit", async (e) => { e.preventDefault(); const q = $("#dq", f).value.trim(); if (q && await write(() => db.collection("decisions").add({ q, status: "open", answer: "", order: 99 }), "Question added.")) f.remove(); });
+    $("#decisions").prepend(f);
+    $("#dq", f).focus();
+  });
+
+  // ---------- SONG ORDER ----------
+  const songOrder = () => (state.music?.order === "OM" ? ["O", "M"] : ["M", "O"]);
+  const songName = { O: "Oasis", M: "McGraw" };
+  const bpmOf = (song) => { const v = state.music?.bpm?.[song]; return Number.isFinite(v) && v > 0 ? v : song === "M" ? 80 : 125.5; };
+  const clockD = (s) => { if (!Number.isFinite(s)) return "–"; const m = Math.floor(s / 60); const r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, "0")}`; };
+  const setOrder = (o) => { if ((state.music?.order === "OM" ? "OM" : "MO") === o) return; saveMusic({ order: o }); renderLink(); };
+  function renderOrderSegs() {
+    const cur = state.music?.order === "OM" ? "OM" : "MO";
+    for (const el of document.querySelectorAll("[data-orderseg]")) el.replaceChildren(...[["OM", "Oasis first"], ["MO", "McGraw first"]].map(([k, l]) => h("button", { type: "button", "aria-pressed": String(cur === k), onclick: () => setOrder(k) }, l)));
+  }
+  function renderSwitchPanel() {
+    const om = songOrder()[0] === "O";
+    $("#switchPanel").replaceChildren(...(om ? [
+      h("h3", {}, "The switches: five mixes and a rewind"),
+      h("p", {}, h("b", {}, "What v5 does: "), "every song change is a 3-second mix on a downbeat. The outgoing song fades through a closing low-pass while the next one starts three seconds early through an opening high-pass, so the jump in key (E and G) and tempo (125.5 and 80 BPM) blurs instead of clashing. The picture dissolves underneath."),
+      h("p", {}, h("b", {}, "The last switch "), "is a VHS rewind: the end of the lightning chorus runs backwards with tape noise while the song rewinds and speeds up, then the white room fades in."),
+      h("p", {}, h("b", {}, "How we got here: "), "v1 and v2 used a tape stop into McGraw and a static riser back into Oasis. They felt abrupt, so v3 switched to mixes, like Spotify's mix between songs."),
+      h("p", {}, h("a", { href: "#link" }, "Build it and hear it on The link tab →")),
+    ] : [
+      h("h3", {}, "The switch: from 80 up to 125 BPM"),
+      h("p", {}, h("b", {}, "Plan: "), "end McGraw at the close of the bridge, play a 2–4 second electrical buzz or radio-static riser, then hard-cut into Oasis on the first beat of the pre-chorus. Noise has no key and no tempo, so it hides both jumps, and it gives the picture a few seconds for lights flickering and the burst into color."),
+      h("p", {}, h("b", {}, "Backup: "), "a plain hard cut with one beat of silence, and let the picture do the work."),
+      h("p", {}, h("b", {}, "Why it works: "), "G major to E major sounds like a bright lift when cut, but muddy when overlapped. So never crossfade the two songs; keep any overlap under a beat or put noise in between."),
+      h("p", {}, h("b", {}, "Nerd option: "), "80 × 1.5 = 120. Slowing Oasis about 4% locks two McGraw beats to three Oasis beats, so a shared tick can carry across. Only try this if the riser sounds cheesy, and film to the slowed master if you do."),
+      h("p", {}, h("a", { href: "#link" }, "Build it and hear it on The link tab →")),
+    ]));
+  }
+
+  // ---------- THE LINK ----------
+  const LINK = {
+    OM: {
+      logline: "The same person, young and old: a carefree student in Harvard Square, and decades later an older self looking back on it.",
+      facts: [["Through-line", "Living the bucket list, then looking back on it."], ["Order", "Oasis first, then the two songs trade places: six blocks, five switches."], ["The switches", "3-second mixes: one song filters down while the other opens up, and the picture dissolves. The last one is a VHS rewind."], ["Oasis world", "Harvard Square, the T, the airport and the plane, the green-screen adventures, the guitar on the laser stage and the lightning."], ["McGraw world", "A white room like the official video: floating black-and-white screens of our footage and home videos, and the bucket list in color on its lines."], ["Ending image", "The home-video screens come back in full color around both of us, then the scrapbook collage and the title."]],
+      risk: "At 5:36 it runs long for a class showing. The cleanest trims are the instrumental before verse 2 or part of the McGraw bridge.",
+      beats: [
+        ["Out", "The last bar of the outgoing block, on a downbeat.", "The outgoing song at full volume.", 2, "A"],
+        ["Mix", "The picture dissolves from one world into the other.", "The outgoing song's low-pass closes as it fades; the next song opens up from a high-pass.", "stop", "X"],
+        ["In", "The first shot of the next block.", "The next song from its downbeat.", 4, "B"],
+      ],
+      shots: [],
+      landTitle: "Making the ending land",
+      land: ["The video ends on the slower song, so the lift comes from the picture: the home-video screens return in full color, then the scrapbook collage and the title.", "The last switch is a VHS rewind instead of a mix: the end of the lightning chorus runs backwards while the song rewinds, as if the older self is rewinding the memory.", "The final McGraw block uses long, slow takes with dips through white, like the official video, so it reads as one calm finale after the chorus."],
+    },
+    MO: {
+      logline: "An older self with a bucket list, and the young selves who live it in electric colour.",
+      facts: [["Through-line", "Regret, then a decision, then joy."], ["Order", "McGraw first (the older self), Oasis second (the young selves). The energy rises all the way through."], ["The link", "The older self tosses the bucket list toward the lens. Static and a flickering light; hard cut to Oasis as the list lands in a young hand in the Square, and everything bursts into colour."], ["First half", "The white room, the floating chair, boxes of memories."], ["Second half", "Harvard Square and the montage."], ["Ending image", "The last item on the list gets checked off on the final Oasis hook."]],
+      risk: "The slow opening has to hook people fast. Keep McGraw tight and reach the switch within about 90 seconds.",
+      beats: [
+        ["Toss", "Older self tosses the list toward the lens at the end of the bridge.", "McGraw's bridge ends.", 3, "A"],
+        ["Charge", "Lights flicker, the image buzzes, white flash frames.", "Static or buzz riser.", "stop", "X"],
+        ["Gap", "One frame of white.", "Silence (optional).", "hold", "S"],
+        ["Catch", "Hard cut: the list lands in a young hand in the Square.", "Oasis pre-chorus, first downbeat.", 2, "B"],
+        ["Burst", "Everything bursts into colour; sunglasses go on in slow motion.", "Oasis pre-chorus.", 6, "B"],
+      ],
+      shots: [
+        ["link-toss", "Older self tosses the list toward the lens", "Learning Lab green screen", "Medium", "Static", "10 min"],
+        ["link-flicker", "A lamp flickering in the white room (practical light)", "Learning Lab", "Insert", "Static", "10 min"],
+        ["link-catch", "The list lands in a young hand in the Square", "Harvard Square", "Insert", "Handheld", "10 min"],
+      ],
+      landTitle: "Making the opening hook",
+      land: ["Ending on Oasis leaves the room buzzing, so the risk is at the start: hook people in the first 10 seconds.", "Keep McGraw tight (about 75–90 s) so the switch comes before attention drifts.", "Make the switch the loudest, brightest moment in the video."],
+    },
+  };
+  const orderKey = () => (songOrder()[0] === "O" ? "OM" : "MO");
+  const seamDefaults = (k) => k === "OM"
+    ? { aOut: 47.822, fx: "mix", stop: 3, hold: 0, bIn: 16.546, pre: 8, post: 12 } // the first switch in v5
+    : { aOut: startOf("M", "M-CH3"), fx: "riser", stop: 3, hold: 0, bIn: startOf("O", "O-PRE1"), pre: 8, post: 12 };
+  const getSeam = (k = orderKey()) => ({ ...seamDefaults(k), ...(state.link?.seam?.[k] || {}) });
+  const beatLen = (k, i) => { const b = LINK[k].beats[i]; const s = getSeam(k); if (typeof b[3] === "string") return s.fx === "cut" && b[3] === "stop" ? 0 : s[b[3]]; const v = state.link?.beats?.[k]?.[i]; return Number.isFinite(v) ? v : b[3]; };
+  let linkSaving = Promise.resolve();
+  const saveSeam = (patch) => {
+    const k = orderKey();
+    const cur = getSeam(k);
+    const next = { ...cur, ...patch };
+    state.link = { ...state.link, seam: { ...(state.link.seam || {}), [k]: next } };
+    renderLink();
+    linkSaving = linkSaving.then(() => write(() => mergeDoc("state/link", { seam: { [k]: next } }), "Seam saved."));
+    const gap = Math.round(((next.fx === "cut" ? 0 : next.stop) + next.hold) * 10) / 10;
+    if ((state.music.gap ?? 3) !== gap) saveMusic({ gap });
+  };
+  const saveBeat = (i, v) => {
+    const k = orderKey();
+    const arr = LINK[k].beats.map((_, j) => (j === i ? v : beatLen(k, j)));
+    state.link = { ...state.link, beats: { ...(state.link.beats || {}), [k]: arr } };
+    renderLink();
+    linkSaving = linkSaving.then(() => write(() => mergeDoc("state/link", { beats: { [k]: arr } }), "Saved."));
+  };
+
+  function renderLink() {
+    const k = orderKey(), L = LINK[k], [A, B] = songOrder(), s = getSeam(k);
+    renderOrderSegs();
+    $("#linkConcept").replaceChildren(
+      h("div", { class: "eyebrow", style: "margin-bottom:6px" }, k === "OM" ? "Our concept · Oasis first" : "The original treatment · McGraw first"),
+      h("p", { class: "logline" }, L.logline),
+      h("div", { class: "concept" }, L.facts.map(([t, d]) => h("div", {}, h("b", {}, t), d))),
+      h("p", { class: "suggest risky", style: "margin:14px 0 0" }, h("b", {}, "Risk: "), L.risk));
+    // seam
+    const lens = L.beats.map((_, i) => beatLen(k, i));
+    const total = lens.reduce((a, b) => a + b, 0);
+    $("#seamTotal").textContent = `${total.toFixed(1)} s`;
+    $("#seamHint").textContent = `${songName[A]} out at ${clockD(s.aOut)} · ${songName[B]} in at ${clockD(s.bIn)}`;
+    const bar = $("#seamBar");
+    bar.className = `seam${k === "MO" ? " mo" : ""}`;
+    bar.replaceChildren(...L.beats.filter((_, i) => lens[i] > 0).map((b) => { const i = L.beats.indexOf(b); return h("div", { class: b[4], style: `flex:${Math.max(lens[i], 0.35)} 1 0`, title: `${b[0]} · ${lens[i]} s` }, b[4] === "X" ? "" : b[0]); }));
+    $("#seamBeats").replaceChildren(...L.beats.map((b, i) => h("div", { class: "beat" },
+      h("span", { class: "k" }, i + 1),
+      h("div", {}, h("div", { class: "pic" }, h("span", { class: "eyebrow", style: "margin-right:8px" }, b[0]), b[1]), h("div", { class: "snd" }, "Sound: ", b[2])),
+      h("label", { class: "small muted" }, h("input", { type: "text", value: lens[i], "aria-label": `${b[0]} length in seconds`, onchange: (e) => { const v = parseFloat(e.target.value); if (!(Number.isFinite(v) && v >= 0)) { e.target.value = lens[i]; return; } if (typeof b[3] === "string") saveSeam({ [b[3]]: v }); else saveBeat(i, v); } }), "seconds"))));
+    // seam fields
+    const fld = (label, key, fmt = clockD, parse = secs) => h("label", {}, label, h("input", { type: "text", class: "mono", value: fmt(s[key]), onchange: (e) => { const v = parse(e.target.value); if (Number.isFinite(v) && v >= 0) saveSeam({ [key]: v }); else e.target.value = fmt(s[key]); } }));
+    const num = (v) => String(v);
+    $("#seamFields").replaceChildren(
+      fld(`${songName[A]} out point`, "aOut"),
+      h("label", {}, "Effect", h("select", { onchange: (e) => saveSeam({ fx: e.target.value }) }, [["mix", "Mix (what v5 uses)"], ["tape", "Tape stop"], ["riser", "Noise riser"], ["cut", "Hard cut"]].map(([v, l]) => h("option", { value: v, selected: s.fx === v }, l)))),
+      fld("Effect length (s)", "stop", num, parseFloat),
+      fld("Silence (s)", "hold", num, parseFloat),
+      fld(`${songName[B]} in point`, "bIn"),
+      fld("Lead-in (s)", "pre", num, parseFloat));
+    // tempo math
+    const bO = bpmOf("O"), bM = bpmOf("M");
+    const box = (label, val, sub) => h("div", {}, label, h("b", {}, val), sub ? h("span", {}, sub) : null);
+    const eff = s.fx === "cut" ? 0 : s.stop;
+    $("#tempoMath").replaceChildren(
+      box("Oasis", `${bO.toFixed(1)} BPM`, `beat ${(60 / bO).toFixed(2)} s · bar ${(240 / bO).toFixed(2)} s`),
+      box("McGraw", `${bM.toFixed(1)} BPM`, `beat ${(60 / bM).toFixed(2)} s · bar ${(240 / bM).toFixed(2)} s`),
+      box("Tempo change", `${k === "OM" ? "−" : "+"}${Math.round(Math.abs(1 - (k === "OM" ? bM / bO : bO / bM)) * 100)}%`, k === "OM" ? "the mix hides it under the filters" : "rises, so the riser builds energy"),
+      box("Key change", k === "OM" ? "E → G" : "G → E", k === "OM" ? "up 3 semitones" : "down 3 semitones"),
+      s.fx === "tape" ? box("Tape stop uses", `${(eff / 2).toFixed(2)} s`, `of Oasis, about ${((eff / 2) / (60 / bO)).toFixed(1)} beats`) : box("Effect", `${eff.toFixed(1)} s`, s.fx === "riser" ? `about ${(eff / (60 / bpmOf(A))).toFixed(1)} beats of ${songName[A]}` : "hard cut"),
+      s.fx === "mix" ? box("Both songs play", `${eff.toFixed(1)} s`, `about ${(eff / (60 / bO)).toFixed(1)} Oasis or ${(eff / (60 / bM)).toFixed(1)} McGraw beats`) : box("Freeze holds", `${Math.round((eff + s.hold) * 30)} frames`, "at 30 fps, before the cut"));
+    $("#tempoNotes").replaceChildren(...(k === "OM" ? [
+      h("p", {}, "Put the out point on beat 1 of a bar. A ", h("b", {}, "3 s"), " mix is long enough to blur the change of key and short enough that the two songs never sound like they're fighting."),
+      h("p", {}, "The defaults here are v5's first switch: She's Electric out at 0:47.8, Live Like You Were Dying in at 0:16.5."),
+    ] : [
+      h("p", {}, "End McGraw on the last beat of the bridge, and cut into Oasis exactly on the first downbeat of the pre-chorus. Keep the riser to ", h("b", {}, "1–2 Oasis bars"), " (about 2–4 s)."),
+    ]));
+    // link shots
+    const maxN = state.shots.reduce((m, x) => Math.max(m, parseFloat(x.n) || 0), 0);
+    $("#linkShots").replaceChildren(...L.shots.map(([key, desc, loc, framing, move, est]) => {
+      const have = state.shots.find((x) => x.linkKey === key);
+      return h("div", { class: "shot" },
+        h("span", { class: "n" }, have ? have.n : "+"),
+        h("div", {}, h("div", { class: "d" }, desc), h("div", { class: "meta" }, [loc, framing, move, est].join(" · "))),
+        have ? h("span", { class: "chip edit" }, "On the list") : h("button", { type: "button", class: "btn", onclick: () => write(() => db.collection("shots").add({ n: String(Math.floor(maxN) + 1), section: "Link", desc, location: loc, framing, move, est, day: "", notes: "From The link tab", status: "idea", linkKey: key }), "Added to the shot list.") }, "Add to shots"));
+    }));
+    $("#landTitle").textContent = L.landTitle;
+    $("#landNotes").replaceChildren(h("ul", {}, L.land.map((x) => h("li", {}, x))));
+  }
+
+  // ---------- AUDIO (local files only) ----------
+  const audio = { files: { O: null, M: null }, names: {}, urls: {}, buffers: {}, ctx: null };
+  const getCtx = () => audio.ctx || (audio.ctx = new (window.AudioContext || window.webkitAudioContext)());
+  const idb = (() => {
+    let p;
+    const open = () => p || (p = new Promise((res, rej) => { try { const r = indexedDB.open("lle-audio", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+    const run = async (mode, fn) => { try { const d = await open(); return await new Promise((res) => { const tx = d.transaction("f", mode); const q = fn(tx.objectStore("f")); tx.oncomplete = () => res(q?.result ?? null); tx.onerror = () => res(null); tx.onabort = () => res(null); }); } catch { return null; } };
+    return { get: (k) => run("readonly", (s) => s.get(k)), put: (k, v) => run("readwrite", (s) => s.put(v, k)), del: (k) => run("readwrite", (s) => s.delete(k)) };
+  })();
+  function setFile(song, blob, name) {
+    if (audio.urls[song]) URL.revokeObjectURL(audio.urls[song]);
+    audio.files[song] = blob || null; audio.names[song] = blob ? name || "audio file" : ""; audio.urls[song] = blob ? URL.createObjectURL(blob) : null;
+    delete audio.buffers[song];
+    if (pracEl.dataset.song === song) delete pracEl.dataset.song;
+    renderAudioSlots();
+    if (prac && prac.song === song) pracStop();
+  }
+  function renderAudioSlots() {
+    for (const slot of document.querySelectorAll("[data-audioslot]")) {
+      slot.replaceChildren(...["O", "M"].map((song) => {
+        const input = h("input", { type: "file", accept: "audio/*", hidden: true, onchange: (e) => { const f = e.target.files[0]; if (f) { setFile(song, f, f.name); idb.put(song, { blob: f, name: f.name }); say(`${songName[song]} file loaded on this device.`); } e.target.value = ""; } });
+        return h("div", { class: "afile" },
+          h("b", {}, songName[song]),
+          h("span", { class: "nm" }, audio.files[song] ? audio.names[song] : "No file yet (click track)"),
+          h("span", { class: "row", style: "gap:4px" }, h("label", { class: "btn" }, audio.files[song] ? "Change" : "Choose file", input),
+            audio.files[song] ? h("button", { type: "button", class: "icon", onclick: () => { setFile(song, null); idb.del(song); } }, "Forget") : null));
+      }));
+    }
+  }
+  (async () => { for (const song of ["O", "M"]) { const v = await idb.get(song); if (v?.blob) setFile(song, v.blob, v.name); } })();
+  async function bufferOf(song) {
+    if (audio.buffers[song]) return audio.buffers[song];
+    const ab = await audio.files[song].arrayBuffer();
+    const b = await new Promise((res, rej) => getCtx().decodeAudioData(ab, res, rej));
+    return (audio.buffers[song] = b);
+  }
+  // A click track on the song's own beat grid, for when no file is loaded.
+  function clickBuffer(song, from, dur) {
+    const ctx = getCtx(), sr = ctx.sampleRate, n = Math.max(1, Math.ceil(dur * sr));
+    const buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    const period = 60 / bpmOf(song), hiF = song === "O" ? 1500 : 760, loF = song === "O" ? 1000 : 520;
+    for (let k = Math.ceil(from / period); ; k++) {
+      const t = k * period - from; if (t >= dur) break;
+      const f = k % 4 === 0 ? hiF : loF, i0 = Math.floor(t * sr), len = Math.floor(0.045 * sr);
+      for (let i = 0; i < len && i0 + i < n; i++) d[i0 + i] += Math.sin((2 * Math.PI * f * i) / sr) * Math.exp(-i / (0.008 * sr)) * (k % 4 === 0 ? 0.6 : 0.4);
+    }
+    return buf;
+  }
+  async function sourceFor(song, from, dur) {
+    const ctx = getCtx(), node = ctx.createBufferSource();
+    if (audio.files[song]) { const b = await bufferOf(song); node.buffer = b; return { node, offset: Math.min(Math.max(0, from), b.duration) }; }
+    node.buffer = clickBuffer(song, from, dur); return { node, offset: 0 };
+  }
+
+  // ---------- HEAR THE SEAM ----------
+  let seamRun = null;
+  function stopSeam() { if (!seamRun) return; for (const n of seamRun.nodes) { try { n.stop(); } catch {} } cancelAnimationFrame(seamRun.raf); seamRun = null; $("#seamNow").textContent = ""; }
+  async function playSeam() {
+    stopSeam();
+    const s = getSeam(), [A, B] = songOrder(), ctx = getCtx();
+    try { await ctx.resume(); } catch {}
+    const eff = s.fx === "cut" ? 0 : s.stop;
+    const aFrom = Math.max(0, s.aOut - s.pre), lead = s.aOut - aFrom;
+    let a, b;
+    const mix = s.fx === "mix";
+    try { $("#seamNow").textContent = "Loading…"; a = await sourceFor(A, aFrom, lead + eff + 1); b = await sourceFor(B, mix ? Math.max(0, s.bIn - eff) : s.bIn, s.post + eff + 1); }
+    catch { $("#seamNow").textContent = ""; say("Couldn't read that audio file. Try an MP3, M4A or WAV.", true); return; }
+    const t0 = ctx.currentTime + 0.15, tCut = t0 + lead, tB = mix ? tCut : tCut + eff + s.hold;
+    if (mix) {
+      const lp = ctx.createBiquadFilter(), hp = ctx.createBiquadFilter(), ga = ctx.createGain(), gb = ctx.createGain(), tEnd = tCut + eff;
+      lp.type = "lowpass"; hp.type = "highpass";
+      lp.frequency.setValueAtTime(16000, tCut); lp.frequency.exponentialRampToValueAtTime(250, tEnd);
+      hp.frequency.setValueAtTime(1200, tCut); hp.frequency.exponentialRampToValueAtTime(20, tEnd);
+      ga.gain.setValueAtTime(1, tCut); ga.gain.linearRampToValueAtTime(0, tEnd);
+      gb.gain.setValueAtTime(0, tCut); gb.gain.linearRampToValueAtTime(1, tEnd);
+      a.node.connect(lp).connect(ga).connect(ctx.destination); b.node.connect(hp).connect(gb).connect(ctx.destination);
+      a.node.start(t0, a.offset); a.node.stop(tEnd + 0.02);
+      b.node.start(tCut, b.offset); b.node.stop(tEnd + s.post);
+      seamRun = { nodes: [a.node, b.node], raf: 0 };
+      const tick = () => {
+        if (!seamRun) return;
+        const now = ctx.currentTime;
+        let txt;
+        if (now < tCut) txt = `${songName[A]} ${clockD(aFrom + (now - t0))} · mix in ${(tCut - now).toFixed(1)} s`;
+        else if (now < tEnd) txt = "mixing";
+        else if (now < tEnd + s.post) txt = `${songName[B]} ${clockD(s.bIn + (now - tEnd))}`;
+        else { stopSeam(); return; }
+        $("#seamNow").textContent = txt;
+        seamRun.raf = requestAnimationFrame(tick);
+      };
+      tick();
+      return;
+    }
+    const ga = ctx.createGain(), gb = ctx.createGain();
+    a.node.connect(ga).connect(ctx.destination); b.node.connect(gb).connect(ctx.destination);
+    a.node.start(t0, a.offset);
+    const nodes = [a.node, b.node];
+    if (s.fx === "tape" && eff > 0) {
+      a.node.playbackRate.setValueAtTime(1, tCut);
+      a.node.playbackRate.linearRampToValueAtTime(0.03, tCut + eff);
+      ga.gain.setValueAtTime(1, tCut + eff * 0.6); ga.gain.linearRampToValueAtTime(0, tCut + eff);
+      a.node.stop(tCut + eff + 0.02);
+    } else {
+      ga.gain.setValueAtTime(1, tCut - 0.012); ga.gain.linearRampToValueAtTime(0, tCut); a.node.stop(tCut + 0.02);
+    }
+    if (s.fx === "riser" && eff > 0) {
+      const sr = ctx.sampleRate, nb = ctx.createBuffer(1, Math.ceil(eff * sr), sr), d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const ns = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), gn = ctx.createGain();
+      ns.buffer = nb; bp.type = "bandpass"; bp.Q.value = 1.2;
+      bp.frequency.setValueAtTime(300, tCut); bp.frequency.exponentialRampToValueAtTime(6000, tCut + eff);
+      gn.gain.setValueAtTime(0.02, tCut); gn.gain.linearRampToValueAtTime(0.5, tCut + eff - 0.01); gn.gain.linearRampToValueAtTime(0, tCut + eff);
+      ns.connect(bp).connect(gn).connect(ctx.destination); ns.start(tCut); ns.stop(tCut + eff + 0.01); nodes.push(ns);
+    }
+    gb.gain.setValueAtTime(0, tB); gb.gain.linearRampToValueAtTime(1, tB + 0.01);
+    b.node.start(tB, b.offset); b.node.stop(tB + s.post);
+    seamRun = { nodes, raf: 0 };
+    const fxName = s.fx === "tape" ? "tape stop" : s.fx === "riser" ? "riser" : s.fx === "mix" ? "mixing" : "cut";
+    const tick = () => {
+      if (!seamRun) return;
+      const now = ctx.currentTime;
+      let txt;
+      if (now < tCut) txt = `${songName[A]} ${clockD(aFrom + (now - t0))} · cut in ${(tCut - now).toFixed(1)} s`;
+      else if (now < tCut + eff) txt = fxName;
+      else if (now < tB) txt = "silence";
+      else if (now < tB + s.post) txt = `${songName[B]} ${clockD(s.bIn + (now - tB))}`;
+      else { stopSeam(); return; }
+      $("#seamNow").textContent = txt;
+      seamRun.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  $("#seamPlay").addEventListener("click", playSeam);
+  $("#seamStop").addEventListener("click", stopSeam);
+
+  // ---------- TAP TEMPO ----------
+  let taps = [], tapBpm = null;
+  $("#tapBtn").addEventListener("click", () => {
+    const t = performance.now();
+    if (taps.length && t - taps[taps.length - 1] > 2000) taps = [];
+    taps.push(t); if (taps.length > 16) taps.shift();
+    if (taps.length >= 4) { const iv = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); tapBpm = Math.round((60000 / iv) * 10) / 10; }
+    $("#tapOut").textContent = tapBpm ? `${tapBpm.toFixed(1)} BPM · ${taps.length} taps` : `${taps.length} taps…`;
+  });
+  $("#tapReset").addEventListener("click", () => { taps = []; tapBpm = null; $("#tapOut").textContent = "– BPM"; });
+  for (const [id, song] of [["#tapSaveO", "O"], ["#tapSaveM", "M"]]) $(id).addEventListener("click", () => {
+    if (!tapBpm || taps.length < 8) { say("Tap at least 8 times first.", true); return; }
+    saveMusic({ bpm: { ...(state.music.bpm || {}), [song]: tapBpm } }); renderLink(); say(`${songName[song]} saved at ${tapBpm.toFixed(1)} BPM.`);
+  });
+
+  // ---------- LIP-SYNC PRACTICE ----------
+  const pracEl = new Audio();
+  pracEl.preload = "auto";
+  let prac = null;
+  function fillPracSections() {
+    const song = $("#pracSong").value, list = songs[song].sections, cur = $("#pracSec").value;
+    $("#pracSec").replaceChildren(...list.map(([label], i) => { const st = startOf(song, label), en = i + 1 < list.length ? startOf(song, list[i + 1][0]) : lenOf(song); return h("option", { value: label, selected: label === cur }, `${label} (${clock(st)}–${clock(en)})`); }));
+    renderLyrics();
+  }
+  // Lyrics stay where they're licensed: the official videos and the streaming apps. This page links to them at the chosen section.
+  const VIDEO = {
+    O: { id: "h9JZWhjQDvc", what: "the official lyric video, with every word on screen" },
+    M: { id: "_9TShlMkQnc", what: "the official music video; turn on CC for YouTube's auto-captions (they can get words wrong)" },
+  };
+  function renderLyrics() {
+    const song = $("#pracSong").value, label = $("#pracSec").value || songs[song].sections[0][0];
+    const t = Math.max(0, Math.round(startOf(song, label))), v = VIDEO[song];
+    const q = encodeURIComponent(song === "O" ? "She's Electric Oasis" : "Live Like You Were Dying Tim McGraw");
+    const out = { target: "_blank", rel: "noopener" };
+    $("#lyricsPanel").replaceChildren(
+      h("h3", {}, `Lyrics: ${songName[song]}`),
+      h("p", { class: "small muted", style: "margin-top:-4px" }, "Open the words beside the player. They follow the song and section chosen above."),
+      h("div", { class: "row" },
+        h("a", { class: "play", href: `https://www.youtube.com/watch?v=${v.id}&t=${t}s`, ...out }, `▶ ${label} on YouTube from ${clock(t)}`),
+        h("a", { class: "btn", href: `https://open.spotify.com/search/${q}`, ...out }, "Spotify (scrolling lyrics) ↗"),
+        h("a", { class: "btn", href: `https://music.apple.com/us/search?term=${q}`, ...out }, "Apple Music (scrolling lyrics) ↗")),
+      h("ul", { class: "small", style: "margin:12px 0 0;padding-left:1.2em" },
+        h("li", {}, `YouTube link: ${v.what}.`),
+        h("li", {}, "The YouTube video can run a second or two off our file, so a section may start slightly early or late."),
+        h("li", {}, "Both songs' full lyrics are in our brainstorm doc (notebook/music-video-samples/ in the notebook repo). Print a copy for shoot days.")));
+  }
+  $("#pracSec").addEventListener("change", renderLyrics);
+  $("#pracSong").addEventListener("change", () => { pracStop(); fillPracSections(); });
+  for (const id of ["#pracSec", "#pracSpeed", "#pracCount"]) $(id).addEventListener("change", () => { if (prac) pracPlay(); });
+  function beep(at, accent, nodes) {
+    const ctx = getCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = accent ? 1500 : 1000; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(accent ? 0.5 : 0.3, at + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.06);
+    o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + 0.07); nodes.push(o);
+  }
+  function pracStop() {
+    if (prac) { for (const n of prac.nodes) { try { n.stop(); } catch {} } clearTimeout(prac.timer); cancelAnimationFrame(prac.raf); }
+    prac = null; pracEl.pause();
+    $("#pulse").className = "pulse"; $("#pulse").textContent = "·"; $("#pracProg").style.width = "0";
+  }
+  async function pracPlay() {
+    pracStop();
+    const song = $("#pracSong").value, label = $("#pracSec").value, list = songs[song].sections;
+    const i = list.findIndex((x) => x[0] === label); if (i < 0) return;
+    const start = startOf(song, label), end = i + 1 < list.length ? startOf(song, list[i + 1][0]) : lenOf(song);
+    const speed = +$("#pracSpeed").value, ctx = getCtx();
+    try { await ctx.resume(); } catch {}
+    if (audio.urls[song] && pracEl.dataset.song !== song) { pracEl.src = audio.urls[song]; pracEl.dataset.song = song; }
+    prac = { song, label, start, end, speed, period: 60 / bpmOf(song), nodes: [], timer: 0, raf: 0 };
+    $("#pracHint").textContent = audio.files[song] ? `Playing ${audio.names[song]} at ${Math.round(speed * 100)}%.` : `No ${songName[song]} file loaded: practising to a click at ${bpmOf(song).toFixed(0)} BPM.`;
+    cycle();
+  }
+  function cycle() {
+    const p = prac; if (!p) return;
+    const ctx = getCtx(), beat = p.period / p.speed, count = +$("#pracCount").value;
+    const t0 = ctx.currentTime + 0.15, tStart = t0 + count * beat, dur = (p.end - p.start) / p.speed;
+    for (let k = 0; k < count; k++) beep(t0 + k * beat, k % 4 === 0, p.nodes);
+    const withFile = !!audio.files[p.song];
+    if (!withFile || $("#pracClick").checked) {
+      for (let k = Math.ceil(p.start / p.period); k * p.period < p.end; k++) beep(tStart + (k * p.period - p.start) / p.speed, k % 4 === 0, p.nodes);
+    }
+    if (withFile) {
+      pracEl.pause(); pracEl.playbackRate = p.speed; pracEl.preservesPitch = true; pracEl.currentTime = p.start;
+      p.timer = setTimeout(() => { if (prac === p) pracEl.play().catch(() => say("The browser blocked playback. Press Play again.", true)); }, Math.max(0, (tStart - ctx.currentTime) * 1000));
+    }
+    const pulse = $("#pulse");
+    const tick = () => {
+      if (prac !== p) return;
+      const now = ctx.currentTime;
+      if (now < tStart) {
+        const n = Math.floor((now - t0) / beat);
+        pulse.className = "pulse count"; pulse.textContent = n >= 0 ? String(count - n) : "·";
+        $("#pracNow").textContent = `${p.label} · get ready`;
+      } else {
+        const el = now - tStart, songT = p.start + el * p.speed;
+        if (el >= dur) { p.nodes = []; if ($("#pracLoop").checked) { pracEl.pause(); cycle(); } else pracStop(); return; }
+        const bi = songT / p.period, frac = bi - Math.floor(bi);
+        pulse.className = `pulse${frac < 0.22 ? " on" : ""}`; pulse.textContent = String((Math.floor(bi) % 4) + 1);
+        $("#pracNow").textContent = `${p.label} · ${clock(songT)}`;
+        $("#pracProg").style.width = `${Math.min(100, (el / dur) * 100)}%`;
+      }
+      p.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  $("#pracPlay").addEventListener("click", pracPlay);
+  $("#pracStop").addEventListener("click", pracStop);
+
+  // ---------- ON SET ----------
+  let osDay = null;
+  const outdoorRx = /square|yard|charles|campus|outside|joe's|cvs|street|clock/i;
+  const shootDays = () => [...new Set([...state.shots.map((s) => s.day).filter(Boolean), ...state.shootdays.map((d) => d.id)])].sort();
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const locSlug = (loc) => (String(loc || "Set").split(/ or |,|\(/)[0].replace(/[^A-Za-z0-9' ]/g, "").replace(/'/g, "").trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase() + w.slice(1)).join("") || "Set");
+  const byN = (a, b) => (parseFloat(a.n) || 0) - (parseFloat(b.n) || 0);
+  const takesOf = (shotId) => state.takes.filter((t) => t.shot === shotId).sort((a, b) => (a.t || 0) - (b.t || 0));
+  const fileName = (shot, tk) => `${tk.day || osDay}_${locSlug(shot.location)}_S${pad2(shot.n)}_T${pad2(tk.t)}_${tk.cam || "A"}`;
+  function takeSummary(s) {
+    const tks = takesOf(s.id); if (!tks.length) return null;
+    const good = tks.filter((t) => t.mark === "good").map((t) => `T${pad2(t.t)}`);
+    return h("div", { class: "meta" }, `${tks.length} take${tks.length === 1 ? "" : "s"} logged`, good.length ? ` · best ${good.join(", ")}` : " · no good take yet");
+  }
+  // Sun times for Cambridge, MA (NOAA approximation, good to about a minute).
+  function sunTimes(dayIso) {
+    const d = parseDay(dayIso); if (!d) return null;
+    const lat = 42.3736 * Math.PI / 180, lon = -71.1097;
+    const start = new Date(d.getFullYear(), 0, 0), doy = Math.round((d - start) / 86400000);
+    const g = (2 * Math.PI / 365) * (doy - 1);
+    const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const at = (elevDeg, rising) => {
+      const c = (Math.sin(elevDeg * Math.PI / 180) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+      if (c < -1 || c > 1) return null;
+      const ha = Math.acos(c) * 180 / Math.PI;
+      const mins = 720 - 4 * (lon + (rising ? ha : -ha)) - eq;
+      return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0) + mins * 60000);
+    };
+    return { rise: at(-0.833, true), goldAmEnd: at(6, true), goldPm: at(6, false), set: at(-0.833, false), blueEnd: at(-6, false) };
+  }
+  const bos = (dt) => dt ? dt.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) : "–";
+  const numOrNull = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+  function renderOnset() {
+    const days = shootDays();
+    const saved = store("lle-osday");
+    if (!osDay || !days.includes(osDay)) osDay = saved && days.includes(saved) ? saved : days.find((d) => d >= today()) || days[days.length - 1] || today();
+    const callOf = (d) => state.shootdays.find((x) => x.id === d)?.call;
+    $("#osDay").replaceChildren(...(days.length ? days : [osDay]).map((d) => { const c = callOf(d); return h("option", { value: d, selected: d === osDay }, `${fmtDay(d)}${d === today() ? " (today)" : ""}${c === "go" ? " · GO" : c === "postpone" ? " · postponed" : ""}`); }));
+    renderForecast(); renderGo(); renderSun(); renderTakes();
+  }
+  $("#osDay").addEventListener("change", (e) => { osDay = e.target.value; store("lle-osday", osDay); renderOnset(); });
+  const saveDay = (patch) => write(() => mergeDoc(`shootdays/${osDay}`, { ...patch, updated: Date.now() }), "Saved.");
+  function renderGo() {
+    const d = state.shootdays.find((x) => x.id === osDay) || {};
+    const dayShots = state.shots.filter((s) => s.day === osDay);
+    const outdoor = dayShots.filter((s) => outdoorRx.test(s.location || ""));
+    const fc = fcDay(osDay);
+    const rain = numOrNull(d.rain) ?? fc?.pop ?? null, wind = numOrNull(d.wind) ?? fc?.windMax ?? null, temp = numOrNull(d.temp) ?? fc?.high ?? null;
+    const fromFc = fc && numOrNull(d.rain) === null;
+    let sug;
+    if (dayShots.length && !outdoor.length) sug = ["indoor", "Indoor day: the weather doesn't decide this one. Check the room booking instead."];
+    else if (rain === null) sug = ["risky", `No forecast for this day yet (it's more than a week out). Enter one when it appears. ${outdoor.length} of ${dayShots.length} shots this day are outside.`];
+    else {
+      const [worst, issues] = assess(rain, wind, fromFc ? fc.gust : null, temp);
+      sug = [worst, (fromFc ? "From the forecast: " : "") + (worst === "go" ? "looks good to shoot." : (worst === "postpone" ? "suggest postponing: " : "shootable, but ") + issues.join("; ") + ".")];
+    }
+    const now = new Date(), cutoff = parseDay(osDay); cutoff.setHours(10, 0, 0, 0);
+    const check = new Date(parseDay(osDay)); check.setDate(check.getDate() - 2);
+    const mins = Math.round((cutoff - now) / 60000);
+    const deadline = osDay === today() ? (mins > 0 ? `Call due by 10:00 am, in ${Math.floor(mins / 60)}h ${mins % 60}m.` : "Past the 10 am cutoff.") : osDay > today() ? `Check the forecast on ${fmtDay(iso(check))}; make the call by 10:00 am on ${fmtDay(osDay)}.` : "This shoot day has passed.";
+    const call = d.call || "pending";
+    const fld = (label, key, attrs = {}) => h("label", {}, label, h("input", { type: "text", value: d[key] ?? "", inputmode: attrs.inputmode, placeholder: attrs.placeholder || "", onchange: (e) => saveDay({ [key]: e.target.value.trim() }) }));
+    $("#gonogo").replaceChildren(
+      h("div", { class: "head" }, h("div", {}, h("div", { class: "eyebrow" }, "Go / no-go"), h("div", { class: `call ${call}` }, call === "go" ? "Go" : call === "postpone" ? "Postponed" : "Undecided")),
+        h("div", { class: "seg", role: "group", "aria-label": "The call" }, [["go", "Go"], ["postpone", "Postpone"], ["pending", "Undecided"]].map(([k, l]) => h("button", { type: "button", "aria-pressed": String(call === k), onclick: () => saveDay({ call: k, decidedAt: Date.now() }) }, l)))),
+      h("p", { class: "small muted", style: "margin:8px 0 10px" }, deadline, d.decidedBy ? ` Called by ${d.decidedBy}.` : ""),
+      h("div", { class: "fields" },
+        fld("Rain chance %", "rain", { inputmode: "numeric", placeholder: fc ? `${fc.pop} (forecast)` : "30" }),
+        fld("Wind (mph)", "wind", { inputmode: "numeric", placeholder: fc ? `${fc.windMax} (forecast)` : "10" }),
+        fld("High (°F)", "temp", { inputmode: "numeric", placeholder: fc ? `${fc.high} (forecast)` : "58" }),
+        fld("Sky", "sky", { placeholder: fc ? fc.sky : "sunny, cloudy…" }),
+        h("label", {}, "Called by", h("select", { onchange: (e) => saveDay({ decidedBy: e.target.value }) }, ["", "Ava", "Felicity", "Both"].map((w) => h("option", { value: w, selected: (d.decidedBy || "") === w }, w || "—")))),
+        h("label", {}, "Rain date", h("input", { type: "date", value: d.rainDate || "", onchange: (e) => saveDay({ rainDate: e.target.value }) }))),
+      h("p", { class: `suggest ${sug[0]}`, style: "margin:12px 0 8px" }, sug[1]),
+      h("label", { class: "small muted", style: "display:grid;gap:4px;font-weight:600" }, "Notes for the day", h("textarea", { rows: 2, onchange: (e) => saveDay({ note: e.target.value.trim() }) }, d.note || "")),
+      h("p", { class: "small", style: "margin:10px 0 0" }, "Forecast: ", h("a", { href: "https://forecast.weather.gov/MapClick.php?lat=42.3736&lon=-71.1097", target: "_blank", rel: "noopener" }, "National Weather Service, Cambridge ↗"), " · ", h("a", { href: "https://forecast.weather.gov/MapClick.php?lat=42.3736&lon=-71.1097&FcstType=graphical", target: "_blank", rel: "noopener" }, "hourly graph ↗")));
+  }
+  const fcDay = (day) => (state.forecast?.days || []).find((x) => x.date === day) || null;
+  function assess(rain, wind, gust, temp) {
+    const issues = []; let worst = "go";
+    const bump = (lvl) => { if (lvl === "postpone" || (lvl === "risky" && worst === "go")) worst = lvl; };
+    if (rain >= 40) { bump("postpone"); issues.push(`${rain}% chance of rain`); }
+    else if (rain >= 20) { bump("risky"); issues.push(`${rain}% chance of rain, so have an umbrella and an indoor shot ready`); }
+    if ((wind !== null && wind >= 18) || (gust !== null && gust >= 30)) { bump("risky"); issues.push(`wind ${wind ?? "?"} mph${gust ? `, gusts ${gust}` : ""}: hair and the hat will fly, and playback is hard to hear`); }
+    if (temp !== null && temp < 45) { bump("risky"); issues.push(`only ${temp}°F, so keep takes short and coats on between takes`); }
+    return [worst, issues];
+  }
+  function renderForecast() {
+    const f = state.forecast || {}, days = (f.days || []).filter((x) => x.date >= today()).slice(0, 7);
+    const shootSet = new Set(shootDays());
+    const ago = f.fetched ? Math.round((Date.now() - new Date(f.fetched).getTime()) / 3600000) : null;
+    const stale = ago !== null && ago > 30;
+    const outdoorOn = (day) => state.shots.filter((s) => s.day === day && outdoorRx.test(s.location || "")).length;
+    $("#forecastPanel").replaceChildren(...[
+      h("div", { class: "head" },
+        h("div", {}, h("div", { class: "eyebrow" }, "Forecast · Cambridge, MA"), h("h3", { style: "margin:4px 0 0" }, "The next 7 days")),
+        h("span", { class: `small ${stale ? "" : "muted"}`, style: stale ? "color:var(--warn)" : "" }, f.issued ? `National Weather Service, issued ${new Date(f.issued).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })}${stale ? " · may be out of date" : ""}` : "")),
+      days.length ? h("div", { class: "fc", style: "margin-top:12px" }, days.map((x) => {
+        const shoot = shootSet.has(x.date), out = outdoorOn(x.date);
+        const [v] = assess(x.pop ?? 0, x.windMax ?? null, x.gust ?? null, x.high ?? null);
+        const kids = [
+          h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "dn" }, x.date === today() ? "Today" : parseDay(x.date).toLocaleDateString("en-US", { weekday: "short" })), h("span", { class: "small muted mono" }, fmtShort(x.date))),
+          h("div", { class: "sky" }, x.sky),
+          h("div", { class: "tmp" }, `${x.high ?? "–"}°`, h("span", {}, x.low != null ? ` / ${x.low}°` : "")),
+          h("div", { class: "rain", title: `Chance of rain: ${x.pop}% day${x.popNight != null ? `, ${x.popNight}% night` : ""}` }, h("i", {}, h("b", { style: `width:${x.pop || 0}%` })), h("span", {}, `${x.pop || 0}%`)),
+          h("div", { class: "wd" }, `${x.wind} mph${x.gust ? `, gusts ${x.gust}` : ""}`),
+          shoot ? h("span", { class: `chip vchip ${out ? v : ""}` }, out ? `Shoot day · ${v === "go" ? "looks good" : v === "risky" ? "risky" : "rain"}` : "Shoot day · indoors") : null,
+        ];
+        return shoot ? h("button", { type: "button", class: `fcd shoot${x.date === osDay ? " sel" : ""}`, title: "Open this shoot day", onclick: () => { osDay = x.date; store("lle-osday", osDay); renderOnset(); } }, kids) : h("div", { class: "fcd" }, kids);
+      })) : h("p", { class: "empty", style: "margin-top:12px" }, "No forecast loaded yet. Use the National Weather Service link in the go/no-go panel."),
+    ].filter(Boolean));
+  }
+  function renderSun() {
+    const t = sunTimes(osDay);
+    const outdoorShots = state.shots.filter((s) => s.day === osDay && outdoorRx.test(s.location || "")).length;
+    $("#sunPanel").replaceChildren(...[
+      h("div", { class: "eyebrow" }, "Light in Cambridge"),
+      h("h3", { style: "margin:4px 0 10px" }, fmtDay(osDay)),
+      t ? h("div", { class: "sun" },
+        h("div", {}, "Sunrise", h("b", {}, bos(t.rise))),
+        h("div", {}, "Morning gold ends", h("b", {}, bos(t.goldAmEnd))),
+        h("div", { class: "gold" }, "Golden hour", h("b", {}, `${bos(t.goldPm)}`), `to ${bos(t.set)}`),
+        h("div", {}, "Sunset", h("b", {}, bos(t.set))),
+        h("div", {}, "Blue hour ends", h("b", {}, bos(t.blueEnd)))) : null,
+      h("ul", { class: "small", style: "margin:12px 0 0;padding-left:1.2em" },
+        h("li", {}, `${outdoorShots} outdoor shot${outdoorShots === 1 ? "" : "s"} scheduled this day.`),
+        h("li", {}, "Golden hour is the warm, soft light for the Harvard walk; shoot takes that cut together in the same light."),
+        h("li", {}, "Times are calculated for Cambridge, MA, so they're accurate on any day."))].filter(Boolean));
+  }
+  function logText() {
+    const shots = state.shots.filter((s) => takesOf(s.id).some((t) => t.day === osDay)).sort(byN);
+    const lines = [`Shot log · ${fmtDay(osDay)} · Live Like You Were Electric`, ""];
+    for (const s of shots) {
+      lines.push(`#${s.n} ${s.desc} (${s.section || ""})`);
+      for (const t of takesOf(s.id).filter((x) => x.day === osDay)) lines.push(`  T${pad2(t.t)}  ${(t.mark || "-").toUpperCase().padEnd(5)}  ${fileName(s, t)}${t.synced ? "  synced" : ""}${t.note ? `  ${t.note}` : ""}`);
+      lines.push("");
+    }
+    return lines.join("\n");
+  }
+  function renderTakes() {
+    const sched = state.shots.filter((s) => s.day === osDay);
+    const extraIds = new Set(state.takes.filter((t) => t.day === osDay).map((t) => t.shot));
+    const shown = [...sched, ...state.shots.filter((s) => s.day !== osDay && extraIds.has(s.id))].sort(byN);
+    const dayTakes = state.takes.filter((t) => t.day === osDay);
+    const withGood = shown.filter((s) => takesOf(s.id).some((t) => t.mark === "good")).length;
+    const others = state.shots.filter((s) => !shown.includes(s)).sort(byN);
+    const addTake = (s) => { const n = takesOf(s.id).reduce((m, t) => Math.max(m, t.t || 0), 0) + 1; return write(() => db.collection("takes").add({ shot: s.id, day: osDay, t: n, mark: "", note: "", cam: "A", synced: false, created: Date.now() }), `Take ${n} of shot ${s.n} logged.`); };
+    const marks = ["", "good", "ok", "bad"], markLabel = { "": "Mark", good: "Good", ok: "OK", bad: "No good" };
+    $("#takeLog").replaceChildren(...[
+      h("div", { class: "head" },
+        h("div", {}, h("h3", { style: "margin:0" }, "Take log"), h("p", { class: "small muted", style: "margin:4px 0 0" }, `${dayTakes.length} takes today · ${withGood} of ${shown.length} shots have a good take. Marking a take "Good" moves the shot to "shot".`)),
+        h("div", { class: "row" },
+          h("button", { type: "button", class: "btn", onclick: async () => { const txt = logText(); if (downloads) { try { await downloads.save({ filename: `log_${osDay}.txt`, data: txt }); return; } catch (e) { if (e?.code === "declined") return; } } try { await navigator.clipboard.writeText(txt); say("Log copied. Paste it into log.txt in the footage folder."); } catch { say("Couldn't copy or download here.", true); } } }, "Save log.txt"))),
+      shown.length ? null : h("p", { class: "empty", style: "margin-top:12px" }, "No shots scheduled this day. Pick another day above, or log a take for any shot below."),
+      ...shown.map((s) => {
+        const tks = takesOf(s.id).filter((t) => t.day === osDay);
+        return h("div", { class: "shotlog" },
+          h("div", { class: "top" }, h("span", { class: "n" }, s.n),
+            h("div", {}, h("div", { class: "d", style: "font-weight:600" }, s.desc), h("div", { class: "meta small muted" }, [s.section, s.location, s.framing, s.move].filter(Boolean).join(" · ")), whenLines(s)),
+            h("button", { type: "button", class: "btn primary", onclick: () => addTake(s) }, "+ Take")),
+          ...tks.map((t) => h("div", { class: "take" },
+            h("span", { class: "tn" }, `T${pad2(t.t)}`),
+            h("button", { type: "button", class: "mark", "data-m": t.mark || "", title: "Tap to change", onclick: async () => {
+              const nm = marks[(marks.indexOf(t.mark || "") + 1) % marks.length];
+              const ok = await write(() => db.doc(`takes/${t.id}`).update({ mark: nm }));
+              if (ok && nm === "good" && (s.status === "idea" || s.status === "ready" || !s.status)) write(() => db.doc(`shots/${s.id}`).update({ status: "shot" }), `Shot ${s.n} marked as shot.`);
+            } }, markLabel[t.mark || ""]),
+            h("input", { type: "text", value: t.note || "", placeholder: "Note: missed a word, plane overhead…", "aria-label": `Note for take ${t.t}`, onchange: (e) => write(() => db.doc(`takes/${t.id}`).update({ note: e.target.value.trim() })) }),
+            h("span", { class: "t-tools row", style: "gap:6px" },
+              h("select", { class: "who-sel", "aria-label": "Camera", onchange: (e) => write(() => db.doc(`takes/${t.id}`).update({ cam: e.target.value })) }, ["A", "B"].map((c) => h("option", { value: c, selected: (t.cam || "A") === c }, `Cam ${c}`))),
+              h("label", { class: "small row", style: "gap:4px" }, h("input", { type: "checkbox", checked: !!t.synced, onchange: (e) => write(() => db.doc(`takes/${t.id}`).update({ synced: e.target.checked })) }), "Synced"),
+              h("button", { type: "button", class: "icon", title: "Delete take", "aria-label": `Delete take ${t.t}`, onclick: () => write(() => db.doc(`takes/${t.id}`).delete(), "Take deleted.") }, "×")),
+            h("span", { class: "fname" }, fileName(s, t)))));
+      }),
+      others.length ? h("label", { class: "small row", style: "margin-top:14px" }, "Log a take for another shot:", h("select", { onchange: (e) => { const s = state.shots.find((x) => x.id === e.target.value); if (s) addTake(s); e.target.value = ""; } }, h("option", { value: "" }, "Choose a shot…"), others.map((s) => h("option", { value: s.id }, `#${s.n} ${s.desc.slice(0, 60)}`)))) : null].filter(Boolean));
+  }
+
+  // ---------- render all once (designed empty states), then connect ----------
+  const renderAll = () => { renderPlan(); renderShots(); renderClips(); renderMusic(); renderChecklists(); renderMood(); renderPlaces(); renderDecisions(); renderLink(); renderOnset(); renderAudioSlots(); fillPracSections(); renderFootage(); };
+  renderAll();
+
+  (async () => {
+    const use = (name) => (window.claude?.use ? window.claude.use(name).catch(() => null) : Promise.resolve(null));
+    db = await use("db");
+    if (!db) { say("The shared board isn't available here (sign in to claude.ai to see and save our progress). The guides still work.", true); return; }
+    const user = await use("user");
+    const w = user ? await user.can?.("data.write") : null;
+    if (w === false) { canWrite = false; say("You're viewing the board read-only."); } else say("Connected. Changes save for both of us.");
+    use("downloads").then((d) => { downloads = d; });
+    assets = await use("assets");
+    if (!assets) { $("#footUploadLabel").hidden = true; $("#footDrop").textContent = "Only editors can upload footage; you can still watch and read the notes."; }
+    if (!assets) { $("#moodUploadLabel").hidden = true; $("#moodDrop").textContent = "Image uploads aren't available in this view; add notes and links instead."; }
+    const coll = (name, render) => db.collection(name).onSnapshot((snap) => { state[name] = snap.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, (e) => say(`Lost the live connection (${e.code}). Reload to reconnect.`, true));
+    coll("tasks", () => { renderPlan(); });
+    coll("shots", () => { renderShots(); renderPlan(); renderPlaces(); renderOnset(); renderLink(); });
+    coll("takes", () => { renderShots(); renderTakes(); });
+    coll("shootdays", renderOnset);
+    coll("places", renderPlaces);
+    coll("decisions", renderDecisions);
+    coll("finds", renderClips);
+    coll("mood", renderMood);
+    coll("footage", () => { renderFootage(); renderShots(); });
+    const docSub = (path, key, render) => db.doc(path).onSnapshot((snap) => { state[key] = snap.exists ? { ...snap.data() } : {}; render(); }, () => {});
+    docSub("state/checks", "checks", renderChecklists);
+    docSub("state/clips", "clips", renderClips);
+    docSub("state/music", "music", () => { renderMusic(); renderLink(); fillPracSections(); });
+    docSub("state/link", "link", renderLink);
+    docSub("state/forecast", "forecast", renderOnset);
+  })();
+})();
+</script>
+
+</body></html>
