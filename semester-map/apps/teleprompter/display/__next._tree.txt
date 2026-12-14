@@ -1,0 +1,3 @@
+:HL["/semester-map/apps/teleprompter/_next/static/css/c37112fe8ba05430.css","style"]
+:HL["/semester-map/apps/teleprompter/_next/static/css/614a2932f5bb9c1c.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"display","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"pYFTkRgVZ-MVTUfDf_two"}

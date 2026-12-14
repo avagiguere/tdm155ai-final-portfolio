@@ -1,0 +1,140 @@
+[
+  {
+    "kind": "hit",
+    "acc": "hat-bling",
+    "id": "atHY8rDBhtI",
+    "title": "Glen Campbell - Rhinestone Cowboy (Official Video)",
+    "channel": "Glen Campbell",
+    "dur": 191,
+    "vMB": 14,
+    "aMB": 2.9,
+    "why": "The anchor song: slow, clear vocal and a big chorus"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-straw",
+    "id": "1vrEljMfXYo",
+    "title": "John Denver - Take Me Home, Country Roads (Official Audio)",
+    "channel": "John Denver",
+    "dur": 196,
+    "why": "Everyone knows the chorus; slow and easy to sing"
+  },
+  {
+    "kind": "hit",
+    "acc": "flowers",
+    "id": "Ixrje2rXLMA",
+    "title": "Dolly Parton - Jolene (Official Audio)",
+    "channel": "Dolly Parton",
+    "dur": 164,
+    "why": "One-word hook the whole room can belt"
+  },
+  {
+    "kind": "hit",
+    "acc": "flowers",
+    "id": "8xg3vE8Ie_E",
+    "title": "Taylor Swift - Love Story",
+    "channel": "Taylor Swift",
+    "dur": 237,
+    "why": "Huge country-pop sing-along with a key-change finale"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-felt",
+    "id": "ZJL4UGSbeFg",
+    "title": "Shania Twain - Man! I Feel Like A Woman! (Official Music Video)",
+    "channel": "Shania Twain",
+    "dur": 235,
+    "vMB": 23,
+    "aMB": 3.6,
+    "why": "Iconic opening shout and very clear lyrics"
+  },
+  {
+    "kind": "hit",
+    "acc": "shades",
+    "id": "5tXh_MfrMe0",
+    "title": "Rascal Flatts - Life Is a Highway (From \"Cars\"/Official Video)",
+    "channel": "Rascal Flatts",
+    "dur": 299,
+    "why": "Road-trip anthem from Cars, big shout-along chorus"
+  },
+  {
+    "kind": "hit",
+    "acc": "shades",
+    "id": "UbxUSsFXYo4",
+    "title": "Dolly Parton - 9 To 5 (Official Video)",
+    "channel": "Dolly Parton",
+    "dur": 154,
+    "vMB": 7,
+    "aMB": 2.4,
+    "why": "Punchy, crisp lyrics everyone knows"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-straw",
+    "id": "hvKyBcCDOB4",
+    "title": "Darius Rucker - Wagon Wheel (Official Music Video)",
+    "channel": "Darius Rucker",
+    "dur": 347,
+    "why": "\"Rock me, mama\" chorus everyone joins in on"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-felt",
+    "id": "5WyLhwYFgmk",
+    "title": "Johnny Cash - Ring of Fire (Official Audio)",
+    "channel": "Johnny Cash",
+    "dur": 160,
+    "why": "Short, classic, low and easy to match"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-felt",
+    "id": "byQIPdHMpjc",
+    "title": "Billy Ray Cyrus - Achy Breaky Heart (Official Music Video)",
+    "channel": "Billy Ray Cyrus",
+    "dur": 233,
+    "vMB": 19,
+    "aMB": 3.6,
+    "why": "Simple repeated hook, very easy to mouth"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-bling",
+    "id": "UaNGtgYwSsU",
+    "title": "Dolly Parton, Kenny Rogers - Islands In the Stream (Official Audio)",
+    "channel": "Dolly Parton",
+    "dur": 251,
+    "why": "Duet: two people can split the parts"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-felt",
+    "id": "d05tQrhNMkA",
+    "title": "Brooks & Dunn - Boot Scootin' Boogie (Official Video)",
+    "channel": "Brooks & Dunn",
+    "dur": 200,
+    "vMB": 11,
+    "aMB": 3.1,
+    "why": "Chant-along chorus, line-dance energy"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-felt",
+    "id": "4zAThXFOy2c",
+    "title": "Chris Stapleton - Tennessee Whiskey (Official Audio)",
+    "channel": "Chris Stapleton",
+    "dur": 294,
+    "why": "Slow soul ballad for a big-voice moment"
+  },
+  {
+    "kind": "hit",
+    "acc": "hat-straw",
+    "id": "JW5UEW2kYvc",
+    "title": "Alan Jackson - Chattahoochee (Official HD Video)",
+    "channel": "Alan Jackson",
+    "dur": 245,
+    "vMB": 23,
+    "aMB": 3.8,
+    "why": "Steady tempo, lake-party feel"
+  }
+]

@@ -1,0 +1,3 @@
+:HL["/semester-map/apps/studio/_next/static/css/078e91cd6af3c970.css","style"]
+:HL["/semester-map/apps/studio/_next/static/css/4e7755117da7e5b4.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"studio","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"_jmaA1NAGIs_d7vZCNerJ"}

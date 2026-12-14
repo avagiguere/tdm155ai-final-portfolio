@@ -1,0 +1,67 @@
+{
+ "style": "AGU (author–year). Web data sources accessed November 2026.",
+ "groups": [
+  {
+   "title": "Earthquake catalogs and seismic networks",
+   "items": [
+    {"text": "International Seismological Centre. (2026). <i>ISC Bulletin</i>. Thatcham, United Kingdom.", "url": "https://doi.org/10.31905/D808B830"},
+    {"text": "KNMI. (1993). <i>Netherlands Seismic and Acoustic Network</i> [Data set]. Royal Netherlands Meteorological Institute.", "url": "https://doi.org/10.21944/e970fd34-23b9-3411-b366-e4f72877d2c5"},
+    {"text": "Savvaidis, A., Young, B., Huang, G. D., & Lomax, A. (2019). TexNet: A statewide seismological network in Texas. <i>Seismological Research Letters</i>.", "url": "https://doi.org/10.1785/0220180350"},
+    {"text": "U.S. Geological Survey, Earthquake Hazards Program. (2017). <i>Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products</i> [Data set].", "url": "https://doi.org/10.5066/F7MS3QZH"}
+   ]
+  },
+  {
+   "title": "Human activity: injection, extraction, fracking and dams",
+   "items": [
+    {"text": "Aziz Zanjani, A., DeShon, H. R., Karanam, V., & Savvaidis, A. (2024). <i>Calibrated earthquake relocations from the TexNet catalog (2017–2022) and vertical surface deformation (2016–2022)</i> [Data set, including FracFocus hydraulic-fracturing records]. Zenodo.", "url": "https://doi.org/10.5281/zenodo.13993061"},
+    {"text": "Central Electricity Authority. (2026). <i>Daily generation reports: Reservoir levels (DGR 6)</i>. National Power Portal, Government of India.", "url": "https://npp.gov.in/"},
+    {"text": "Central Water Commission. (2019). <i>National Register of Large Dams</i>. Government of India.", "url": "https://cwc.gov.in/"},
+    {"text": "Earth Data Analysis Center, University of New Mexico. (2026). <i>Active oil and gas wells</i> [Map service]. New Mexico Energy Database.", "url": "https://nhnm-gisweb.unm.edu/arcgis/rest/services/NMEDB/ActiveOilandGasWells/MapServer"},
+    {"text": "Ground Water Protection Council & Interstate Oil and Gas Compact Commission. (2026). <i>FracFocus chemical disclosure registry</i>.", "url": "https://fracfocus.org/"},
+    {"text": "Kansas Geological Survey. (2026). <i>Class II injection well data</i> [Data set, KS_UIC_archive]. University of Kansas.", "url": "https://www.kgs.ku.edu/Magellan/Qualified/class2_db.html"},
+    {"text": "Kansas Geological Survey. (2026). <i>Oil and gas fields in Kansas</i> [Feature service].", "url": "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/Oil_and_Gas_Fields/FeatureServer"},
+    {"text": "NLOG, TNO – Geological Survey of the Netherlands. (2026). <i>Production and injection data; gas field outlines</i>.", "url": "https://www.nlog.nl/en/production-and-injection-data"},
+    {"text": "Oklahoma Corporation Commission. (2026). <i>Oil and gas data files: UIC injection volumes (Forms 1012A and 1012D)</i>.", "url": "https://oklahoma.gov/occ/divisions/oil-gas/oil-gas-data.html"},
+    {"text": "Railroad Commission of Texas. (2026). <i>UIC H-10 injection monitoring data</i> [Data set].", "url": "https://catalog.data.gov/dataset/uic-h10-injection-monitoring"},
+    {"text": "Railroad Commission of Texas. (2026). <i>Seismicity response: Seismic response area well lists</i>.", "url": "https://rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/seismicity-review/seismicity-response"}
+   ]
+  },
+  {
+   "title": "Reference databases and maps",
+   "items": [
+    {"text": "Bird, P. (2003). An updated digital model of plate boundaries. <i>Geochemistry, Geophysics, Geosystems</i>, 4(3), 1027.", "url": "https://doi.org/10.1029/2001GC000252"},
+    {"text": "Johnson, K., Bayliss, K., Villani, M., Brooks, C., Styron, R., Simionato, M., Chen, Y., Rood, A., & Pagani, M. (2026). <i>Global Earthquake Model (GEM) seismic hazard map</i> (Version 2026.1) [Data set]. Zenodo. CC BY-NC-SA 4.0.", "url": "https://doi.org/10.5281/zenodo.8409646"},
+    {"text": "Natural Earth. (2026). <i>Cultural vectors: country and state/province boundaries</i> [Data set].", "url": "https://www.naturalearthdata.com/"},
+    {"text": "Wilson, M. P., Foulger, G. R., Gluyas, J. G., Davies, R. J., & Julian, B. R. (2017). HiQuake: The Human-Induced Earthquake Database. <i>Seismological Research Letters</i>, 88(6), 1560–1565.", "url": "https://doi.org/10.1785/0220170112"}
+   ]
+  },
+  {
+   "title": "Methods and software",
+   "items": [
+    {"text": "Aki, K. (1965). Maximum likelihood estimate of b in the formula log N = a − bM and its confidence limits. <i>Bulletin of the Earthquake Research Institute, University of Tokyo</i>, 43, 237–239.", "url": null},
+    {"text": "Anthropic. (2026). <i>Claude</i> [Large language model, run through Claude Code as the project’s AI agent].", "url": "https://www.anthropic.com/claude"},
+    {"text": "Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <i>Journal of the Royal Statistical Society: Series B</i>, 57(1), 289–300.", "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"},
+    {"text": "Breiman, L. (2001). Random forests. <i>Machine Learning</i>, 45(1), 5–32.", "url": "https://doi.org/10.1023/A:1010933404324"},
+    {"text": "Canty, A., & Ripley, B. D. (2025). <i>boot: Bootstrap R (S-Plus) functions</i> (Version 1.3-32) [R package].", "url": "https://doi.org/10.32614/CRAN.package.boot"},
+    {"text": "Gardner, J. K., & Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? <i>Bulletin of the Seismological Society of America</i>, 64(5), 1363–1367.", "url": "https://doi.org/10.1785/BSSA0640051363"},
+    {"text": "Mignan, A., & Woessner, J. (2012). Estimating the magnitude of completeness for earthquake catalogs. <i>Community Online Resource for Statistical Seismicity Analysis</i>.", "url": "https://doi.org/10.5078/corssa-00180805"},
+    {"text": "R Core Team. (2026). <i>R: A language and environment for statistical computing</i> (Version 4.6.2). R Foundation for Statistical Computing.", "url": "https://www.R-project.org/"},
+    {"text": "Therneau, T., & Atkinson, B. (2026). <i>rpart: Recursive partitioning and regression trees</i> (Version 4.1.27) [R package].", "url": "https://doi.org/10.32614/CRAN.package.rpart"},
+    {"text": "Woessner, J., & Wiemer, S. (2005). Assessing the quality of earthquake catalogues: Estimating the magnitude of completeness and its uncertainty. <i>Bulletin of the Seismological Society of America</i>, 95(2), 684–698.", "url": "https://doi.org/10.1785/0120040007"}
+   ]
+  },
+  {
+   "title": "Induced-seismicity literature",
+   "items": [
+    {"text": "Convertito, V., Giampaolo, F., Amoroso, O., & Piccialli, F. (2024). Deep learning forecasting of large induced earthquakes via precursory signals. <i>Scientific Reports</i>, 14, 2964.", "url": "https://doi.org/10.1038/s41598-024-52935-2"},
+    {"text": "Fasola, S., Brudzinski, M., & Jackson, N. (2025). Evidence for far-field wastewater disposal causing recent increases in seismicity in central and northern Kansas. <i>Seismica</i>, 4(1).", "url": "https://doi.org/10.26443/seismica.v4i1.1214"},
+    {"text": "Filina, I., Guthrie, K., Searls, M., & Burberry, C. M. (2018). Seismicity in Nebraska and adjacent states: The historical perspective and current trends. <i>The Mountain Geologist</i>, 55(4).", "url": "https://digitalcommons.unl.edu/geosciencefacpub/675/"},
+    {"text": "Gulia, L., & Wiemer, S. (2019). Real-time discrimination of earthquake foreshocks and aftershocks. <i>Nature</i>, 574, 193–199.", "url": "https://doi.org/10.1038/s41586-019-1606-4"},
+    {"text": "Gupta, H. K. (2002). A review of recent studies of triggered earthquakes by artificial water reservoirs with special emphasis on earthquakes in Koyna, India. <i>Earth-Science Reviews</i>, 58(3–4), 279–310.", "url": "https://doi.org/10.1016/S0012-8252(02)00063-6"},
+    {"text": "Keranen, K. M., Savage, H. M., Abers, G. A., & Cochran, E. S. (2013). Potentially induced earthquakes in Oklahoma, USA: Links between wastewater injection and the 2011 Mw 5.7 earthquake sequence. <i>Geology</i>, 41(6), 699–702.", "url": "https://doi.org/10.1130/G34045.1"},
+    {"text": "Qin, Y., Chen, T., Ma, X., & Chen, X. (2022). Forecasting induced seismicity in Oklahoma using machine learning methods. <i>Scientific Reports</i>, 12, 9319.", "url": "https://doi.org/10.1038/s41598-022-13435-3"},
+    {"text": "Weingarten, M., Ge, S., Godt, J. W., Bekins, B. A., & Rubinstein, J. L. (2015). High-rate injection is associated with the increase in U.S. mid-continent seismicity. <i>Science</i>, 348(6241), 1336–1340.", "url": "https://doi.org/10.1126/science.aab1345"}
+   ]
+  }
+ ]
+}

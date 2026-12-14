@@ -1,0 +1,5 @@
+:HL["/semester-map/apps/tagtrail/_next/static/chunks/1vtmb5uryr4hy.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"board","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"purple","h":96,"c":"$Q2"}]]
+0:{"b":"pKyzmi3abXfwZWerY6Isi","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme maker</title>
+<meta name="claude:search" content="A meme maker: pick from 48 classic blank meme templates or the class remix gallery, or upload any picture, then crunch it with deep-fried effects like JPEG artifacts, oversaturation, contrast, sharpening, noise and pixelation, and add draggable top and bottom captions in the classic white Impact meme font with a black outline. Save the result as PNG or JPG. Works like an online meme generator or deep fryer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#5a5a5a,#b5b5b5);--line:light-dark(#e2e2e2,#2e2e2e);--panel:light-dark(#f6f6f6,#191919);--yel:light-dark(#ffd400,#3a3100);--yink:light-dark(#111,#ffe45c);--acc:light-dark(#e63b0f,#ff7a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,48px);text-transform:uppercase}
+h2{font-size:20px;margin-bottom:10px}
+header{background:var(--yel);color:var(--yink);padding:18px max(4vw,16px)}
+header p{margin:4px 0 0;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:24px;padding:22px max(4vw,16px) 40px;max-width:1400px;margin:0 auto;align-items:start}
+.stage{position:sticky;top:12px;background:#1b1b1b;border-radius:6px;min-height:320px;display:grid;place-items:center;padding:14px;outline:3px dashed transparent;outline-offset:-10px}
+.stage.over{outline-color:#ffd400}
+canvas{max-width:100%;max-height:78vh;display:block;touch-action:none;cursor:grab;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+canvas.drag{cursor:grabbing}
+.hint{font-size:13px;color:#bbb;margin:10px 0 0;text-align:center}
+.panel{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+button,select,.file{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.file{display:inline-flex;align-items:center;justify-content:center;width:100%}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.small{font-size:13px;color:var(--soft);margin:8px 0 0}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.presets button{padding:0 4px;font-size:14px}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-top:10px;font-size:14px}
+.sl output{font-variant-numeric:tabular-nums;color:var(--soft)}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-bottom:10px}
+.trow input[type=text]{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.trow input[type=range]{grid-column:1/2;accent-color:var(--acc);height:24px}
+.trow .del{padding:0;font-size:20px}
+.trow label{font-size:13px;color:var(--soft);grid-column:1/-1;margin-top:-4px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:4px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:36px}
+.checks input{width:20px;height:20px;accent-color:var(--acc)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+#msg{min-height:20px}
+.site{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:15px;margin-bottom:10px}
+.site a{color:inherit}
+.site a[aria-current]{text-decoration:none;border-bottom:3px solid currentColor}
+.ex{padding:8px max(4vw,16px) 48px;max-width:1400px;margin:0 auto}
+.ex h2{font-size:clamp(26px,3.5vw,36px);text-transform:uppercase;margin-top:18px}
+.ex>p{color:var(--soft);margin:4px 0 0;max-width:70ch}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:16px}
+.thumbs button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.3}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#1b1b1b}
+.thumbs button:hover img{border-color:var(--acc)}
+.thumbs button:focus-visible img{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="site" aria-label="Site"><a href="index.html">Remix gallery</a><a href="maker.html" aria-current="page">Meme maker</a></nav>
+  <h1>Meme maker</h1>
+  <p>Start from a template or a meme from the gallery, or upload any picture. Deep-fry it, then caption it in the classic meme font. Drag the text to move it.</p>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-label="Meme preview">
+    <div>
+      <canvas id="cv" width="800" height="573" aria-label="Your meme"></canvas>
+      <p class="hint" id="hint">Sample image. Upload, drop or paste your own.</p>
+    </div>
+  </section>
+
+  <div class="panel">
+    <div class="box">
+      <h2>Picture</h2>
+      <label class="file" for="file">Upload a picture<input type="file" id="file" accept="image/*"></label>
+      <p class="small">Or drop an image on the preview, or paste one with Ctrl+V. Nothing leaves your device.</p>
+    </div>
+
+    <div class="box">
+      <h2>Crunch</h2>
+      <div class="presets" id="presets">
+        <button type="button" data-p="clean">Clean</button>
+        <button type="button" data-p="classic">Crunchy</button>
+        <button type="button" data-p="fried">Deep fried</button>
+        <button type="button" data-p="nuclear">Nuclear</button>
+      </div>
+      <div id="sliders"></div>
+    </div>
+
+    <div class="box">
+      <h2>Text</h2>
+      <div id="texts"></div>
+      <div class="row"><button type="button" id="add">Add text</button></div>
+      <div class="checks">
+        <label><input type="checkbox" id="caps" checked> All caps</label>
+        <label><input type="checkbox" id="fry"> Fry the text too</label>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Save</h2>
+      <div class="row">
+        <select id="fmt" aria-label="File format"><option value="png">PNG</option><option value="jpg">JPG</option></select>
+        <button type="button" class="primary" id="save">Save meme</button>
+      </div>
+      <p class="small" id="msg">You can also right-click or long-press the preview to save it.</p>
+      <div class="row" style="margin-top:8px"><button type="button" id="reset">Reset effects</button></div>
+    </div>
+  </div>
+</main>
+
+<section class="ex" id="examples">
+  <h2>Pick a meme photo</h2>
+  <p>48 blank classic templates. Click one to load it with fresh top and bottom text, or upload your own picture above.</p>
+  <div class="trow" style="max-width:420px;margin-top:14px;grid-template-columns:minmax(0,1fr)"><input type="text" id="q" placeholder="Search templates, e.g. cat, drake, pikachu" aria-label="Search templates"></div>
+  <div class="thumbs" id="tpls"></div>
+  <h2>Or fry one from the gallery</h2>
+  <p>The 13 remixes from class, captions already on. Load one and push it to Deep fried or Nuclear.</p>
+  <div class="thumbs" id="remixes"></div>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const work = document.createElement("canvas"), wctx = work.getContext("2d", {willReadFrequently: true});
+  const base = document.createElement("canvas"), bctx = base.getContext("2d");
+  const FONT = 'Impact, Anton, "Arial Black", sans-serif';
+
+  const S = [
+    {k: "crunch", n: "JPEG passes", min: 0, max: 12, u: ""},
+    {k: "quality", n: "JPEG quality", min: 1, max: 95, u: "%"},
+    {k: "sat", n: "Saturation", min: 0, max: 400, u: "%"},
+    {k: "con", n: "Contrast", min: 50, max: 300, u: "%"},
+    {k: "bri", n: "Brightness", min: 50, max: 160, u: "%"},
+    {k: "warm", n: "Orange tint", min: 0, max: 100, u: ""},
+    {k: "sharp", n: "Sharpen", min: 0, max: 100, u: ""},
+    {k: "noise", n: "Noise", min: 0, max: 60, u: ""},
+    {k: "pix", n: "Pixelate", min: 0, max: 60, u: ""}
+  ];
+  const P = {
+    clean:   {crunch: 0, quality: 90, sat: 100, con: 100, bri: 100, warm: 0, sharp: 0, noise: 0, pix: 0},
+    classic: {crunch: 3, quality: 30, sat: 160, con: 135, bri: 104, warm: 12, sharp: 35, noise: 8, pix: 0},
+    fried:   {crunch: 6, quality: 10, sat: 270, con: 185, bri: 110, warm: 40, sharp: 75, noise: 20, pix: 12},
+    nuclear: {crunch: 12, quality: 3, sat: 400, con: 270, bri: 118, warm: 75, sharp: 100, noise: 40, pix: 32}
+  };
+  let src = null, rects = [], drag = null;
+  let boxes = [
+    {t: "Me", x: .2, y: .45, s: 9},
+    {t: "Finally learning meme fonts", x: .5, y: .1, s: 8},
+    {t: "Week 4", x: .82, y: .82, s: 9}
+  ];
+
+  $("sliders").innerHTML = S.map(s => `<div class="sl"><label for="s-${s.k}">${s.n}</label><output id="o-${s.k}" for="s-${s.k}"></output><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="1"></div>`).join("");
+  const vals = () => Object.fromEntries(S.map(s => [s.k, +$("s-" + s.k).value]));
+  const showVals = () => S.forEach(s => $("o-" + s.k).textContent = $("s-" + s.k).value + s.u);
+  const markPreset = name => document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === name));
+  const setPreset = name => { S.forEach(s => $("s-" + s.k).value = P[name][s.k]); showVals(); markPreset(name); };
+
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[m]));
+  function drawRows() {
+    $("texts").innerHTML = boxes.map((b, i) => `<div class="trow">
+      <input type="text" id="t-${i}" value="${esc(b.t)}" aria-label="Text ${i + 1}" placeholder="Type a caption">
+      <button type="button" class="del" data-del="${i}" aria-label="Remove text ${i + 1}">×</button>
+      <input type="range" id="z-${i}" min="3" max="20" value="${b.s}" aria-label="Size of text ${i + 1}">
+      <label for="z-${i}">Size</label></div>`).join("");
+  }
+
+  function wrap(c, text, maxW) {
+    const out = [];
+    for (const para of text.split("\n")) {
+      let line = "";
+      for (const w of para.split(/\s+/).filter(Boolean)) {
+        const test = line ? line + " " + w : w;
+        if (c.measureText(test).width > maxW && line) { out.push(line); line = w; } else line = test;
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  function drawText(c, W, H) {
+    rects = [];
+    const caps = $("caps").checked;
+    c.textAlign = "center"; c.textBaseline = "top"; c.lineJoin = "round"; c.miterLimit = 2;
+    boxes.forEach((b, i) => {
+      const txt = caps ? b.t.toUpperCase() : b.t;
+      if (!txt.trim()) { rects[i] = null; return; }
+      const size = Math.max(10, b.s / 100 * W);
+      c.font = `${size}px ${FONT}`;
+      const lines = wrap(c, txt, W * .94);
+      const lh = size * 1.06, h = lines.length * lh;
+      const wMax = Math.max(...lines.map(l => c.measureText(l).width));
+      const x = Math.min(Math.max(b.x * W, wMax / 2 + 4), W - wMax / 2 - 4);
+      const top = Math.min(Math.max(b.y * H - h / 2, 4), H - h - 4);
+      c.lineWidth = size * .16; c.strokeStyle = "#000"; c.fillStyle = "#fff";
+      lines.forEach((l, j) => { c.strokeText(l, x, top + j * lh); c.fillText(l, x, top + j * lh); });
+      rects[i] = {x: x - wMax / 2, y: top, w: wMax, h};
+    });
+  }
+
+  function adjust(v, W, H) {
+    const img = wctx.getImageData(0, 0, W, H), d = img.data;
+    const br = v.bri / 100, ct = v.con / 100, sa = v.sat / 100, wm = v.warm, nz = v.noise * 2.2;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i] * br, g = d[i + 1] * br, b = d[i + 2] * br;
+      r = (r - 128) * ct + 128; g = (g - 128) * ct + 128; b = (b - 128) * ct + 128;
+      const y = .299 * r + .587 * g + .114 * b;
+      r = y + (r - y) * sa; g = y + (g - y) * sa; b = y + (b - y) * sa;
+      r += wm * .7; g += wm * .25; b -= wm * .6;
+      if (nz) { r += (Math.random() - .5) * nz; g += (Math.random() - .5) * nz; b += (Math.random() - .5) * nz; }
+      d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    }
+    if (v.sharp > 0) {
+      const a = v.sharp / 100 * 1.6, s = new Uint8ClampedArray(d), row = W * 4;
+      for (let yy = 1; yy < H - 1; yy++) for (let xx = 1; xx < W - 1; xx++) {
+        const p = yy * row + xx * 4;
+        for (let ch = 0; ch < 3; ch++) {
+          const q = p + ch;
+          d[q] = s[q] * (1 + 4 * a) - a * (s[q - 4] + s[q + 4] + s[q - row] + s[q + row]);
+        }
+      }
+    }
+    wctx.putImageData(img, 0, 0);
+  }
+
+  let busy = false, again = false, timer = 0;
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 50); };
+  async function render() {
+    if (!src) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      const v = vals(), fry = $("fry").checked;
+      const sc = Math.min(1, 1000 / Math.max(src.width, src.height));
+      const W = Math.max(1, Math.round(src.width * sc)), H = Math.max(1, Math.round(src.height * sc));
+      work.width = W; work.height = H;
+      if (v.pix > 0) {
+        const f = 1 - v.pix / 100 * .95, t = document.createElement("canvas");
+        t.width = Math.max(8, Math.round(W * f)); t.height = Math.max(8, Math.round(H * f));
+        t.getContext("2d").drawImage(src, 0, 0, t.width, t.height);
+        wctx.imageSmoothingEnabled = false; wctx.drawImage(t, 0, 0, W, H); wctx.imageSmoothingEnabled = true;
+      } else wctx.drawImage(src, 0, 0, W, H);
+      if (fry) drawText(wctx, W, H);
+      adjust(v, W, H);
+      for (let i = 0; i < v.crunch; i++) {
+        const blob = await new Promise(r => work.toBlob(r, "image/jpeg", v.quality / 100));
+        if (!blob) break;
+        const bm = await createImageBitmap(blob);
+        wctx.drawImage(bm, 0, 0); if (bm.close) bm.close();
+      }
+      base.width = W; base.height = H; bctx.drawImage(work, 0, 0);
+      compose();
+    } finally {
+      busy = false;
+      if (again) { again = false; render(); }
+    }
+  }
+  function compose() {
+    cv.width = base.width; cv.height = base.height;
+    ctx.drawImage(base, 0, 0);
+    if (!$("fry").checked) drawText(ctx, cv.width, cv.height);
+  }
+  const refresh = () => $("fry").checked ? schedule() : compose();
+
+  async function load(file) {
+    if (!file || !file.type.startsWith("image/")) { msg("That file isn't an image."); return; }
+    try { src = await createImageBitmap(file); }
+    catch (e) {
+      try {
+        src = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = URL.createObjectURL(file); });
+      } catch (e2) { msg("Couldn't read that picture. Try a JPG, PNG or WebP."); return; }
+    }
+    $("hint").textContent = "Drag the text to move it.";
+    render();
+  }
+
+  let dl = null;
+  const msg = t => $("msg").textContent = t;
+  const inClaude = !!(window.claude && window.claude.use);
+  if (inClaude) {
+    $("save").hidden = true;
+    window.claude.use("downloads").then(d => { dl = d; $("save").hidden = !d; }).catch(() => {});
+  }
+  $("save").addEventListener("click", async () => {
+    const fmt = $("fmt").value, name = "meme." + fmt;
+    const blob = await new Promise(r => cv.toBlob(r, fmt === "jpg" ? "image/jpeg" : "image/png", .92));
+    if (!blob) { msg("Couldn't make the file. Try again."); return; }
+    if (dl) {
+      try { await dl.save({filename: name, data: blob}); msg("Saved " + name + "."); }
+      catch (e) { msg(e && e.code === "declined" ? "Save cancelled." : "Couldn't save here. Right-click or long-press the preview instead."); }
+    } else if (!inClaude) {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg("Saved " + name + ".");
+    }
+  });
+
+  $("sliders").addEventListener("input", () => { showVals(); markPreset(""); schedule(); });
+  $("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setPreset(b.dataset.p); schedule(); } });
+  $("reset").addEventListener("click", () => { setPreset("clean"); schedule(); });
+  $("caps").addEventListener("change", refresh);
+  $("fry").addEventListener("change", schedule);
+  $("texts").addEventListener("input", e => {
+    const m = e.target.id.match(/^([tz])-(\d+)$/); if (!m) return;
+    const b = boxes[+m[2]]; if (m[1] === "t") b.t = e.target.value; else b.s = +e.target.value;
+    refresh();
+  });
+  $("texts").addEventListener("click", e => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    boxes.splice(+b.dataset.del, 1); drawRows(); refresh();
+  });
+  $("add").addEventListener("click", () => {
+    boxes.push({t: "New text", x: .5, y: .5, s: 8}); drawRows(); refresh();
+    const inp = $("t-" + (boxes.length - 1)); inp.focus(); inp.select();
+  });
+  $("file").addEventListener("change", e => load(e.target.files[0]));
+
+  const stage = $("stage");
+  stage.addEventListener("dragover", e => { e.preventDefault(); stage.classList.add("over"); });
+  stage.addEventListener("dragleave", () => stage.classList.remove("over"));
+  stage.addEventListener("drop", e => { e.preventDefault(); stage.classList.remove("over"); load(e.dataTransfer.files[0]); });
+  document.addEventListener("paste", e => {
+    const it = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.type.startsWith("image/"));
+    if (it) load(it.getAsFile());
+  });
+
+  const pt = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height}; };
+  cv.addEventListener("pointerdown", e => {
+    const p = pt(e);
+    for (let i = rects.length - 1; i >= 0; i--) {
+      const r = rects[i];
+      if (r && p.x >= r.x - 8 && p.x <= r.x + r.w + 8 && p.y >= r.y - 8 && p.y <= r.y + r.h + 8) {
+        drag = {i, dx: p.x - (r.x + r.w / 2), dy: p.y - (r.y + r.h / 2)};
+        cv.setPointerCapture(e.pointerId); cv.classList.add("drag"); return;
+      }
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const p = pt(e), b = boxes[drag.i];
+    b.x = Math.min(1, Math.max(0, (p.x - drag.dx) / cv.width));
+    b.y = Math.min(1, Math.max(0, (p.y - drag.dy) / cv.height));
+    refresh();
+  });
+  const end = () => { drag = null; cv.classList.remove("drag"); };
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+
+  const TPL = [["1ur9b0","Distracted Boyfriend"],["22bdq6","Left Exit 12 Off Ramp"],["28j0te","Epic Handshake"],["54hjww","Trade Offer"],["54d9lj","Two Paths"],["3eqjd8","Spider Man Triple"],["2za3u1","They're The Same Picture"],["28s2gu","Who Killed Hannibal"],["30b1gx","Drake Hotline Bling"],["24zoa8","No - Yes"],["43a45p","Buff Doge vs. Cheems"],["2ybua0","Tuxedo Winnie The Pooh"],["5c7lwq","Anakin Padme 4 Panel"],["26jxvz","Gru's Plan"],["1e7ql7","Evil Kermit"],["145qvv","Squidward Window"],["1jwhww","Expanding Brain"],["8tw3vb","Bell Curve"],["3qqcim","Panik Kalm Panik"],["33e92f","Three-headed Dragon"],["1w7ygt","Inhaling Seagull"],["38el31","Clown Applying Makeup"],["2oo7h0","Domino Effect"],["261o3j","Running Away Balloon"],["2kbn1e","Surprised Pikachu"],["gk5el","Hide the Pain Harold"],["23ls","Disaster Girl"],["2gnnjh","Monkey Puppet"],["1h7in3","Roll Safe Think About It"],["4acd7j","Laughing Leo"],["39t1o","Leonardo DiCaprio Cheers"],["wxica","This Is Fine"],["64sz4u","Megamind Peeking"],["8d317n","Absolute Cinema"],["345v97","Woman Yelling at Cat"],["1o00in","Is This a Pigeon"],["1tkjq9","Spider-Man Pointing at Spider-Man"],["1g8my4","Two Buttons"],["1b42wl","Bike Fall"],["5v6gwj","Two Guys on a Bus"],["2eeunw","Scooby-Doo Mask Reveal"],["m78d","Boardroom Meeting Suggestion"],["9ehk","Batman Slapping Robin"],["24y43o","Change My Mind"],["21tqf4","The Scroll of Truth"],["3lmzyx","UNO Draw 25 Cards"],["46e43q","Always Has Been"],["1yz6z4","Types of Headaches"]];
+  const REM = [["two-buttons-remix","Picking a meme to remix"],["yolo-04-two-buttons-professor","The professor's dilemma"],["two-buttons-infinite","Two Buttons, infinite"],["yolo-01-drake","The reading"],["yolo-02-always-has-been","Per my last email"],["yolo-03-uno","Canvas notification"],["yolo-05-skeleton","I'll handle the slides"],["grus-plan-nap","The quick nap"],["yolo-06-gru-sequel","The quick nap, part 2"],["yolo-07-boyfriend","Pigeon research"],["yolo-08-change-my-mind","Group projects"],["yolo-09-brain","Exam strategy"],["yolo-10-handshake","Finals week alliance"]];
+  const thumb = (kind, id, name, path) => `<button type="button" data-k="${kind}" data-id="${id}"><img src="${path}" alt="" loading="lazy"><span>${esc(name)}</span></button>`;
+  const drawTpls = () => {
+    const q = $("q").value.trim().toLowerCase();
+    const list = TPL.filter(t => !q || t[1].toLowerCase().includes(q));
+    $("tpls").innerHTML = list.length ? list.map(t => thumb("t", t[0], t[1], `img/t/${t[0]}.jpg`)).join("") : `<p class="small">No template matches that.</p>`;
+  };
+  $("remixes").innerHTML = REM.map(r => thumb("r", r[0], r[1], `img/${r[0]}.jpg`)).join("");
+  drawTpls();
+  $("q").addEventListener("input", drawTpls);
+
+  function loadURL(url, onFail) {
+    const im = new Image();
+    im.onload = () => { src = im; render(); };
+    im.onerror = onFail || (() => msg("Couldn't load that picture."));
+    im.src = url;
+  }
+  function pick(kind, id, scroll) {
+    if (kind === "t") {
+      const t = TPL.find(x => x[0] === id); if (!t) return false;
+      boxes = [{t: "Top text", x: .5, y: .07, s: 9}, {t: "Bottom text", x: .5, y: .93, s: 9}];
+      loadURL(`img/t/${id}.jpg`);
+      $("hint").textContent = t[1] + ". Edit the text on the right, then drag it into place.";
+    } else {
+      const r = REM.find(x => x[0] === id); if (!r) return false;
+      boxes = [];
+      loadURL(`img/${id}.jpg`);
+      $("hint").textContent = "\"" + r[1] + "\" from the gallery. Try Deep fried or Nuclear.";
+    }
+    drawRows();
+    if (scroll) $("stage").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    return true;
+  }
+  $("examples").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (b) pick(b.dataset.k, b.dataset.id, true);
+  });
+
+  setPreset("classic");
+  const h = decodeURIComponent(location.hash.slice(1));
+  const m2 = h.match(/^([tr])-(.+)$/);
+  if (!(m2 && pick(m2[1], m2[2], false))) {
+    drawRows();
+    loadURL("img/tpl-handshake.jpg", () => {
+      const c = document.createElement("canvas"); c.width = 800; c.height = 560;
+      const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 800, 560);
+      gr.addColorStop(0, "#ffd400"); gr.addColorStop(1, "#e63b0f");
+      g.fillStyle = gr; g.fillRect(0, 0, 800, 560); src = c; render();
+    });
+  }
+  if (document.fonts) document.fonts.load(`40px Anton`).then(() => refresh()).catch(() => {});
+}
+</script>
+</body>
+</html>

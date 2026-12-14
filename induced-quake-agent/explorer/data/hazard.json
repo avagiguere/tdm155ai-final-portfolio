@@ -1,0 +1,104 @@
+{
+ "source": "GEM Global Seismic Hazard Map v2026.1 (Johnson et al. 2026), doi.org/10.5281/zenodo.8409646, CC BY-NC-SA 4.0",
+ "short": "GEM 2026",
+ "measure": "Peak ground acceleration on rock with a 10% chance of being exceeded in 50 years (PSHA, ~475-year return period)",
+ "units": "g",
+ "classes": [
+  {
+   "min": 0.01,
+   "pct_g": 1,
+   "color": "#fff3c4"
+  },
+  {
+   "min": 0.02,
+   "pct_g": 2,
+   "color": "#fde39a"
+  },
+  {
+   "min": 0.03,
+   "pct_g": 3,
+   "color": "#fbcf74"
+  },
+  {
+   "min": 0.05,
+   "pct_g": 5,
+   "color": "#f7b456"
+  },
+  {
+   "min": 0.08,
+   "pct_g": 8,
+   "color": "#f09443"
+  },
+  {
+   "min": 0.13,
+   "pct_g": 13,
+   "color": "#e47236"
+  },
+  {
+   "min": 0.2,
+   "pct_g": 20,
+   "color": "#d1532c"
+  },
+  {
+   "min": 0.35,
+   "pct_g": 35,
+   "color": "#b53a24"
+  },
+  {
+   "min": 0.55,
+   "pct_g": 55,
+   "color": "#8f281d"
+  },
+  {
+   "min": 0.9,
+   "pct_g": 90,
+   "color": "#661b16"
+  }
+ ],
+ "regions": {
+  "oklahoma_wide": {
+   "file": "hazard_oklahoma_wide.png",
+   "minLon": -108.15,
+   "maxLon": -89.25,
+   "minLat": 30.95,
+   "maxLat": 40.65,
+   "step": 0.05,
+   "centre_pga_g": 0.041
+  },
+  "permian": {
+   "file": "hazard_permian.png",
+   "minLon": -107.7,
+   "maxLon": -97.8,
+   "minLat": 28.5,
+   "maxLat": 35.8,
+   "step": 0.05,
+   "centre_pga_g": 0.014
+  },
+  "groningen_wide": {
+   "file": "hazard_groningen_wide.png",
+   "minLon": 4.6,
+   "maxLon": 8.25,
+   "minLat": 52.05,
+   "maxLat": 54.1,
+   "step": 0.05,
+   "centre_pga_g": 0.005
+  },
+  "koyna_wide": {
+   "file": "hazard_koyna_wide.png",
+   "minLon": 72.25,
+   "maxLon": 75.75,
+   "minLat": 14.6,
+   "maxLat": 19.7,
+   "step": 0.05,
+   "centre_pga_g": 0.105
+  }
+ },
+ "world": {
+  "file": "hazard_world.png",
+  "minLon": -180,
+  "maxLon": 180,
+  "minLat": -84,
+  "maxLat": 86,
+  "step": 0.2
+ }
+}

@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gimbal vs Handheld on Ice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow reading column that runs top to bottom like a run down the ice; wide media breaks out of it. */
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --ink:#0f1f2a; --ink-2:#44576a; --ink-3:#6c7f90;
+  --line:#d3dee6; --gimbal:#1f78b4; --phone:#c8691c; --gimbal-soft:#dcebf5; --phone-soft:#f6e6d6;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c161d; --surface:#132430; --ink:#e7eef3; --ink-2:#a9bac7; --ink-3:#7d909e;
+  --line:#243847; --gimbal:#3b93c9; --phone:#cc7a26; --gimbal-soft:#16324a; --phone-soft:#3a2716; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d; --surface:#132430; --ink:#e7eef3; --ink-2:#a9bac7; --ink-3:#7d909e;
+  --line:#243847; --gimbal:#3b93c9; --phone:#cc7a26; --gimbal-soft:#16324a; --phone-soft:#3a2716; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-inline:20px;padding-block:0 80px}
+.wrap{max-width:760px;margin-inline:auto}
+.wide{max-width:1080px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;font-stretch:88%;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700;font-stretch:95%}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.g{color:var(--gimbal)} .p{color:var(--phone)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.tag.g{background:var(--gimbal-soft)} .tag.p{background:var(--phone-soft)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* hero */
+header{padding-block:72px 48px;position:relative}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line)}
+.scratches{position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+   linear-gradient(172deg,transparent 48.6%,var(--line) 48.7%,var(--line) 48.9%,transparent 49%),
+   linear-gradient(168deg,transparent 62.4%,var(--line) 62.5%,var(--line) 62.6%,transparent 62.7%),
+   linear-gradient(176deg,transparent 78.2%,var(--line) 78.3%,var(--line) 78.5%,transparent 78.6%)}
+header .wrap{position:relative;display:grid;gap:22px}
+h1{font-size:clamp(46px,9vw,96px);font-weight:900;font-stretch:72%;letter-spacing:-.02em;text-transform:uppercase}
+h1 .vs{font-weight:400;font-stretch:100%;color:var(--ink-3);font-size:.5em;vertical-align:.35em;margin-inline:.1em;text-transform:lowercase}
+.thesis{font-family:var(--display);font-size:clamp(21px,3vw,27px);font-weight:500;font-stretch:95%;line-height:1.3;max-width:30ch}
+.thesis b{font-weight:800}
+.lede{color:var(--ink-2);max-width:62ch}
+
+/* sections */
+section{padding-block:56px 8px;display:grid;gap:20px}
+.head{display:grid;gap:10px}
+.intro{color:var(--ink-2);max-width:62ch}
+
+/* source footage */
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.src{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.src .file{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.src p{font-size:15px;color:var(--ink-2)}
+
+/* video panel */
+figure{margin:0;display:grid;gap:12px}
+video{width:100%;height:auto;display:block;border-radius:12px;background:#000;aspect-ratio:1440/1004;max-width:100%}
+figcaption{font-size:14px;color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px;align-content:start;min-width:0}
+.stat .big{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1.1}
+.stat .lbl{font-size:14px;color:var(--ink-2)}
+.takeaway{border-left:3px solid var(--ink);padding:4px 0 4px 16px;font-size:18px;max-width:62ch}
+
+/* chart */
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chart-scroll{overflow-x:auto}
+#scatter{width:100%;min-width:520px;height:auto;display:block}
+#scatter text{font-family:var(--mono);font-size:12px;fill:var(--ink-3)}
+#scatter .axis-title{fill:var(--ink-2);font-size:12.5px}
+#scatter .pt-label{fill:var(--ink);font-weight:600}
+#scatter .zone{fill:var(--ink-2)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:220px;opacity:0;transition:opacity .12s}
+.tip b{font-family:var(--mono)}
+
+/* bars */
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center}
+.bar-row .name{font-size:14px;color:var(--ink-2)}
+.bar-track{display:flex;align-items:center;gap:10px;min-width:0}
+.bar{height:14px;border-radius:0 4px 4px 0}
+.bar-val{font-family:var(--mono);font-size:14px;color:var(--ink)}
+
+/* compare columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.col{display:grid;gap:14px;align-content:start;min-width:0}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.col li{display:grid;gap:3px}
+.col li b{font-weight:700}
+.col li span{color:var(--ink-2);font-size:16px}
+.col h3{padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+/* highlight steps */
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:900;font-stretch:75%;font-size:30px;line-height:1;color:var(--ink-3)}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--ink-2);font-size:16px}
+
+/* caveats */
+.caveats{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2);max-width:66ch}
+
+/* data table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td img{width:44px;height:78px;object-fit:cover;border-radius:6px;display:block}
+.group td{background:var(--bg);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-block:7px}
+.method dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;max-width:66ch}
+.method dt{font-weight:700}
+.method dd{margin:0;color:var(--ink-2)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+
+@media (max-width:680px){
+  body{font-size:16px;padding-inline:16px}
+  .stats{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .method dl{grid-template-columns:1fr;gap:2px}
+  .method dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+
+<header>
+  <div class="scratches" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Handheld videography study · ice &amp; snow</span>
+    <h1>Gimbal <span class="vs">vs</span> Handheld</h1>
+    <p class="thesis">On ice and snow, <b>the surface steadies the person.</b> <b class="g">The gimbal steadies the phone of the person holding it.</b></p>
+    <p class="lede">I filmed on smooth surfaces where you slide instead of step: skating on a rink and a frozen lake, and skiing. One clip used a gimbal and five were handheld. I measured the shake in every frame and matched up the clips to see what the gimbal actually adds.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">The footage</span>
+      <h2>Six clips, two methods</h2>
+    </div>
+    <div class="sources">
+      <div class="src"><span class="tag g">Gimbal</span><h3>Indoor rink</h3><p>Skating alongside teammates at practice, low to the ice.</p><span class="file">IMG_0526 · 47 s</span></div>
+      <div class="src"><span class="tag p">Phone</span><h3>Frozen lake</h3><p>Pond hockey, a skater coming toward the camera, and friends on the ice.</p><span class="file">IMG_2434 · 2840 · 2412</span></div>
+      <div class="src"><span class="tag p">Phone</span><h3>Ski slope</h3><p>Following skier #18 down groomed runs.</p><span class="file">IMG_3321 · 3330</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap head">
+      <span class="eyebrow">Round 1 · Gliding and following</span>
+      <h2>When you just glide, all three look smooth</h2>
+      <p class="intro">Six seconds from each method while the person filming glides behind someone. The numbers under each clip are shake (lower is steadier) and how much the camera is moving.</p>
+    </div>
+    <figure class="wide">
+      <video src="media/gliding.mp4" poster="media/gliding.jpg" autoplay muted loop playsinline controls aria-label="Side-by-side: gimbal on rink ice, phone on lake ice, phone on ski snow"></video>
+      <figcaption>Left to right: clip A (gimbal, rink) · clip B (phone, lake) · clip D (phone, ski slope)</figcaption>
+    </figure>
+    <div class="wrap stats">
+      <div class="stat"><span class="tag g">Gimbal · ice</span><span class="big num">3.9</span><span class="lbl">shake while moving the camera <b class="num">15.6</b>/frame, the most of any clip</span></div>
+      <div class="stat"><span class="tag p">Phone · ice</span><span class="big num">0.4</span><span class="lbl">shake while the camera barely moves (<b class="num">1.5</b>/frame)</span></div>
+      <div class="stat"><span class="tag p">Phone · snow</span><span class="big num">3.0</span><span class="lbl">shake while following at <b class="num">8.9</b>/frame</span></div>
+    </div>
+    <p class="wrap takeaway">Your idea holds up. Skates and skis remove the up-and-down bob that walking adds, so a phone held still while gliding looks nearly as smooth as a gimbal.</p>
+  </section>
+
+  <section>
+    <div class="wrap head">
+      <span class="eyebrow">Round 2 · The hard moments</span>
+      <h2>When you move the camera, the gimbal pulls ahead</h2>
+      <p class="intro">Four seconds from the roughest part of each: a fast gimbal pan across the rink, chasing the puck with a phone, and flipping the phone to a selfie mid-run.</p>
+    </div>
+    <figure class="wide">
+      <video src="media/hard.mp4" poster="media/hard.jpg" autoplay muted loop playsinline controls aria-label="Side-by-side: gimbal fast pan, phone puck chase, phone selfie flip while skiing"></video>
+      <figcaption>Left to right: clip S1 (gimbal, fast pan) · clip S3 (phone, puck chase) · clip S2 (phone, selfie flip on skis)</figcaption>
+    </figure>
+    <div class="wrap chart-card">
+      <div class="head" style="gap:4px">
+        <h3>Vertical shake in the hard moments</h3>
+        <p class="intro" style="font-size:15px">Up-and-down jitter from strides, pushes and bumps. This is the part a gimbal cancels.</p>
+      </div>
+      <div class="bars" role="img" aria-label="Vertical shake: gimbal fast pan 2.6, phone puck chase 6.3, phone selfie flip 13.7">
+        <div class="bar-row"><span class="name">Gimbal · fast pan</span><div class="bar-track"><div class="bar" style="width:calc(2.6/14*100% - 40px);background:var(--gimbal)"></div><span class="bar-val">2.6</span></div></div>
+        <div class="bar-row"><span class="name">Phone · puck chase</span><div class="bar-track"><div class="bar" style="width:calc(6.3/14*100% - 40px);background:var(--phone)"></div><span class="bar-val">6.3</span></div></div>
+        <div class="bar-row"><span class="name">Phone · selfie flip</span><div class="bar-track"><div class="bar" style="width:calc(13.7/14*100% - 40px);background:var(--phone)"></div><span class="bar-val">13.7</span></div></div>
+      </div>
+    </div>
+    <p class="wrap takeaway">All three wobble here, including the gimbal. But the gimbal's leftover shake is mostly side-to-side from the motor catching up on a fast pan. That reads as a deliberate whip. The phone's shake is up-and-down jitter.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">The big picture</span>
+      <h2>Shake compared with how much the camera moves</h2>
+      <p class="intro">Each dot is one matched clip. Farther right means the camera is moving more. Higher means shakier. The gimbal clips sit low for how far right they are.</p>
+    </div>
+    <div class="chart-card" id="scatter-card">
+      <div class="legend"><span><i style="background:var(--gimbal)"></i>Gimbal</span><span><i style="background:var(--phone)"></i>Phone (handheld)</span></div>
+      <div class="chart-scroll"><svg id="scatter" viewBox="0 0 700 400" role="img" aria-label="Scatter plot of camera motion versus shake for eight clips. Full values are in the table at the bottom of the page."></svg></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">Side by side</span>
+      <h2>What's the same, what's different</h2>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>Similarities</h3>
+        <ul>
+          <li><b>Gliding works like a camera dolly.</b><span>Held still while gliding, the phone clips had shake of 0.4–0.6 and no shaky frames at all.</span></li>
+          <li><b>Both break in the same moments.</b><span>Fast pans, flipping to selfie, and pointing down at the puck. The gimbal was shaky in 48% of frames during its fastest pan.</span></li>
+          <li><b>Both keep the subject framed.</b><span>Following someone ahead at a steady distance works with either method.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Differences</h3>
+        <ul>
+          <li><b class="g">Freedom to move.</b><span>The gimbal clip moves about 10× more than the smooth phone clips and still has the least shake for its motion.</span></li>
+          <li><b class="g">Different kind of shake.</b><span>Gimbal: mostly side-to-side (4.9 vs 1.7 vertical over the whole video). Phone on the lake: mostly vertical (for example 0.8 side-to-side vs 2.6 vertical).</span></li>
+          <li><b class="p">Handheld falls apart fast.</b><span>Grabbing for the puck or flipping to selfie took phone clips from 0.4 to 8.6–19.9 shake within a second.</span></li>
+          <li><b class="g">Low angles.</b><span>The gimbal holds a steady shot near ice level right beside players. The phone clips stay at chest height and further back.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">Limits of this test</span>
+      <h2>Caveats to state up front</h2>
+    </div>
+    <ul class="caveats">
+      <li><b>Different phones.</b> The gimbal clip was shot on an iPhone 17, the ski clips on an iPhone 15, and the lake clips don't record a device. Both iPhones have built-in stabilization.</li>
+      <li><b>Different surfaces.</b> A smooth, Zamboni-cleaned indoor rink versus a cracked outdoor lake and ski runs.</li>
+      <li><b>One gimbal clip.</b> It's also the one with the boldest camera moves, so shooting style accounts for some of the difference.</li>
+      <li><b>Relative numbers.</b> The scores compare these clips with each other. They aren't absolute measurements.</li>
+      <li><b>Next time:</b> film the same 10-second skating follow twice, once with the gimbal and once handheld, on the same ice with the same phone. Then repeat on skis.</li>
+    </ul>
+  </section>
+
+  <section class="wrap method">
+    <div class="head">
+      <span class="eyebrow">Method &amp; data</span>
+      <h2>How shake was measured</h2>
+    </div>
+    <dl>
+      <dt>Tracking</dt><dd>ffmpeg's vidstabdetect tracked how the image moved between every pair of frames (at 360 px wide).</dd>
+      <dt>Camera motion</dt><dd>Average distance the image moves per frame, in pixels. Includes pans and follows you meant to make.</dd>
+      <dt>Shake</dt><dd>What's left after smoothing out the intended path over about half a second. This is the jitter you notice.</dd>
+      <dt>Vertical</dt><dd>The up-and-down part of the shake.</dd>
+      <dt>Shake ÷ motion</dt><dd>Lower means steadier for how much the camera is moving.</dd>
+    </dl>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>Clip</th><th>Method · surface</th><th class="n">Shake</th><th class="n">Vertical</th><th class="n">Motion</th><th class="n">Shake ÷ motion</th><th class="n">Shaky frames</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="wrap">Source clips: IMG_0526 (gimbal), IMG_2434, IMG_2840, IMG_2412, IMG_3321, IMG_3330 (handheld). Shaky frames are frames with more than 3 px of shake.</footer>
+</main>
+
+<script>
+const clips=[
+ {id:"A",m:"g",d:"Gimbal · rink ice",note:"Following players",shake:3.91,vert:1.55,motion:15.6,ratio:.25,pct:20,round:1},
+ {id:"B",m:"p",d:"Phone · lake ice",note:"Gliding behind pond hockey",shake:.44,vert:.31,motion:1.46,ratio:.30,pct:0,round:1},
+ {id:"C",m:"p",d:"Phone · lake ice",note:"Skater coming toward camera",shake:.41,vert:.24,motion:.58,ratio:.71,pct:0,round:1},
+ {id:"D",m:"p",d:"Phone · ski snow",note:"Following skier #18",shake:2.98,vert:1.19,motion:8.89,ratio:.34,pct:23,round:1},
+ {id:"E",m:"p",d:"Phone · ski snow",note:"Gliding behind skiers",shake:.58,vert:.31,motion:1.16,ratio:.50,pct:0,round:1},
+ {id:"S1",m:"g",d:"Gimbal · rink ice",note:"Fast pan across the rink",shake:8.93,vert:2.59,motion:20.94,ratio:.43,pct:48,round:2},
+ {id:"S2",m:"p",d:"Phone · ski snow",note:"Selfie flip mid-run",shake:19.92,vert:13.74,motion:18.07,ratio:1.10,pct:83,round:2},
+ {id:"S3",m:"p",d:"Phone · lake ice",note:"Chasing the puck",shake:8.58,vert:6.27,motion:16.15,ratio:.53,pct:83,round:2}
+];
+// table
+const rows=document.getElementById("rows");
+[[1,"Round 1 · gliding and following"],[2,"Round 2 · hard moments"]].forEach(([r,t])=>{
+  rows.insertAdjacentHTML("beforeend",`<tr class="group"><td colspan="8">${t}</td></tr>`);
+  clips.filter(c=>c.round===r).forEach(c=>rows.insertAdjacentHTML("beforeend",
+   `<tr><td><img src="media/${c.id}.jpg" alt="Frame from clip ${c.id}" loading="lazy"></td><td class="num"><b>${c.id}</b></td><td><span class="tag ${c.m}">${c.m==="g"?"Gimbal":"Phone"}</span><div>${c.d.split(" · ")[1]} — ${c.note}</div></td><td class="n">${c.shake.toFixed(1)}</td><td class="n">${c.vert.toFixed(1)}</td><td class="n">${c.motion.toFixed(1)}</td><td class="n">${c.ratio.toFixed(2)}</td><td class="n">${c.pct}%</td></tr>`));
+});
+// scatter
+const svg=document.getElementById("scatter"),NS="http://www.w3.org/2000/svg";
+const L=64,R=680,T=20,B=340,xMax=22,yMax=21;
+const x=v=>L+v/xMax*(R-L), y=v=>B-v/yMax*(B-T);
+const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){
+  svg.innerHTML="";
+  const line=css("--line");
+  for(let v=0;v<=20;v+=5){el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:line,"stroke-width":1});el("text",{x:L-10,y:y(v)+4,"text-anchor":"end"}).textContent=v}
+  for(let v=0;v<=20;v+=5){el("text",{x:x(v),y:B+20,"text-anchor":"middle"}).textContent=v}
+  el("text",{x:(L+R)/2,y:B+46,"text-anchor":"middle",class:"axis-title"}).textContent="Camera motion (px per frame) →";
+  el("text",{x:-(T+B)/2,y:16,transform:"rotate(-90)","text-anchor":"middle",class:"axis-title"}).textContent="Shake (px) →";
+  // still-glide cluster note
+  el("text",{x:x(3.1),y:y(1.9),class:"zone"}).textContent="B, C, E: phone held still while gliding";
+  el("line",{x1:x(1.4),y1:y(0.9),x2:x(3),y2:y(1.6),stroke:css("--ink-3"),"stroke-width":1});
+  const offs={A:[12,-10],D:[12,-10],S1:[-10,-12,"end"],S2:[-12,4,"end"],S3:[-12,-12,"end"]};
+  clips.forEach(c=>{
+    const cx=x(c.motion),cy=y(c.shake),col=css(c.m==="g"?"--gimbal":"--phone");
+    const g=el("g",{tabindex:0,"aria-label":`Clip ${c.id}, ${c.d}: motion ${c.motion}, shake ${c.shake}`,style:"cursor:pointer;outline:none"});
+    el("circle",{cx,cy,r:16,fill:"transparent"},g);
+    el("circle",{cx,cy,r:7,fill:col,stroke:css("--surface"),"stroke-width":2},g);
+    if(offs[c.id]){const [dx,dy,a]=offs[c.id];el("text",{x:cx+dx,y:cy+dy,"text-anchor":a||"start",class:"pt-label"},g).textContent=c.id}
+    const show=()=>{const tip=document.getElementById("tip"),card=document.getElementById("scatter-card").getBoundingClientRect(),b=g.getBoundingClientRect();
+      tip.innerHTML=`<b>${c.id}</b> · ${c.d}<br>${c.note}<br>Shake <b>${c.shake.toFixed(1)}</b> · Motion <b>${c.motion.toFixed(1)}</b>`;
+      let lx=b.left-card.left+b.width/2+12; if(lx>card.width-230)lx=b.left-card.left-230;
+      tip.style.left=Math.max(8,lx)+"px";tip.style.top=(b.top-card.top-10)+"px";tip.style.opacity=1};
+    const hide=()=>document.getElementById("tip").style.opacity=0;
+    g.addEventListener("mouseenter",show);g.addEventListener("focus",show);g.addEventListener("mouseleave",hide);g.addEventListener("blur",hide);
+  });
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script>
+
+</body></html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a planner. People and their calendars on the left, a week grid on the right. */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #1a2030;
+  --muted: #5d6679;
+  --line: #dfe3ec;
+  --line-soft: #eef1f6;
+  --accent: #2a4fd6;
+  --accent-ink: #ffffff;
+  --free: rgba(38, 158, 92, 0.16);
+  --free-edge: #23995a;
+  --now: #e03131;
+  --danger: #c92a2a;
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --hour: 44px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10131a; --surface: #171b24; --ink: #e6e9f1; --muted: #98a1b3; --line: #2a303d; --line-soft: #1f242e;
+    --accent: #7f99ff; --accent-ink: #0c1020; --free: rgba(70, 196, 125, 0.17); --free-edge: #4cc38a;
+    --now: #ff6b6b; --danger: #ff8787; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #171b24; --ink: #e6e9f1; --muted: #98a1b3; --line: #2a303d; --line-soft: #1f242e;
+  --accent: #7f99ff; --accent-ink: #0c1020; --free: rgba(70, 196, 125, 0.17); --free-edge: #4cc38a;
+  --now: #ff6b6b; --danger: #ff8787; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--f-body); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.app { max-width: 1400px; margin: 0 auto; padding-block: 18px 28px; padding-inline: 16px; display: grid; gap: 14px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.brand h1 { font: 700 26px/1 var(--f-display); letter-spacing: -0.02em; margin: 0; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.nav { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; }
+.nav h2 { font: 600 18px/1.2 var(--f-display); margin: 0 0 0 8px; white-space: nowrap; }
+.actions { display: flex; gap: 8px; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; }
+.btn:hover { border-color: var(--muted); }
+.btn.icon { width: 36px; padding: 7px 0; font-size: 18px; line-height: 1; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); font-weight: 700; }
+.link { border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
+
+.banner { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.banner.err { border-color: var(--danger); color: var(--danger); }
+
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* sidebar */
+.side { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+.side-head { display: flex; align-items: baseline; gap: 10px; }
+.side-head h3 { margin: 0; flex: 1; font: 600 12px/1 var(--f-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.people { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.prow { display: flex; align-items: center; gap: 8px; }
+.prow > label { display: flex; align-items: center; gap: 8px; font-weight: 700; flex: 1; min-width: 0; }
+.feed .swatch { width: 9px; height: 9px; border-radius: 50%; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+.person input[type=checkbox] { accent-color: var(--c); width: 16px; height: 16px; margin: 0; }
+.feeds { list-style: none; margin: 6px 0 0; padding: 0 0 0 24px; display: grid; gap: 4px; }
+.feed { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.feed label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.feed .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 6px; white-space: nowrap; }
+.tag.err { color: var(--danger); border-color: var(--danger); }
+.x { border: 0; background: none; color: var(--muted); padding: 0 4px; font-size: 16px; line-height: 1; opacity: 0.6; }
+.x:hover { opacity: 1; color: var(--danger); }
+.empty { color: var(--muted); font-size: 14px; }
+.free-toggle { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+.free-toggle input { accent-color: var(--free-edge); margin-top: 3px; }
+.free-toggle small { color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+
+/* calendar */
+.cal-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.cal { min-width: 720px; }
+.row { display: grid; grid-template-columns: 54px repeat(7, minmax(0, 1fr)); }
+.dayhead { padding: 8px 8px 6px; border-left: 1px solid var(--line-soft); font-size: 13px; color: var(--muted); }
+.dayhead b { display: block; font: 600 20px/1.1 var(--f-display); color: var(--ink); }
+.dayhead.today b { color: var(--accent); }
+.allday { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.allday .lab { font: 10px/1 var(--f-mono); color: var(--muted); padding: 8px 4px; text-align: right; }
+.allday .cell { border-left: 1px solid var(--line-soft); padding: 3px; display: grid; gap: 2px; align-content: start; min-height: 26px; }
+.chip { font-size: 12px; border-radius: 4px; padding: 1px 6px; background: color-mix(in srgb, var(--c) 22%, var(--surface)); border-left: 3px solid var(--c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.body { max-height: max(420px, calc(100vh - 230px)); overflow-y: auto; position: relative; }
+.grid { display: grid; grid-template-columns: 54px repeat(7, minmax(0, 1fr)); height: calc(var(--hour) * 24); position: relative; }
+.gutter { position: relative; }
+.gutter span { position: absolute; right: 6px; transform: translateY(-50%); font: 10px/1 var(--f-mono); color: var(--muted); }
+.col { position: relative; border-left: 1px solid var(--line-soft);
+  background-image: linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 100% var(--hour); }
+.col.today { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
+.free { position: absolute; left: 0; right: 0; background: var(--free); border-left: 3px solid var(--free-edge); }
+.ev { position: absolute; border-radius: 5px; padding: 2px 5px; font-size: 12px; line-height: 1.25; overflow: hidden;
+  background: color-mix(in srgb, var(--c) 20%, var(--surface)); border-left: 3px solid var(--c); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--surface); }
+.ev.clear { background: var(--surface); border: 1px dashed var(--c); border-left-width: 3px; opacity: 0.85; }
+.ev .t { font-weight: 700; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev .m { color: var(--muted); font-family: var(--f-mono); font-size: 10.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nowline { position: absolute; left: 0; right: 0; height: 2px; background: var(--now); z-index: 3; }
+.nowline::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--now); }
+
+/* dialogs */
+dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 0; width: min(480px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgba(10, 14, 24, 0.45); }
+dialog form { padding: 20px; display: grid; gap: 14px; }
+dialog h2 { font: 700 21px/1.2 var(--f-display); margin: 0; }
+.field { display: grid; gap: 4px; }
+.field > span { font-weight: 700; font-size: 14px; }
+.field small { color: var(--muted); font-size: 12.5px; }
+.field input[type=text], .field input[type=password], .field input[type=url], .field select {
+  border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 10px; width: 100%; }
+.radios { display: grid; gap: 6px; font-size: 14px; }
+.radios label { display: flex; gap: 8px; align-items: flex-start; }
+.radios input { margin-top: 3px; accent-color: var(--accent); }
+details { font-size: 13.5px; background: var(--bg); border-radius: 8px; padding: 8px 12px; }
+details summary { cursor: pointer; font-weight: 700; }
+details ol { margin: 8px 0 4px; padding-left: 20px; display: grid; gap: 4px; }
+.form-err { color: var(--danger); font-size: 14px; margin: 0; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.crows { display: grid; gap: 14px; }
+.crow { display: grid; gap: 6px; }
+.crow-head { display: flex; align-items: baseline; gap: 8px; }
+.crow-head b { flex: 1; }
+.crow-head small { color: var(--muted); font-size: 12.5px; }
+.crow.main { padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; background: var(--c); padding: 0;
+  box-shadow: inset 0 0 0 2px var(--surface); }
+.sw[aria-pressed="true"] { border-color: var(--ink); }
+.custom { width: 30px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Overlap</h1>
+      <p>Everyone's calendars on one week</p>
+    </div>
+    <div class="nav">
+      <button class="btn icon" id="prev" aria-label="Previous week">‹</button>
+      <button class="btn" id="today">Today</button>
+      <button class="btn icon" id="next" aria-label="Next week">›</button>
+      <h2 id="range"></h2>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refresh">Refresh</button>
+      <button class="btn primary" id="addBtn">Add a calendar</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-head">
+        <h3>Showing</h3>
+        <button class="link" id="allBtn">All</button>
+        <button class="link" id="noneBtn">None</button>
+      </div>
+      <ul class="people" id="people"><li class="empty">Loading…</li></ul>
+      <label class="free-toggle">
+        <input type="checkbox" id="freeToggle">
+        <span>Shade times when everyone checked is free <small>(8am–10pm, 30+ min)</small></span>
+      </label>
+      <p class="note">Only event times and titles reach this page. Descriptions, guest lists, and calendar links stay private.</p>
+    </aside>
+    <main class="cal-wrap">
+      <div class="cal" id="cal"></div>
+    </main>
+  </div>
+</div>
+
+<dialog id="addDlg">
+  <form id="addForm" method="dialog">
+    <h2>Add a calendar</h2>
+    <label class="field">
+      <span>Whose calendar?</span>
+      <select id="fPerson"></select>
+    </label>
+    <label class="field" id="nameField">
+      <span>Your name</span>
+      <input type="text" id="fName" maxlength="30" autocomplete="given-name">
+    </label>
+    <label class="field">
+      <span>Your PIN</span>
+      <input type="password" id="fPin" minlength="4" autocomplete="off">
+      <small id="pinHelp">Pick 4+ characters. You'll need it to add or remove your calendars later.</small>
+    </label>
+    <label class="field">
+      <span>Calendar name</span>
+      <input type="text" id="fLabel" maxlength="40" placeholder="Classes, Work, Practice…">
+    </label>
+    <label class="field">
+      <span>Secret address in iCal format</span>
+      <input type="url" id="fUrl" placeholder="https://calendar.google.com/calendar/ical/…/private-…/basic.ics" autocomplete="off">
+    </label>
+    <details>
+      <summary>Where do I find this link?</summary>
+      <ol>
+        <li>Open Google Calendar on a computer and click the gear, then <b>Settings</b>.</li>
+        <li>Under <b>Settings for my calendars</b> on the left, click the calendar.</li>
+        <li>Scroll to <b>Integrate calendar</b> and copy <b>Secret address in iCal format</b>.</li>
+        <li>Repeat for each calendar you want to show (classes, work, practice…).</li>
+      </ol>
+      This doesn't add anyone to the calendar's sharing list. If you ever want to cut off access, click <b>Reset</b> next to the secret address.
+    </details>
+    <div class="field">
+      <span>What friends see</span>
+      <div class="radios">
+        <label><input type="radio" name="detail" id="fTitles" value="titles" checked> Event names and locations</label>
+        <label><input type="radio" name="detail" id="fBusy" value="busy"> Just "Busy" blocks</label>
+      </div>
+    </div>
+    <p class="form-err" id="addErr" hidden></p>
+    <div class="form-actions">
+      <button type="button" class="btn" id="addCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="addSubmit">Add calendar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rmDlg">
+  <form id="rmForm" method="dialog">
+    <h2 id="rmTitle">Remove calendar</h2>
+    <label class="field">
+      <span id="rmPinLabel">PIN</span>
+      <input type="password" id="rmPin" autocomplete="off">
+    </label>
+    <p class="form-err" id="rmErr" hidden></p>
+    <div class="form-actions">
+      <button type="button" class="btn" id="rmCancel">Cancel</button>
+      <button type="submit" class="btn danger" id="rmSubmit">Remove</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="colorDlg">
+  <form id="colorForm" method="dialog">
+    <h2 id="colorTitle">Colors</h2>
+    <div class="crows" id="colorRows"></div>
+    <label class="field">
+      <span id="colorPinLabel">PIN</span>
+      <input type="password" id="colorPin" autocomplete="off">
+    </label>
+    <p class="form-err" id="colorErr" hidden></p>
+    <div class="form-actions">
+      <button type="button" class="btn" id="colorCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="colorSubmit">Save colors</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="codeDlg">
+  <form id="codeForm" method="dialog">
+    <h2>Enter your group code</h2>
+    <label class="field">
+      <span>Group code</span>
+      <input type="password" id="codeInput" autocomplete="off">
+      <small>Ask whoever sent you this link.</small>
+    </label>
+    <p class="form-err" id="codeErr" hidden></p>
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Open</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const DEMO = !(window.google && google.script && google.script.run);
+  const HOUR = 44;
+  const FREE_FROM = 8, FREE_TO = 22, FREE_MIN = 30;
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('overlap_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('overlap_' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  let people = [];
+  const feedData = {};                       // feedId -> {loading} | {parsed} | {error}
+  const hidden = new Set(store.get('hidden', []));
+  let weekStart = startOfWeek(new Date());
+  let scrolled = false;
+  let removing = null;
+
+  /* ---------- server calls ---------- */
+  function call(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    if (DEMO) return Promise.resolve().then(() => demoApi[fn].apply(null, args));
+    return new Promise((resolve, reject) => {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn].apply(null, args);
+    });
+  }
+  const code = () => store.get('code', '');
+  const errMsg = e => String((e && e.message) || e).replace(/^(Exception|Error):\s*/, '');
+
+  /* ---------- dates ---------- */
+  function startOfWeek(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x; }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function hours(d) { return d.getHours() + d.getMinutes() / 60; }
+  const fmtTime = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\s?(AM|PM)/i, (m, p) => p.toLowerCase());
+  function rangeLabel(ws) {
+    const we = addDays(ws, 6);
+    const m = d => d.toLocaleDateString([], { month: 'short' });
+    if (ws.getMonth() === we.getMonth()) return m(ws) + ' ' + ws.getDate() + '–' + we.getDate() + ', ' + we.getFullYear();
+    return m(ws) + ' ' + ws.getDate() + ' – ' + m(we) + ' ' + we.getDate() + ', ' + we.getFullYear();
+  }
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- iCal parsing ---------- */
+  function parseIcs(text) {
+    const comp = new ICAL.Component(ICAL.parse(text));
+    comp.getAllSubcomponents('vtimezone').forEach(v => {
+      const tz = new ICAL.Timezone(v);
+      if (!ICAL.TimezoneService.has(tz.tzid)) ICAL.TimezoneService.register(tz.tzid, tz);
+    });
+    const events = comp.getAllSubcomponents('vevent').map(v => new ICAL.Event(v));
+    const masters = [], byUid = {}, exceptions = [];
+    events.forEach(e => {
+      if (e.isRecurrenceException()) exceptions.push(e);
+      else { masters.push(e); byUid[e.uid] = e; }
+    });
+    exceptions.forEach(x => {
+      const m = byUid[x.uid];
+      if (m && m.isRecurring()) { try { m.relateException(x); return; } catch (err) {} }
+      masters.push(x);
+    });
+    return masters;
+  }
+
+  function expand(feedId, person, feed, ws, we) {
+    const out = [];
+    const wsT = ws.getTime(), weT = we.getTime();
+    const add = (item, sd, ed) => {
+      const comp = item.component;
+      if (String(comp.getFirstPropertyValue('status') || '').toUpperCase() === 'CANCELLED') return;
+      const s = sd.toJSDate();
+      let e = ed ? ed.toJSDate() : null;
+      if (!e || e <= s) e = new Date(s.getTime() + (sd.isDate ? 864e5 : 30 * 6e4));
+      if (e.getTime() <= wsT || s.getTime() >= weT) return;
+      out.push({
+        s, e, allDay: sd.isDate,
+        title: feed.busyOnly ? 'Busy' : (item.summary || 'Busy'),
+        location: feed.busyOnly ? '' : (item.location || ''),
+        clear: String(comp.getFirstPropertyValue('transp') || '').toUpperCase() === 'TRANSPARENT',
+        color: feedColor(person, feed),
+        person, feed
+      });
+    };
+    feedData[feedId].parsed.forEach(ev => {
+      if (ev.isRecurring()) {
+        const it = ev.iterator();
+        let t, n = 0;
+        while ((t = it.next()) && n++ < 10000) {
+          if (t.toJSDate().getTime() >= weT) break;
+          const d = ev.getOccurrenceDetails(t);
+          add(d.item, d.startDate, d.endDate);
+        }
+      } else {
+        add(ev, ev.startDate, ev.endDate);
+      }
+    });
+    return out;
+  }
+
+  /* ---------- sidebar ---------- */
+  function renderPeople() {
+    const ul = $('people');
+    ul.innerHTML = '';
+    if (!people.length) {
+      ul.innerHTML = '<li class="empty">No calendars yet. Add yours first, then send this page\'s link to your friends so they can add theirs.</li>';
+      return;
+    }
+    people.forEach(p => {
+      const li = document.createElement('li');
+      li.className = 'person';
+      li.style.setProperty('--c', p.color);
+      const on = p.feeds.filter(f => !hidden.has(f.id)).length;
+      li.innerHTML =
+        '<div class="prow"><label><input type="checkbox" id="p_' + esc(p.id) + '"><span class="swatch"></span>' + esc(p.name) + '</label>' +
+        '<button class="link" data-colors aria-label="Change ' + esc(p.name) + '\'s colors">Colors</button></div>' +
+        '<ul class="feeds">' + p.feeds.map(f => {
+          const st = feedData[f.id] || {};
+          const tag = st.error ? '<span class="tag err" title="' + esc(st.error) + '">not loading</span>'
+            : st.loading ? '<span class="tag">loading</span>'
+            : f.busyOnly ? '<span class="tag">busy only</span>' : '';
+          return '<li class="feed" style="--c:' + feedColor(p, f) + '"><label><input type="checkbox" id="f_' + esc(f.id) + '" data-feed="' + esc(f.id) + '"' + (hidden.has(f.id) ? '' : ' checked') + '>' +
+            '<span class="swatch"></span><span class="name">' + esc(f.label) + '</span>' + tag + '</label>' +
+            '<button class="x" data-rm="' + esc(f.id) + '" aria-label="Remove ' + esc(f.label) + '" title="Remove">×</button></li>';
+        }).join('') + '</ul>';
+      const pcb = li.querySelector('#p_' + CSS.escape(p.id));
+      pcb.checked = on === p.feeds.length;
+      pcb.indeterminate = on > 0 && on < p.feeds.length;
+      pcb.addEventListener('change', () => {
+        p.feeds.forEach(f => pcb.checked ? hidden.delete(f.id) : hidden.add(f.id));
+        saveHidden(); renderPeople(); renderCal();
+      });
+      li.querySelectorAll('[data-feed]').forEach(cb => cb.addEventListener('change', () => {
+        cb.checked ? hidden.delete(cb.dataset.feed) : hidden.add(cb.dataset.feed);
+        saveHidden(); renderPeople(); renderCal();
+      }));
+      li.querySelector('[data-colors]').addEventListener('click', () => openColors(p));
+      li.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => openRemove(p, p.feeds.find(f => f.id === b.dataset.rm))));
+      ul.appendChild(li);
+    });
+  }
+  function saveHidden() { store.set('hidden', Array.from(hidden)); }
+  const feedColor = (p, f) => f.color || p.color;
+
+  /* ---------- week grid ---------- */
+  function layoutDay(segs) {
+    segs.sort((a, b) => a.s - b.s || b.e - a.e);
+    let cluster = [], end = 0;
+    const flush = () => {
+      const cols = [];
+      cluster.forEach(ev => {
+        let c = cols.findIndex(t => t <= ev.s);
+        if (c < 0) { c = cols.length; cols.push(0); }
+        cols[c] = ev.e; ev.col = c;
+      });
+      cluster.forEach(ev => { ev.ncol = cols.length; });
+      cluster = []; end = 0;
+    };
+    segs.forEach(ev => {
+      if (cluster.length && ev.s >= end) flush();
+      cluster.push(ev); end = Math.max(end, ev.e);
+    });
+    flush();
+  }
+
+  function freeGaps(segs) {
+    const busy = segs.filter(x => !x.clear).map(x => [x.s, x.e]).sort((a, b) => a[0] - b[0]);
+    const gaps = [];
+    let cur = FREE_FROM;
+    busy.forEach(([s, e]) => {
+      if (e <= cur) return;
+      if (s > cur) gaps.push([cur, Math.min(s, FREE_TO)]);
+      cur = Math.max(cur, e);
+    });
+    if (cur < FREE_TO) gaps.push([cur, FREE_TO]);
+    return gaps.filter(([s, e]) => e > s && (e - s) * 60 >= FREE_MIN && s < FREE_TO);
+  }
+
+  function renderCal() {
+    $('range').textContent = rangeLabel(weekStart);
+    const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+    const we = addDays(weekStart, 7);
+    const now = new Date();
+
+    let occ = [];
+    people.forEach(p => p.feeds.forEach(f => {
+      if (hidden.has(f.id) || !feedData[f.id] || !feedData[f.id].parsed) return;
+      try { occ = occ.concat(expand(f.id, p, f, weekStart, we)); } catch (e) { console.error(e); }
+    }));
+
+    const allDayCells = days.map(() => []);
+    const timed = days.map(() => []);
+    occ.forEach(o => {
+      days.forEach((d, i) => {
+        const ds = d, de = addDays(d, 1);
+        if (o.e <= ds || o.s >= de) return;
+        if (o.allDay) { allDayCells[i].push(o); return; }
+        const s = o.s < ds ? 0 : hours(o.s);
+        const e = o.e >= de ? 24 : hours(o.e);
+        timed[i].push({ s, e: Math.max(e, s + 0.25), o, clear: o.clear });
+      });
+    });
+
+    const showFree = $('freeToggle').checked;
+    const anyVisible = people.some(p => p.feeds.some(f => !hidden.has(f.id)));
+    const hoursCol = Array.from({ length: 23 }, (_, i) => {
+      const h = i + 1;
+      return '<span style="top:' + (h * HOUR) + 'px">' + (h % 12 || 12) + (h < 12 ? ' AM' : ' PM') + '</span>';
+    }).join('');
+
+    let html = '<div class="row"><div></div>' + days.map(d =>
+      '<div class="dayhead' + (sameDay(d, now) ? ' today' : '') + '">' + d.toLocaleDateString([], { weekday: 'short' }) + '<b>' + d.getDate() + '</b></div>').join('') + '</div>';
+
+    html += '<div class="row allday"><div class="lab">all day</div>' + allDayCells.map(list =>
+      '<div class="cell">' + list.map(o => '<div class="chip" style="--c:' + o.color + '" title="' + esc(o.person.name + ' · ' + o.feed.label + ': ' + o.title) + '">' + esc(o.title) + '</div>').join('') + '</div>').join('') + '</div>';
+
+    html += '<div class="body" id="calBody"><div class="grid"><div class="gutter">' + hoursCol + '</div>';
+    days.forEach((d, i) => {
+      const segs = timed[i];
+      layoutDay(segs);
+      html += '<div class="col' + (sameDay(d, now) ? ' today' : '') + '">';
+      if (showFree && anyVisible) {
+        freeGaps(segs).forEach(([s, e]) => {
+          html += '<div class="free" style="top:' + (s * HOUR) + 'px;height:' + ((e - s) * HOUR) + 'px" title="Everyone checked is free ' + fmtTime(atHour(d, s)) + '–' + fmtTime(atHour(d, e)) + '"></div>';
+        });
+      }
+      segs.forEach(x => {
+        const o = x.o;
+        const w = 100 / x.ncol;
+        const tip = o.person.name + ' · ' + o.feed.label + '\n' + o.title + '\n' + fmtTime(o.s) + '–' + fmtTime(o.e) + (o.location ? '\n' + o.location : '');
+        html += '<div class="ev' + (o.clear ? ' clear' : '') + '" style="--c:' + o.color + ';top:' + (x.s * HOUR + 1) + 'px;height:' + Math.max((x.e - x.s) * HOUR - 2, 16) +
+          'px;left:calc(' + (x.col * w) + '% + 2px);width:calc(' + w + '% - 4px)" title="' + esc(tip) + '">' +
+          '<span class="t">' + esc(o.title) + '</span><span class="m">' + esc(fmtTime(o.s) + '–' + fmtTime(o.e) + ' · ' + o.person.name) + '</span></div>';
+      });
+      if (sameDay(d, now)) html += '<div class="nowline" style="top:' + (hours(now) * HOUR) + 'px"></div>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    const prevScroll = $('calBody') ? $('calBody').scrollTop : null;
+    $('cal').innerHTML = html;
+    $('calBody').scrollTop = scrolled && prevScroll != null ? prevScroll : 7.5 * HOUR;
+    scrolled = true;
+  }
+  function atHour(d, h) { const x = new Date(d); x.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0); return x; }
+
+  /* ---------- loading ---------- */
+  function banner(text, isErr) {
+    const b = $('banner');
+    b.hidden = !text; b.textContent = text || ''; b.classList.toggle('err', !!isErr);
+  }
+
+  async function loadPeople() {
+    try {
+      people = await call('getPeople', code());
+    } catch (e) {
+      if (/GROUP_CODE_REQUIRED/.test(errMsg(e))) { askCode(); return false; }
+      banner("Couldn't load the group: " + errMsg(e), true);
+      return false;
+    }
+    renderPeople();
+    return true;
+  }
+
+  async function loadFeeds(ids, force) {
+    if (!ids.length) { renderCal(); return; }
+    ids.forEach(id => { feedData[id] = { loading: true }; });
+    renderPeople();
+    try {
+      const data = await call('getFeeds', code(), ids, !!force);
+      ids.forEach(id => {
+        const r = data[id] || { error: 'No response.' };
+        if (r.error) { feedData[id] = { error: r.error }; return; }
+        try { feedData[id] = { parsed: parseIcs(r.ics) }; }
+        catch (e) { feedData[id] = { error: "This calendar couldn't be read." }; }
+      });
+    } catch (e) {
+      ids.forEach(id => { feedData[id] = { error: errMsg(e) }; });
+    }
+    renderPeople();
+    renderCal();
+  }
+  const allFeedIds = () => people.flatMap(p => p.feeds.map(f => f.id));
+
+  async function start() {
+    if (DEMO) banner('This is a demo with example people and events. Follow the README to deploy your own copy and add real calendars.');
+    $('freeToggle').checked = store.get('free', false);
+    renderCal();
+    if (await loadPeople()) loadFeeds(allFeedIds());
+  }
+
+  /* ---------- group code ---------- */
+  function askCode() {
+    $('codeErr').hidden = true;
+    $('codeDlg').showModal();
+  }
+  $('codeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    store.set('code', $('codeInput').value.trim());
+    try { await call('getPeople', code()); }
+    catch (err) { $('codeErr').textContent = "That code didn't work."; $('codeErr').hidden = false; return; }
+    $('codeDlg').close();
+    if (await loadPeople()) loadFeeds(allFeedIds());
+  });
+
+  /* ---------- add ---------- */
+  function syncPersonField() {
+    const isNew = $('fPerson').value === '';
+    $('nameField').hidden = !isNew;
+    $('pinHelp').textContent = isNew ? "Pick 4+ characters. You'll need it to add or remove your calendars later." : 'The PIN you chose when you first added a calendar.';
+  }
+  $('addBtn').addEventListener('click', () => {
+    const sel = $('fPerson');
+    const me = store.get('me', '');
+    sel.innerHTML = people.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('') + '<option value="">Someone new…</option>';
+    sel.value = people.some(p => p.id === me) ? me : '';
+    syncPersonField();
+    ['fLabel', 'fUrl', 'fPin'].forEach(id => { $(id).value = ''; });
+    $('fTitles').checked = true;
+    $('addErr').hidden = true;
+    $('addDlg').showModal();
+  });
+  $('fPerson').addEventListener('change', syncPersonField);
+  $('addCancel').addEventListener('click', () => $('addDlg').close());
+  $('addForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('addSubmit');
+    btn.disabled = true; btn.textContent = 'Checking link…';
+    $('addErr').hidden = true;
+    try {
+      const res = await call('addFeed', code(), {
+        personId: $('fPerson').value, name: $('fName').value, pin: $('fPin').value,
+        label: $('fLabel').value, url: $('fUrl').value, busyOnly: $('fBusy').checked
+      });
+      people = res.people;
+      const owner = people.find(p => p.feeds.some(f => f.id === res.feedId));
+      if (owner) store.set('me', owner.id);
+      hidden.delete(res.feedId); saveHidden();
+      $('addDlg').close();
+      loadFeeds([res.feedId]);
+    } catch (err) {
+      $('addErr').textContent = errMsg(err); $('addErr').hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Add calendar';
+    }
+  });
+
+  /* ---------- remove ---------- */
+  function openRemove(person, feed) {
+    removing = { person, feed };
+    $('rmTitle').textContent = 'Remove ' + feed.label + '?';
+    $('rmPinLabel').textContent = person.name + "'s PIN";
+    $('rmPin').value = '';
+    $('rmErr').hidden = true;
+    $('rmDlg').showModal();
+  }
+  $('rmCancel').addEventListener('click', () => $('rmDlg').close());
+  $('rmForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      people = await call('removeFeed', code(), removing.person.id, removing.feed.id, $('rmPin').value);
+      delete feedData[removing.feed.id];
+      $('rmDlg').close();
+      renderPeople(); renderCal();
+    } catch (err) {
+      $('rmErr').textContent = errMsg(err); $('rmErr').hidden = false;
+    }
+  });
+
+  /* ---------- colors ---------- */
+  const PRESETS = ['#e03131', '#d6336c', '#ae3ec9', '#7048e8', '#3b5bdb', '#1971c2', '#0c8599', '#2f9e44', '#66a80f', '#f08c00', '#e8590c', '#8a5a44', '#495057'];
+  let coloring = null;   // { person, main, feeds: { id: color | null } }
+
+  function openColors(person) {
+    coloring = { person, main: person.color, feeds: {} };
+    person.feeds.forEach(f => { coloring.feeds[f.id] = f.color || null; });
+    $('colorTitle').textContent = person.name + "'s colors";
+    $('colorPinLabel').textContent = person.name + "'s PIN";
+    $('colorPin').value = '';
+    $('colorErr').hidden = true;
+    renderColorRows();
+    $('colorDlg').showModal();
+  }
+
+  function swatchRow(key, current) {
+    const hasPreset = PRESETS.indexOf(current) !== -1;
+    return '<div class="swatches">' + PRESETS.map(c =>
+      '<button type="button" class="sw" style="--c:' + c + '" data-key="' + key + '" data-color="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === current) + '"></button>').join('') +
+      '<input type="color" class="custom" data-key="' + key + '" value="' + current + '" title="Pick any color" aria-label="Pick any color"' + (hasPreset ? '' : ' style="outline:2px solid var(--ink)"') + '>' +
+      '</div>';
+  }
+
+  function renderColorRows() {
+    const c = coloring;
+    let html = '<div class="crow main"><div class="crow-head"><b>Main color</b><small>Used by every calendar that doesn\'t have its own</small></div>' + swatchRow('main', c.main) + '</div>';
+    c.person.feeds.forEach(f => {
+      const own = c.feeds[f.id];
+      html += '<div class="crow"><div class="crow-head"><b>' + esc(f.label) + '</b>' +
+        (own ? '<button type="button" class="link" data-reset="' + esc(f.id) + '">Use main color</button>' : '<small>Using main color</small>') +
+        '</div>' + swatchRow(f.id, own || c.main) + '</div>';
+    });
+    $('colorRows').innerHTML = html;
+  }
+
+  function pickColor(key, color) {
+    if (key === 'main') coloring.main = color;
+    else coloring.feeds[key] = color;
+    renderColorRows();
+  }
+  $('colorRows').addEventListener('click', e => {
+    const sw = e.target.closest('.sw');
+    if (sw) return pickColor(sw.dataset.key, sw.dataset.color);
+    const reset = e.target.closest('[data-reset]');
+    if (reset) { coloring.feeds[reset.dataset.reset] = null; renderColorRows(); }
+  });
+  $('colorRows').addEventListener('change', e => {
+    if (e.target.classList.contains('custom')) pickColor(e.target.dataset.key, e.target.value.toLowerCase());
+  });
+  $('colorCancel').addEventListener('click', () => $('colorDlg').close());
+  $('colorForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('colorSubmit');
+    btn.disabled = true;
+    $('colorErr').hidden = true;
+    try {
+      // A calendar picked to match the main color just follows the main color.
+      const feeds = {};
+      Object.keys(coloring.feeds).forEach(id => {
+        const c = coloring.feeds[id];
+        feeds[id] = c && c !== coloring.main ? c : null;
+      });
+      people = await call('setColors', code(), coloring.person.id, $('colorPin').value, { person: coloring.main, feeds });
+      $('colorDlg').close();
+      renderPeople(); renderCal();
+    } catch (err) {
+      $('colorErr').textContent = errMsg(err); $('colorErr').hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- controls ---------- */
+  $('prev').addEventListener('click', () => { weekStart = addDays(weekStart, -7); renderCal(); });
+  $('next').addEventListener('click', () => { weekStart = addDays(weekStart, 7); renderCal(); });
+  $('today').addEventListener('click', () => { weekStart = startOfWeek(new Date()); renderCal(); });
+  $('refresh').addEventListener('click', async () => { if (await loadPeople()) loadFeeds(allFeedIds(), true); });
+  $('allBtn').addEventListener('click', () => { hidden.clear(); saveHidden(); renderPeople(); renderCal(); });
+  $('noneBtn').addEventListener('click', () => { allFeedIds().forEach(id => hidden.add(id)); saveHidden(); renderPeople(); renderCal(); });
+  $('freeToggle').addEventListener('change', () => { store.set('free', $('freeToggle').checked); renderCal(); });
+  setInterval(() => { if (!document.querySelector('dialog[open]')) renderCal(); }, 5 * 60 * 1000);
+
+  /* ---------- demo mode (only when opened outside Apps Script) ---------- */
+  const demoApi = (() => {
+    const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    const mon = addDays(startOfWeek(new Date()), 1);
+    const ev = (uid, title, days, from, to, loc) => [
+      'BEGIN:VEVENT', 'UID:' + uid, 'SUMMARY:' + title, loc ? 'LOCATION:' + loc : null,
+      'DTSTART:' + ymd(addDays(mon, -21)) + 'T' + from + '00', 'DTEND:' + ymd(addDays(mon, -21)) + 'T' + to + '00',
+      'RRULE:FREQ=WEEKLY;BYDAY=' + days, 'END:VEVENT'
+    ].filter(Boolean).join('\r\n');
+    const cal = list => 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\n' + list.join('\r\n') + '\r\nEND:VCALENDAR';
+    const feeds = {
+      a1: cal([ev('a1', 'Ec 10a', 'MO,WE', '1030', '1145', 'Science Center Hall C'), ev('a2', 'Expos 20', 'TU,TH', '1200', '1315', 'Sever 202')]),
+      a2: cal([ev('a3', 'Library shift', 'TU,TH', '1500', '1800', 'Lamont')]),
+      a3: cal([ev('a4', 'Practice', 'MO,WE,FR', '1600', '1800', 'MAC')]),
+      m1: cal([ev('m1', 'Chem 17', 'MO,WE,FR', '0900', '1015'), ev('m2', 'Gov 20', 'TU,TH', '1330', '1445')]),
+      m2: cal([ev('m3', 'Busy', 'TU,TH', '1000', '1200'), ev('m4', 'Busy', 'SA', '1100', '1500')]),
+      j1: cal([ev('j1', 'Stat 110', 'TU,TH', '0900', '1015'), ev('j2', 'Lab', 'WE', '1300', '1600')]),
+      j2: cal([ev('j3', 'A cappella rehearsal', 'MO,WE', '1900', '2100')])
+    };
+    const demoPeople = [
+      { id: 'pa', name: 'You (example)', color: '#3b5bdb', feeds: [{ id: 'a1', label: 'Classes' }, { id: 'a2', label: 'Work' }, { id: 'a3', label: 'Practice' }] },
+      { id: 'pm', name: 'Maya (example)', color: '#e8590c', feeds: [{ id: 'm1', label: 'Classes' }, { id: 'm2', label: 'Job', busyOnly: true }] },
+      { id: 'pj', name: 'Jordan (example)', color: '#2f9e44', feeds: [{ id: 'j1', label: 'Classes' }, { id: 'j2', label: 'Clubs' }] }
+    ];
+    const nope = () => { throw new Error('This is the demo. Deploy the script (see the README) to add and remove real calendars.'); };
+    return {
+      getPeople: () => demoPeople,
+      getFeeds: (c, ids) => Object.fromEntries(ids.map(id => [id, { ics: feeds[id] }])),
+      addFeed: nope,
+      removeFeed: nope,
+      setColors: (c, personId, pin, colors) => {
+        const p = demoPeople.find(x => x.id === personId);
+        p.color = colors.person;
+        p.feeds.forEach(f => { if (f.id in colors.feeds) f.color = colors.feeds[f.id]; });
+        return JSON.parse(JSON.stringify(demoPeople));
+      }
+    };
+  })();
+
+  start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+:HL["/semester-map/apps/week10/_next/static/css/f9e67f504a547a3f.css","style"]
+:HL["/semester-map/apps/week10/_next/static/css/89909f993d8013c1.css","style"]
+:HL["/semester-map/apps/week10/_next/static/css/d44509785cb83cdb.css","style"]
+:HL["/semester-map/apps/week10/_next/static/css/50ec2ccde1176275.css","style"]
+:HL["/semester-map/apps/week10/_next/static/css/f877a7f8a56338df.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"karaoke","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"PBf6kLjN6Cbc_PChclOsk"}

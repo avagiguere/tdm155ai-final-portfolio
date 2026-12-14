@@ -1,0 +1,1169 @@
+<title>Induced Quake Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-report workbench. One deliberate light theme (a sterile, printed-figure look) used in every
+   viewer theme: white ground, near-black ink, cool grey hairlines, one scientific blue for controls,
+   a muted red for earthquakes, and data colours from standard scientific palettes. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f6f8; --ink: #14181f; --muted: #5d6673; --line: #e1e5ea; --line-strong: #aab3bf;
+  --area: rgba(31, 92, 168, 0.035); --quake: #b8322a; --quake-soft: rgba(184, 50, 42, 0.2); --accent: #1f5ca8; --accent-soft: rgba(31, 92, 168, 0.1);
+  --good: #2e7d4f; --warn: #a86400; --none: #6b7280; --live: #8a2be2;
+  --t-ww: #2b74b8; --t-frac: #7b3f9e; --t-og: #c08a12; --t-gs: #2a9d8f; --t-res: #2b74b8; --t-min: #8c6d46; --t-oth: #6b7280;
+  --grid: #e8ecf0; --outside: #f2f4f6; /* outside = light grey border beyond the data's extent on the maps */
+  --f-display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 1440px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.005em; font-weight: 600; }
+.mono, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { display: grid; gap: 14px; padding-bottom: 0; }
+.brand { display: grid; gap: 2px; min-width: 0; }
+.eyebrow { font: 500 11px/1.2 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; }
+/* document-style tabs: a hairline under the row, the selected tab underlined in blue */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 2px; border-bottom: 1px solid var(--line); }
+.tab { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; padding: 8px 14px 9px; cursor: pointer; display: grid; text-align: left; line-height: 1.2; }
+.tab small { font: 400 11px/1.3 var(--f-mono); color: var(--muted); }
+.tab b { font: 500 14px/1.3 var(--f-body); color: var(--muted); }
+.tab:hover b { color: var(--ink); }
+.tab[aria-selected="true"] { border-bottom-color: var(--accent); }
+.tab[aria-selected="true"] b { color: var(--ink); font-weight: 600; }
+.tabsep { align-self: center; padding: 0 8px 0 14px; margin-left: 6px; border-left: 1px solid var(--line); font: 500 10.5px/1.2 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.regionview { display: grid; gap: 16px; }
+.stamp { margin: 2px 0 0; font: 400 12px/1.4 var(--f-mono); color: var(--muted); }
+.stamp b { font-weight: 500; color: var(--ink); }
+
+.headline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.headline p { margin: 0; max-width: 78ch; font-size: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.tile { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.tile .label { font: 500 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tile .value { font: 500 24px/1.15 var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tile .sub { font-size: 12.5px; color: var(--muted); }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+.stage { display: grid; gap: 10px; min-width: 0; }
+.mapbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; height: clamp(380px, 62vh, 720px); touch-action: none; }
+#map { display: block; width: 100%; height: 100%; cursor: grab; }
+#map.dragging { cursor: grabbing; }
+.mapctl { position: absolute; top: 10px; right: 10px; display: grid; gap: 4px; }
+.mapctl button { width: 32px; height: 32px; border-radius: 2px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: 600 16px/1 var(--f-mono); }
+.mapctl button:hover { border-color: var(--line-strong); }
+.legend { position: absolute; left: 10px; bottom: 10px; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 3px; padding: 6px 9px; font-size: 12px; display: grid; gap: 3px; pointer-events: none; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); padding: 5px 8px; border-radius: 2px; font-size: 12.5px; max-width: 260px; transform: translate(10px, -50%); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--f-mono); font-size: 13px; }
+
+.timeline { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 10px 14px 12px; display: grid; gap: 8px; }
+.tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; justify-content: space-between; }
+.tl-head .win { font: 600 15px var(--f-mono); }
+.tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 2px; padding: 5px 11px; cursor: pointer; font-size: 13px; font-weight: 500; }
+.btn:hover { border-color: var(--line-strong); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+#hist { width: 100%; height: 92px; display: block; }
+.sliders { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.sliders input[type="range"] { width: 100%; accent-color: var(--accent); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+
+aside { display: grid; gap: 12px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.panel h2 { font-size: 13px; font-family: var(--f-mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.layers { display: grid; gap: 6px; }
+.hznote { font-size: 12.5px; color: var(--muted); margin: 2px 0 0 24px; max-width: 60ch; }
+.hzkey { display: flex; align-items: center; gap: 0; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted); flex-wrap: wrap; }
+.hzkey i { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--line); margin: 0 3px 0 6px; }
+.wtools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 3px 10px 3px 8px; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip .tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; }
+
+.dossier h3 { font-size: 19px; line-height: 1.25; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { font: 500 11.5px/1 var(--f-mono); padding: 4px 7px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
+.pill.sig { background: color-mix(in srgb, var(--good) 16%, transparent); border-color: color-mix(in srgb, var(--good) 45%, transparent); color: var(--good); }
+.pill.nom { background: color-mix(in srgb, var(--warn) 15%, transparent); border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); }
+.pill.ns { color: var(--none); }
+dl.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13.5px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.test { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.test h4 { margin: 0; font: 600 13.5px var(--f-body); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.bars { display: grid; grid-template-columns: 64px minmax(0, 1fr) 54px; gap: 4px 8px; align-items: center; font-size: 12.5px; }
+.bar { height: 8px; border-radius: 2px; background: var(--quake); min-width: 2px; }
+.bar.after { background: var(--accent); }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.src a { color: var(--accent); overflow-wrap: anywhere; }
+
+.tablebox { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 14px; display: grid; gap: 10px; }
+.tablehead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.tablehead h2 { font-size: 18px; }
+#search { border: 1px solid var(--line); background: var(--surface-2); border-radius: 2px; padding: 6px 10px; width: min(280px, 100%); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+th { text-align: left; font: 500 11px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.on { background: var(--accent-soft); }
+.tname { display: flex; align-items: center; gap: 7px; }
+.tname i { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid; flex: none; }
+.refs { display: grid; gap: 14px; max-width: 110ch; }
+.refs h3 { font-size: 15px; font-weight: 600; margin: 6px 0 4px; }
+.refs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.refs li { font-size: 13.5px; line-height: 1.5; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+.refs a { color: var(--accent); }
+.refs details { border-top: 1px solid var(--line); padding-top: 10px; }
+.refs summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+.refs .cl { font-size: 13.5px; font-weight: 600; margin: 10px 0 4px; }
+footer { font-size: 12.5px; color: var(--muted); max-width: 100ch; display: grid; gap: 6px; }
+footer p { margin: 0; }
+
+/* ---------- plain-language section ---------- */
+.explain { display: grid; gap: 12px; }
+.explain-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.explain-head h2 { font-size: clamp(19px, 2vw, 24px); font-weight: 600; }
+.story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 18px; line-height: 1.25; }
+.card p { margin: 0; max-width: 70ch; }
+.card .label { font: 500 11px/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.analogy { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; color: var(--ink); font-style: italic; }
+.diagram { width: 100%; max-width: 100%; height: auto; display: block; }
+.quakes-list { display: grid; gap: 8px; }
+.qbtn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; text-align: left; border: 1px solid var(--line); background: var(--surface-2); border-radius: 3px; padding: 10px 12px; cursor: pointer; }
+.qbtn:hover { border-color: var(--line-strong); }
+.qmag { grid-row: span 2; align-self: center; font: 500 20px/1 var(--f-mono); color: var(--quake); min-width: 3.2em; }
+.qmag small { display: block; font: 500 10.5px/1.3 var(--f-mono); color: var(--muted); letter-spacing: 0.04em; margin-top: 3px; }
+.qtitle { font-weight: 600; font-size: 14px; }
+.qnote { font-size: 13px; color: var(--muted); }
+.basics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ladder { display: grid; gap: 4px; }
+.rung { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px; }
+.rung b { font: 700 13px var(--f-mono); text-align: right; }
+.rung span { padding: 4px 8px; border-radius: 5px; background: color-mix(in srgb, var(--quake) calc(var(--k) * 1%), var(--surface-2)); }
+details.glossary { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 12px 16px; }
+details.glossary summary { cursor: pointer; font-weight: 600; }
+details.glossary dl { display: grid; grid-template-columns: minmax(8em, auto) minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; font-size: 13.5px; }
+details.glossary dt { font-weight: 600; }
+details.glossary dd { margin: 0; color: var(--muted); }
+.whatis { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* ---------- worldwide candidates ---------- */
+.world { display: grid; gap: 12px; }
+.world-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 12px; align-items: start; }
+.worldbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; height: clamp(320px, 52vh, 560px); touch-action: none; }
+#wmap { display: block; width: 100%; height: 100%; cursor: grab; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.steps .card p { font-size: 14px; }
+.wchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wchip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px 4px 8px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.wchip[aria-pressed="false"] { opacity: 0.45; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+.wcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.wcard { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 3px; padding: 12px; cursor: pointer; display: grid; gap: 6px; align-content: start; }
+.wcard:hover, .wcard.on { border-color: var(--line-strong); }
+.wcard.on { box-shadow: 0 0 0 2px var(--accent-soft); }
+.wcard h4 { margin: 0; font: 600 15px var(--f-body); }
+.wcard .note { margin: 0; }
+.wgroup h3 { font-size: 15px; margin: 6px 0 8px; display: flex; align-items: center; gap: 8px; }
+.wdetail ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px; }
+.wdetail .src a { color: var(--accent); }
+
+@media (max-width: 1040px) { .main { grid-template-columns: minmax(0, 1fr); } .story { grid-template-columns: minmax(0, 1fr); } .world-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .basics { grid-template-columns: minmax(0, 1fr); } details.glossary dl { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mapbox { height: 420px; }
+  .sliders { grid-template-columns: auto minmax(0, 1fr); }
+  .tile .value { font-size: 22px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="eyebrow">EPS 55 · Anthropogenic seismicity</span>
+      <h1>Induced Quake Explorer</h1>
+      <p class="stamp" id="stamp" aria-live="polite"></p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Region" id="tabs"></nav>
+  </header>
+
+  <div class="regionview" id="regionView" hidden>
+  <section class="headline" aria-live="polite">
+    <p id="headline">Loading region…</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+
+  <div class="main">
+    <div class="stage">
+      <div class="mapbox" id="mapbox">
+        <canvas id="map" aria-label="Map of earthquakes and human projects"></canvas>
+        <div class="mapctl">
+          <button id="zin" aria-label="Zoom in">+</button>
+          <button id="zout" aria-label="Zoom out">−</button>
+          <button id="zfit" aria-label="Reset view">⌂</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="loading" id="loading">Loading data…</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-head">
+          <div><span class="eyebrow">Time window</span> <span class="win" id="winlabel">–</span></div>
+          <div class="tl-controls">
+            <button class="btn primary" id="play">▶ Play</button>
+            <button class="btn" id="allyears">All years</button>
+          </div>
+        </div>
+        <svg id="hist" role="img" aria-label="Earthquakes per year"></svg>
+        <div class="sliders">
+          <label for="yfrom">From</label><input type="range" id="yfrom">
+          <label for="yto">To</label><input type="range" id="yto">
+        </div>
+        <div class="key" id="histkey"></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2>Layers</h2>
+        <div class="layers">
+          <label class="check"><input type="checkbox" id="lq" checked> Earthquakes in time window</label>
+          <label class="check"><input type="checkbox" id="ld"> Mainshocks only (declustered)</label>
+          <label class="check"><input type="checkbox" id="lh" checked> HiQuake known projects (answer key)</label>
+          <label class="check"><input type="checkbox" id="lr" checked> <span id="lrlabel">Live: last 90 days</span></label>
+          <label class="check"><input type="checkbox" id="lw" checked> <span id="lwlabel">Watch areas</span></label>
+          <label class="check"><input type="checkbox" id="lz"> Natural seismic hazard (PSHA)</label>
+          <p class="hznote" id="lznote" hidden></p>
+        </div>
+        <div class="chips" id="chips" aria-label="Project types"></div>
+      </div>
+      <div class="panel dossier" id="dossier" aria-live="polite"></div>
+      <div class="panel" id="ew"></div>
+    </aside>
+  </div>
+
+  <section class="explain" aria-labelledby="explain-title">
+    <div class="explain-head">
+      <span class="eyebrow">New to earthquakes? Start here</span>
+      <h2 id="explain-title">What's causing these earthquakes?</h2>
+    </div>
+    <div class="story">
+      <article class="card" id="cause"></article>
+      <article class="card">
+        <span class="label">The biggest quakes here</span>
+        <p class="note">Click one to see it on the map.</p>
+        <div class="quakes-list" id="bigquakes"></div>
+      </article>
+    </div>
+    <div class="basics">
+      <article class="card">
+        <span class="label">How big is a magnitude?</span>
+        <div class="ladder">
+          <div class="rung" style="--k:8"><b>M2</b><span>Usually not felt; only instruments notice</span></div>
+          <div class="rung" style="--k:22"><b>M3</b><span>Felt indoors nearby, like a heavy truck passing</span></div>
+          <div class="rung" style="--k:40"><b>M4</b><span>Rattles windows and dishes; things may fall off shelves</span></div>
+          <div class="rung" style="--k:62"><b>M5</b><span>Can crack walls and damage weaker buildings near the center</span></div>
+          <div class="rung" style="--k:85"><b>M6</b><span>Can be destructive over a wide area</span></div>
+        </div>
+        <p class="note">Each step up means roughly 10× stronger shaking and about 32× more energy, so an M5 releases about 1,000× the energy of an M3.</p>
+      </article>
+      <article class="card">
+        <span class="label">Why small induced quakes still matter</span>
+        <p>Most natural earthquakes start 10–20 km down. Induced ones usually start much shallower, 3–8 km, close to where people inject or extract. Being shallow means less distance to soften the shaking, so a "small" quake can feel strong right above it. Groningen's M3s, only 3 km down, cracked thousands of brick houses.</p>
+      </article>
+      <article class="card">
+        <span class="label">Natural or caused by people?</span>
+        <p>Faults are cracks in the Earth's crust that are already under stress. People don't create that stress; they change the pressure or weight on faults that were close to slipping anyway. That's why scientists say "induced" or "triggered". The tell-tale signs are quakes appearing where there were none, close to an activity, and rising and falling with it.</p>
+      </article>
+    </div>
+    <details class="glossary">
+      <summary>What do the terms on this page mean?</summary>
+      <dl>
+        <dt>Magnitude (M)</dt><dd>The size of an earthquake, measured from how much the ground shakes on instruments.</dd>
+        <dt>Fault</dt><dd>A crack in the rock where the two sides can slide past each other. Earthquakes happen when they suddenly do.</dd>
+        <dt>Disposal well</dt><dd>A well used to pump unwanted salty water from oil production deep underground.</dd>
+        <dt>Basement rock</dt><dd>The hard, ancient crystalline rock under the sedimentary layers. Most large faults are in it.</dd>
+        <dt>Mc (completeness)</dt><dd>The smallest magnitude the monitoring network reliably records. Smaller quakes are left out so the counts can be compared fairly over time.</dd>
+        <dt>Mainshocks / declustered</dt><dd>Big quakes are followed by aftershocks. Counting only mainshocks stops one big event from looking like many.</dd>
+        <dt>p-value</dt><dd>How often you'd see a result this strong by pure chance. Small (e.g. below 0.05) means chance is an unlikely explanation.</dd>
+        <dt>q-value</dt><dd>A p-value adjusted for testing many projects at once, so lucky hits don't count. q below 0.05 is marked "significant".</dd>
+        <dt>AUC</dt><dd>A score for how well a warning sign separated places that later had larger quakes from places that didn't. 0.5 = coin flip, 1.0 = perfect.</dd>
+        <dt>Lag</dt><dd>How long after a change in injection or production the earthquakes change too.</dd>
+        <dt>HiQuake</dt><dd>A published database of projects already linked to earthquakes. Used here as an answer key to check the AI agent.</dd>
+      </dl>
+    </details>
+  </section>
+  <section class="tablebox">
+    <div class="tablehead">
+      <h2>Projects ranked by nearby seismicity</h2>
+      <input id="search" type="search" placeholder="Search projects, operators" aria-label="Search projects">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="num">Rank</th><th>Project</th><th class="num" id="thn">Quakes ≤ 15 km</th><th class="num">p vs random</th><th>Timing test</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button class="btn" id="more" hidden>Show more</button>
+  </section>
+  </div>
+
+  <section class="world" id="world" aria-labelledby="world-title">
+    <div class="explain-head">
+      <span class="eyebrow">Around the world</span>
+      <h2 id="world-title">Earthquake clusters that might be human-caused</h2>
+    </div>
+    <p style="margin:0;max-width:85ch">The four tabs under <b>Proven examples</b> show places where people have been shown to cause earthquakes. This page looks for the <b>next</b> ones: places where earthquakes suddenly became more common but nobody has officially blamed people for them yet. Some will turn out to be natural. Others may be in the early stages of being linked to oil and gas, mining or dams.</p>
+    <div class="wchips" id="wchips" aria-label="Filter by status"></div>
+    <div class="wtools"><label class="check"><input type="checkbox" id="wz"> Show natural seismic hazard (PSHA)</label><span class="hznote" id="wznote" style="margin:0" hidden></span></div>
+    <div class="world-grid">
+      <div class="worldbox" id="worldbox">
+        <canvas id="wmap" aria-label="World map of earthquake clusters that might be human-caused"></canvas>
+        <div class="mapctl">
+          <button id="wzin" aria-label="Zoom in">+</button>
+          <button id="wzout" aria-label="Zoom out">−</button>
+          <button id="wzfit" aria-label="Show whole world">⌂</button>
+        </div>
+        <div class="legend" id="wlegend"></div>
+        <div class="tip" id="wtip" hidden></div>
+        <div class="loading" id="wloading">Loading world data…</div>
+      </div>
+      <aside class="panel wdetail" id="wdetail" aria-live="polite"></aside>
+    </div>
+    <div id="wcards"></div>
+    <div class="explain-head"><span class="eyebrow">Method</span><h2 style="font-size:18px">How the scan works</h2></div>
+    <div class="steps">
+      <article class="card"><span class="label">1 · Find new clusters</span><p>Using the USGS catalog (all M4+ worldwide, and M2.5+ across North America), every spot on Earth is compared with itself: how many quakes since 2012 versus its own 2000–2011 rate. Places with at least 5× more, beyond what chance explains, are flagged.</p></article>
+      <article class="card"><span class="label">2 · Set aside the obvious</span><p>Clusters are dropped if they're <b>already linked</b> in the HiQuake database, <b>too deep</b> for human activity (over 25 km), <b>mostly aftershocks</b> of one natural quake, or contain an <b>M6.5+</b> (larger than almost any human-caused quake). Quakes far from the plate boundaries, shown as red lines, are the most unusual.</p></article>
+      <article class="card"><span class="label">3 · Investigate the rest</span><p>Research agents checked the most promising 21 clusters on land. For each one: what human activity is nearby, and whether scientists or regulators have studied a link. Each cluster gets a status, with sources.</p></article>
+    </div>
+    <p class="note" style="max-width:90ch"><b>Limits.</b> Outside North America the scan only sees M4+ quakes, so small new clusters (where most human-caused quakes start) are invisible there. A status here is a summary of published evidence and nearby activity found on a given date, not an official finding. "Plausible, not studied" means a link is possible, not that one exists.</p>
+  </section>
+
+  <section class="refs" id="references" aria-labelledby="refs-title">
+    <div class="explain-head"><span class="eyebrow">Sources</span><h2 id="refs-title">Sources and references</h2></div>
+    <p class="note" style="max-width:100ch">Every data set, map, method and paper this explorer draws on, cited in AGU author–year style. Web data sources were accessed in November 2026. Each of the 4,437 project records on the region maps also links its own source document in its panel.</p>
+    <div id="refgroups"><p class="note">Loading references…</p></div>
+    <details id="worldrefs"><summary>Sources for the worldwide clusters</summary><p class="note" style="margin-top:6px">Collected by the research agents for the 21 clusters researched, as listed on each cluster's card.</p><div id="worldreflist"></div></details>
+  </section>
+
+  <footer>
+    <p><b>How to read this.</b> Projects were found by an AI research agent (Claude Code) from public regulator data, government reports and papers, then checked by code: every source link was verified and duplicates merged. HiQuake, the database of known induced-earthquake projects, was held out from the agent and is shown only as an answer key.</p>
+    <p><b>Statistics.</b> Earthquakes are limited to the completeness magnitude (Mc) for each catalog. "p vs random" is how often a random point in the study area has at least as many earthquakes within the radius (20,000 random points). Timing tests compare the rate before and after a project's start or shut-in with random points over the same dates, which cancels out station changes and region-wide trends. q-values are Benjamini–Hochberg corrected for testing every project; "significant" means q &lt; 0.05.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const REGIONS = [
+    { hash: "oklahoma", key: "oklahoma_wide", label: "Oklahoma + S. Kansas", sub: "Injection" },
+    { hash: "permian", key: "permian", label: "Permian Basin", sub: "Injection · fracking" },
+    { hash: "groningen", key: "groningen_wide", label: "North Netherlands", sub: "Gas extraction" },
+    { hash: "koyna", key: "koyna_wide", label: "Koyna–Warna", sub: "Reservoirs" },
+  ];
+  const TYPES = {
+    wastewater_injection: { label: "Wastewater injection", v: "--t-ww" },
+    hydraulic_fracturing: { label: "Hydraulic fracturing", v: "--t-frac" },
+    oil_gas_extraction: { label: "Oil & gas extraction", v: "--t-og" },
+    gas_storage: { label: "Gas storage", v: "--t-gs" },
+    reservoir_impoundment: { label: "Reservoir", v: "--t-res" },
+    mining: { label: "Salt / mining", v: "--t-min" },
+    other: { label: "Other", v: "--t-oth" },
+  };
+  const $ = (id) => document.getElementById(id);
+  const cache = {};
+  const S = { d: null, view: null, ya: 0, yb: 0, sel: null, hover: null, types: new Set(), showQ: true, declOnly: false, showH: true, showW: true, showZ: false, showR: true, near: null, search: "", limit: 25, playing: null };
+  let colors = {};
+
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const g = (v) => cs.getPropertyValue(v).trim();
+    colors = { ink: g("--ink"), muted: g("--muted"), line: g("--line"), lineStrong: g("--line-strong"), area: g("--area"), quake: g("--quake"), quakeSoft: g("--quake-soft"), accent: g("--accent"), accentSoft: g("--accent-soft"), surface: g("--surface"), live: g("--live"), ww: g("--t-ww"), og: g("--t-og"), grid: g("--grid"), outside: g("--outside") };
+    for (const [k, t] of Object.entries(TYPES)) colors[k] = g(t.v);
+  }
+  const typeColor = (t) => colors[t] || colors.other;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmtP = (p) => (p == null ? "–" : p < 0.001 ? "<0.001" : p < 0.01 ? p.toFixed(3) : p.toFixed(2));
+  const sigPill = (p, q) => q != null && q < 0.05 ? '<span class="pill sig">Significant</span>' : p != null && p < 0.05 ? '<span class="pill nom">Nominal p&lt;0.05</span>' : '<span class="pill ns">Not significant</span>';
+  const yearOf = (s) => (s ? parseInt(String(s).slice(0, 4), 10) : null);
+  const hav = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); };
+
+  // ---------- natural seismic hazard overlay (PSHA), shared by both maps ----------
+  // GEM Global Seismic Hazard Map v2026.1 (Johnson et al. 2026, CC BY-NC-SA 4.0): peak ground acceleration on rock
+  // with a 10% chance of being exceeded in 50 years. Built by build-hazard.mjs. Its models represent natural quakes.
+  window.hazard = {
+    meta: null, imgs: {}, waiting: [],
+    load(cb) {
+      if (this.meta) return cb();
+      this.waiting.push(cb);
+      if (this.waiting.length > 1) return;
+      fetch("data/hazard.json").then((r) => r.json()).then((m) => { this.meta = m; this.waiting.splice(0).forEach((f) => f()); })
+        .catch(() => { this.waiting.length = 0; });
+    },
+    // draw one overlay image; px(lon, lat) -> [x, y] on screen. onload redraws once the image arrives.
+    draw(ctx, e, px, onload) {
+      if (!e) return;
+      let im = this.imgs[e.file];
+      if (!im) { im = this.imgs[e.file] = new Image(); im.onload = onload; im.src = "data/" + e.file; return; }
+      if (!im.complete || !im.naturalWidth) return;
+      const h = e.step / 2, [a, b] = px(e.minLon - h, e.maxLat + h), [c, d] = px(e.maxLon + h, e.minLat - h);
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(im, a, b, c - a, d - b); ctx.restore();
+    },
+    key() {
+      const m = this.meta; if (!m) return "";
+      return `<span class="hzkey">Shaking (% of gravity): <i style="background:#fff"></i>&lt;${m.classes[0].pct_g}${m.classes.map((k) => `<i style="background:${k.color};opacity:.7"></i>${k.pct_g}`).join("")}+</span>`;
+    },
+  };
+
+  // ---------- sources and references (data/references.json) ----------
+  const refLink = (u) => u ? ` <a href="${u.replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">${u.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</a>` : "";
+  fetch("data/references.json").then((r) => r.json()).then((d) => {
+    document.getElementById("refgroups").innerHTML = d.groups.map((g) => `<h3>${g.title}</h3><ul>${g.items.map((it) => `<li>${it.text}${refLink(it.url)}</li>`).join("")}</ul>`).join("");
+  }).catch(() => { document.getElementById("refgroups").innerHTML = '<p class="note">Could not load the reference list. Reload the page to try again.</p>'; });
+  window.renderWorldRefs = (researched) => {
+    const esc2 = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    document.getElementById("worldreflist").innerHTML = [...researched].sort((a, b) => a.name.localeCompare(b.name)).filter((r) => r.sources?.length).map((r) =>
+      `<p class="cl">${esc2(r.name)}</p><ul>${r.sources.filter((s) => /^https?:\/\//.test(s.url ?? "")).map((s) => `<li>${esc2(s.title)}${s.year ? ` (${esc2(s.year)})` : ""}.${refLink(s.url)}</li>`).join("")}</ul>`).join("");
+  };
+
+  // ---------- lat/lon grid with degree labels, shared by both maps ----------
+  // lonAt/latAt map screen x/y to degrees; xOf/yOf map degrees back to screen x/y.
+  window.graticule = function (ctx, W, H, c, lonAt, latAt, xOf, yOf) {
+    const lon0 = lonAt(0), lon1 = lonAt(W), lat0 = latAt(H), lat1 = latAt(0);
+    const steps = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 45, 60];
+    const pick = (span, px) => steps.find((s) => span / s <= Math.max(3, px / 110)) ?? 90;
+    const sLon = pick(lon1 - lon0, W), sLat = pick(lat1 - lat0, H);
+    const fmt = (v, pos, neg) => { if (pos === "E") v = ((((v + 180) % 360) + 360) % 360) - 180; return `${Math.abs(+v.toFixed(2))}°${v === 0 || Math.abs(v) === 180 ? "" : v > 0 ? pos : neg}`; };
+    ctx.save();
+    ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.fillStyle = c.muted;
+    ctx.font = "10.5px IBM Plex Mono, Consolas, monospace";
+    for (let lo = Math.ceil(lon0 / sLon) * sLon; lo <= lon1; lo += sLon) {
+      const x = Math.round(xOf(lo)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillText(fmt(lo, "E", "W"), x, 12);
+    }
+    for (let la = Math.ceil(lat0 / sLat) * sLat; la <= lat1; la += sLat) {
+      const y = Math.round(yOf(la)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillText(fmt(la, "N", "S"), 4, y - 3);
+    }
+    ctx.restore();
+  };
+
+  // ---------- tabs: Worldwide first (the default view), then the four proven example regions ----------
+  const tabs = $("tabs");
+  const addTab = (hash, label, sub) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.dataset.hash = hash;
+    b.innerHTML = `<b>${label}</b><small>${sub}</small>`;
+    b.addEventListener("click", () => { location.hash = hash; });
+    tabs.appendChild(b);
+  };
+  addTab("world", "Worldwide", "Possible new cases");
+  const sep = document.createElement("span"); sep.className = "tabsep"; sep.textContent = "Proven examples"; tabs.appendChild(sep);
+  for (const r of REGIONS) addTab(r.hash, r.label, r.sub);
+  // null = the Worldwide view (also when there's no hash)
+  const currentRegion = () => REGIONS.find((r) => r.hash === location.hash.slice(1)) || null;
+
+  // "Last refreshed" stamp for whichever view is showing (the Worldwide script stores its dates in __worldFreshness).
+  window.renderStamp = function () {
+    const r = currentRegion(), el = $("stamp");
+    const f = r ? (S.d && S.d.key === r.key ? S.d.freshness : null) : window.__worldFreshness;
+    if (!f) { el.textContent = ""; return; }
+    const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const source = r ? `${S.d.catalog} catalog` : "USGS catalog";
+    let note = "";
+    if (r && r.key === "koyna_wide") note = " (ISC publishes reviewed events about two years late)";
+    el.innerHTML = `Last refreshed <b>${fmt(f.downloaded)}</b> · newest earthquake in the ${source}: <b>${fmt(f.latest_event + "T00:00:00Z")}</b>${note}`;
+    el.title = `Page data built ${new Date(f.built).toUTCString()}${f.scanned ? `; worldwide clusters scanned and researched ${f.scanned}` : ""}`;
+  };
+
+  async function loadRegion() {
+    const r = currentRegion();
+    for (const b of tabs.querySelectorAll(".tab")) b.setAttribute("aria-selected", String(b.dataset.hash === (r ? r.hash : "world")));
+    stopPlay();
+    $("regionView").hidden = !r;
+    $("world").hidden = !!r;
+    window.renderStamp();
+    if (!r) return;
+    $("loading").hidden = false;
+    try {
+      cache[r.key] ??= await fetch(`data/${r.key}.json`).then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); });
+    } catch (e) {
+      $("loading").textContent = "Could not load this region's data. Reload the page to try again.";
+      return;
+    }
+    $("loading").hidden = true;
+    const d = cache[r.key];
+    if (!d.rank) {
+      const order = [...d.projects].sort((a, b) => (a.p ?? 1) - (b.p ?? 1) || (b.n ?? 0) - (a.n ?? 0));
+      d.rank = new Map(order.map((p, i) => [p.id, i + 1]));
+      d.ordered = order;
+      d.yearsList = []; for (let y = d.years[0]; y <= d.years[1]; y++) d.yearsList.push(y);
+    }
+    S.d = d; S.key = r.key; S.ya = d.years[0]; S.yb = d.years[1]; S.focus = null; if (S.showZ) hazardNote();
+    S.types = new Set(d.projects.map((p) => p.type));
+    S.search = ""; $("search").value = ""; S.limit = 25;
+    S.sel = d.ordered[0]?.id ?? null; S.hover = null;
+    computeNear();
+    for (const id of ["yfrom", "yto"]) { const el = $(id); el.min = d.years[0]; el.max = d.years[1]; el.step = 1; }
+    $("yfrom").value = S.ya; $("yto").value = S.yb;
+    $("thn").textContent = `Quakes ≤ ${d.radius} km`;
+    renderSummary(); renderChips(); fitView(); renderAll(); window.renderStamp();
+  }
+
+  // ---------- summary ----------
+  function renderSummary() {
+    const d = S.d;
+    $("headline").textContent = d.headline;
+    const g = d.group;
+    const ratio = g ? g.projects / g.random : null;
+    const tiles = [
+      { label: "Projects found", value: d.projects.length.toLocaleString(), sub: `${new Set(d.projects.map((p) => p.type)).size} activity types, ${d.trigger.toLowerCase()} focus` },
+      { label: `Earthquakes M≥${d.mc}`, value: d.quakes.length.toLocaleString(), sub: `${d.catalog} catalog, ${d.years[0]}–${d.years[1]}` },
+      { label: `Near projects vs random`, value: ratio ? `${ratio.toFixed(1)}×` : "–", sub: g ? `${g.projects} vs ${g.random} mainshocks within ${d.radius} km, ${g.p < 0.05 ? "p " + (g.p < 0.001 ? "< 0.001" : "= " + g.p) : "not significant"}` : "" },
+      { label: "HiQuake recall", value: d.recall.total ? `${d.recall.found}/${d.recall.total}` : "–", sub: `known projects matched by same type within ${d.recall.radius} km` },
+    ];
+    $("tiles").innerHTML = tiles.map((t) => `<div class="tile"><span class="label">${t.label}</span><span class="value">${t.value}</span><span class="sub">${esc(t.sub)}</span></div>`).join("");
+  }
+
+  function renderChips() {
+    const counts = {};
+    for (const p of S.d.projects) counts[p.type] = (counts[p.type] || 0) + 1;
+    $("chips").innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t, n]) =>
+      `<button class="chip" data-type="${t}" aria-pressed="${S.types.has(t)}" style="color:${typeColor(t)}"><span class="tri"></span><span style="color:var(--ink)">${TYPES[t]?.label ?? t} <span class="mono">${n}</span></span></button>`).join("");
+    for (const c of $("chips").children) c.addEventListener("click", () => {
+      const t = c.dataset.type; S.types.has(t) ? S.types.delete(t) : S.types.add(t);
+      c.setAttribute("aria-pressed", String(S.types.has(t))); drawMap(); renderTable();
+    });
+  }
+
+  // ---------- map ----------
+  const cv = $("map"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function fitView() {
+    resize();
+    const b = S.d.bbox, c = Math.cos(((b.minLat + b.maxLat) / 2) * Math.PI / 180);
+    const dx = (b.maxLon - b.minLon) * c, dy = b.maxLat - b.minLat;
+    const k = Math.min(W / (dx * 1.1), H / (dy * 1.1));
+    S.view = { c, x: ((b.minLon + b.maxLon) / 2) * c, y: -(b.minLat + b.maxLat) / 2, k, k0: k, fitted: true };
+  }
+  // Keep the region map near the study area: zoom out at most to MIN_ZOOM x the fitted view (the extra room shows as a
+  // light grey border), and keep the centre of the view inside the study area when panning.
+  const MIN_ZOOM = 0.6;
+  function clampView() {
+    const v = S.view, b = S.d.bbox;
+    v.k = Math.max(v.k, v.k0 * MIN_ZOOM);
+    v.x = Math.min(b.maxLon * v.c, Math.max(b.minLon * v.c, v.x));
+    v.y = Math.min(-b.minLat, Math.max(-b.maxLat, v.y));
+  }
+  const px = (lon, lat) => [(lon * S.view.c - S.view.x) * S.view.k + W / 2, (-lat - S.view.y) * S.view.k + H / 2];
+  const toWorld = (sx, sy) => [(sx - W / 2) / S.view.k + S.view.x, (sy - H / 2) / S.view.k + S.view.y];
+  const kmPx = (km) => (km / 111.2) * S.view.k;
+
+  function visibleQuakes() {
+    const out = [];
+    for (let i = 0; i < S.d.quakes.length; i++) {
+      const q = S.d.quakes[i];
+      if (q[0] < S.ya || q[0] >= S.yb + 1) continue;
+      if (S.declOnly && !q[4]) continue;
+      out.push(i);
+    }
+    return out;
+  }
+  const visibleProjects = () => S.d.projects.filter((p) => S.types.has(p.type));
+
+  function drawMap() {
+    if (!S.d || !W || !S.view?.k) return; // nothing to draw while this view is hidden
+    const d = S.d, v = S.view;
+    ctx.clearRect(0, 0, W, H);
+    // light grey outside the study area, white inside
+    ctx.fillStyle = colors.outside; ctx.fillRect(0, 0, W, H);
+    { const [a, b2] = px(d.bbox.minLon, d.bbox.maxLat), [c2, e] = px(d.bbox.maxLon, d.bbox.minLat); ctx.fillStyle = colors.surface; ctx.fillRect(a, b2, c2 - a, e - b2); }
+    graticule(ctx, W, H, colors, (sx) => ((sx - W / 2) / v.k + v.x) / v.c, (sy) => -((sy - H / 2) / v.k + v.y), (lo) => px(lo, 0)[0], (la) => px(0, la)[1]);
+    if (S.showZ) hazard.draw(ctx, hazard.meta?.regions[S.key], px, drawMap);
+    // study area
+    const [x0, y0] = px(d.bbox.minLon, d.bbox.maxLat), [x1, y1] = px(d.bbox.maxLon, d.bbox.minLat);
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = colors.lineStrong; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); ctx.setLineDash([]);
+    // outlines
+    const line = (pts) => { ctx.beginPath(); pts.forEach(([lo, la], i) => { const [x, y] = px(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
+    ctx.strokeStyle = colors.lineStrong; ctx.lineWidth = 1.3; d.outlines.borders.forEach(line);
+    ctx.setLineDash([3, 3]); ctx.lineWidth = 1; d.outlines.states.forEach(line); ctx.setLineDash([]);
+    // watch areas: cells shaded by the historical chance of a larger quake within 30 days (live data)
+    if (S.showW && d.watch) {
+      const w = d.watch, maxS = Math.max(...w.cells.map((c) => c.score), w.baseRate * 2);
+      for (const c of w.cells) {
+        const [ax, ay] = px(c.lon - w.dLon / 2, c.lat + w.dLat / 2), [bx, by] = px(c.lon + w.dLon / 2, c.lat - w.dLat / 2);
+        ctx.globalAlpha = 0.05 + 0.25 * Math.min(1, c.score / maxS);
+        ctx.fillStyle = colors.accent; ctx.fillRect(ax, ay, bx - ax, by - ay);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // places
+    ctx.font = `12px ${getComputedStyle(document.body).fontFamily}`; ctx.fillStyle = colors.muted;
+    for (const [name, la, lo] of d.places) { const [x, y] = px(lo, la); ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.fillText(name, x + 5, y - 4); }
+    // scale bar
+    const km = [5, 10, 20, 50, 100, 200].find((k) => kmPx(k) > 70) || 200, bw = kmPx(km);
+    ctx.strokeStyle = colors.ink; ctx.fillStyle = colors.ink; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W - 16 - bw, H - 16); ctx.lineTo(W - 16, H - 16); ctx.moveTo(W - 16 - bw, H - 20); ctx.lineTo(W - 16 - bw, H - 12); ctx.moveTo(W - 16, H - 20); ctx.lineTo(W - 16, H - 12); ctx.stroke();
+    ctx.textAlign = "right"; ctx.fillText(`${km} km`, W - 16, H - 24); ctx.textAlign = "left";
+
+    const zoomBoost = Math.min(2.2, Math.max(1, Math.sqrt(v.k / v.k0)));
+    // quakes
+    if (S.showQ) {
+      ctx.fillStyle = colors.quakeSoft; ctx.strokeStyle = colors.quake; ctx.lineWidth = 0.6;
+      for (const i of visibleQuakes()) {
+        const q = d.quakes[i]; const [x, y] = px(q[2], q[1]);
+        if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+        const r = (1.6 + Math.max(0, q[3] - d.mc) * 1.9) * zoomBoost;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+      }
+    }
+    // selected project's radius
+    const sel = S.sel != null ? d.projects[S.sel] : null;
+    if (sel) {
+      const [x, y] = px(sel.lon, sel.lat);
+      ctx.fillStyle = colors.accentSoft; ctx.strokeStyle = colors.accent; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, kmPx(d.radius), 0, 7); ctx.fill(); ctx.stroke();
+      if (S.showQ && S.near) {
+        ctx.fillStyle = colors.quake; ctx.strokeStyle = colors.surface; ctx.lineWidth = 0.8;
+        for (const i of visibleQuakes()) {
+          if (!S.near[i]) continue; const q = d.quakes[i]; const [qx, qy] = px(q[2], q[1]);
+          ctx.beginPath(); ctx.arc(qx, qy, (1.6 + Math.max(0, q[3] - d.mc) * 1.9) * zoomBoost, 0, 7); ctx.fill(); ctx.stroke();
+        }
+      }
+    }
+    // HiQuake
+    if (S.showH) {
+      ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.4;
+      for (const h of d.hiquake) {
+        if (h.lat == null) continue; const [x, y] = px(h.lon, h.lat), s = 5;
+        ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath(); ctx.stroke();
+      }
+    }
+    // projects
+    const vp = visibleProjects(); const s = (vp.length > 600 ? 3.6 : 4.6) * Math.min(1.6, zoomBoost);
+    ctx.globalAlpha = 0.85; ctx.lineWidth = 0.7; ctx.strokeStyle = colors.surface;
+    for (const p of vp) {
+      const [x, y] = px(p.lon, p.lat);
+      if (x < -10 || y < -10 || x > W + 10 || y > H + 10) continue;
+      ctx.fillStyle = typeColor(p.type); tri(x, y, s); ctx.fill(); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // live: last 90 days of the freshest catalog, all magnitudes downloaded
+    if (S.showR && d.recent) {
+      ctx.strokeStyle = colors.live; ctx.lineWidth = 1.6;
+      for (const [, la, lo, m] of d.recent) {
+        const [x, y] = px(lo, la);
+        if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+        ctx.beginPath(); ctx.arc(x, y, (2.2 + Math.max(0, m - 1.5) * 1.6) * zoomBoost, 0, 7); ctx.stroke();
+      }
+    }
+    for (const id of [S.hover, S.sel]) {
+      if (id == null) continue; const p = d.projects[id]; const [x, y] = px(p.lon, p.lat);
+      ctx.fillStyle = typeColor(p.type); ctx.strokeStyle = colors.ink; ctx.lineWidth = 2; tri(x, y, 8); ctx.fill(); ctx.stroke();
+    }
+    // a notable quake picked from "The biggest quakes here"
+    if (S.focus) {
+      const [x, y] = px(S.focus.lon, S.focus.lat);
+      ctx.strokeStyle = colors.quake; ctx.lineWidth = 3;
+      for (const r of [10, 18]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+      ctx.font = `600 13px ${getComputedStyle(document.body).fontFamily}`;
+      const label = `M${S.focus.mag.toFixed(1)} · ${S.focus.date}`, tw = ctx.measureText(label).width;
+      ctx.fillStyle = colors.surface; ctx.fillRect(x + 22, y - 12, tw + 10, 20);
+      ctx.fillStyle = colors.ink; ctx.fillText(label, x + 27, y + 3);
+    }
+  }
+  function tri(x, y, s) { ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.95, y + s * 0.7); ctx.lineTo(x - s * 0.95, y + s * 0.7); ctx.closePath(); }
+
+  function renderLegend() {
+    $("legend").innerHTML = `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${colors.quakeSoft}" stroke="${colors.quake}"/></svg> Earthquake (size = magnitude)</span>
+      <span><svg width="12" height="12"><path d="M6 1 L11 10 L1 10 Z" fill="${colors.muted}"/></svg> Project found by agent</span>
+      <span><svg width="12" height="12"><path d="M6 1 L11 6 L6 11 L1 6 Z" fill="none" stroke="${colors.ink}" stroke-width="1.4"/></svg> HiQuake known project</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="${colors.accentSoft}" stroke="${colors.accent}"/></svg> ${S.d ? S.d.radius : 15} km around selected</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="${colors.live}" stroke-width="1.6"/></svg> Live: last 90 days</span>
+      <span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="${colors.accent}" opacity="0.3"/></svg> Watch area (darker = higher chance)</span>
+      <span><svg width="12" height="12"><path d="M0 6 H12" stroke="${colors.lineStrong}" stroke-dasharray="3 3"/></svg> State / province line (reference)</span>${S.showZ ? `<span>${hazard.key()}</span>` : ""}
+      <span><svg width="12" height="12"><rect x="1" y="2" width="10" height="8" fill="${colors.surface}" stroke="${colors.lineStrong}" stroke-dasharray="2 2"/></svg> Study area (grey = outside)</span>`;
+  }
+
+  // pan / zoom / hover / click
+  let drag = null;
+  cv.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, vx: S.view.x, vy: S.view.y, moved: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", (e) => {
+    if (!S.d) return;
+    const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; cv.classList.add("dragging"); }
+      if (drag.moved) { S.view.fitted = false; S.view.x = drag.vx - dx / S.view.k; S.view.y = drag.vy - dy / S.view.k; clampView(); $("tip").hidden = true; drawMap(); return; }
+    }
+    const hit = hitTest(sx, sy);
+    if (hit !== S.hover) { S.hover = hit; drawMap(); }
+    const tip = $("tip");
+    if (hit != null) { const p = S.d.projects[hit]; tip.innerHTML = `<b>${esc(p.name)}</b><br>${TYPES[p.type]?.label ?? p.type} · ${p.n ?? 0} quakes ≤ ${S.d.radius} km`; tip.style.left = sx + "px"; tip.style.top = sy + "px"; tip.hidden = false; cv.style.cursor = "pointer"; }
+    else {
+      const c = watchCellAt(sx, sy);
+      if (c) {
+        const w = S.d.watch;
+        tip.innerHTML = `<b>Watch area</b><br>${c.activity_365d} quakes M≥${w.mc} nearby in past year, ${c.events_90d} in last 90 days<br>Historical chance of M${w.target}+ within ${w.horizonDays} days: <b>${(100 * c.score).toFixed(1)}%</b> (typical ${(100 * w.baseRate).toFixed(2)}%)`;
+        tip.style.left = sx + "px"; tip.style.top = sy + "px"; tip.hidden = false;
+      } else tip.hidden = true;
+      cv.style.cursor = "";
+    }
+  });
+  cv.addEventListener("pointerup", (e) => {
+    cv.classList.remove("dragging");
+    if (drag && !drag.moved) { const r = cv.getBoundingClientRect(); const hit = hitTest(e.clientX - r.left, e.clientY - r.top); if (hit != null) select(hit, false); }
+    drag = null;
+  });
+  cv.addEventListener("pointerleave", () => { if (S.hover != null) { S.hover = null; drawMap(); } $("tip").hidden = true; });
+  cv.addEventListener("wheel", (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+  function zoomAt(sx, sy, f) {
+    const [wx, wy] = toWorld(sx, sy);
+    S.view.fitted = false;
+    S.view.k = Math.min(S.view.k0 * 40, Math.max(S.view.k0 * MIN_ZOOM, S.view.k * f)); // limited, not locked
+    S.view.x = wx - (sx - W / 2) / S.view.k; S.view.y = wy - (sy - H / 2) / S.view.k; clampView(); drawMap();
+  }
+  $("zin").addEventListener("click", () => zoomAt(W / 2, H / 2, 1.5));
+  $("zout").addEventListener("click", () => zoomAt(W / 2, H / 2, 1 / 1.5));
+  $("zfit").addEventListener("click", () => { fitView(); drawMap(); });
+  function watchCellAt(sx, sy) {
+    if (!S.showW || !S.d.watch) return null;
+    const [wx, wy] = toWorld(sx, sy), lon = wx / S.view.c, lat = -wy, w = S.d.watch;
+    return w.cells.find((c) => Math.abs(c.lat - lat) <= w.dLat / 2 && Math.abs(c.lon - lon) <= w.dLon / 2) || null;
+  }
+  function hitTest(sx, sy) {
+    let best = null, bd = 10 * 10;
+    for (const p of visibleProjects()) { const [x, y] = px(p.lon, p.lat); const dd = (x - sx) ** 2 + (y - sy) ** 2; if (dd < bd) { bd = dd; best = p.id; } }
+    return best;
+  }
+
+  function computeNear() {
+    const d = S.d; S.near = null;
+    if (S.sel == null) return;
+    const p = d.projects[S.sel];
+    S.near = d.quakes.map((q) => hav(p.lat, p.lon, q[1], q[2]) <= d.radius);
+  }
+  function select(id, recenter) {
+    S.sel = id; computeNear();
+    if (recenter) { const p = S.d.projects[id]; S.view.fitted = false; S.view.x = p.lon * S.view.c; S.view.y = -p.lat; S.view.k = Math.max(S.view.k, S.view.k0 * 2.5); clampView(); }
+    drawMap(); renderDossier(); renderHist(); renderTable();
+  }
+
+  // ---------- timeline ----------
+  function renderHist() {
+    const d = S.d, svg = $("hist"), w = svg.clientWidth || 600, h = 92, pad = { l: 30, r: 6, t: 6, b: 18 };
+    const ys = d.yearsList, n = ys.length, bw = (w - pad.l - pad.r) / n;
+    const all = new Array(n).fill(0), main = new Array(n).fill(0), near = new Array(n).fill(0);
+    d.quakes.forEach((q, i) => { const k = Math.floor(q[0]) - ys[0]; if (k < 0 || k >= n) return; all[k]++; if (q[4]) main[k]++; if (S.near && S.near[i] && (!S.declOnly || q[4])) near[k]++; });
+    const series = S.declOnly ? main : all;
+    const max = Math.max(1, ...series);
+    const y = (v) => h - pad.b - (v / max) * (h - pad.t - pad.b);
+    const yi = (yr) => ys.indexOf(yr);
+    let out = `<rect x="${pad.l + yi(S.ya) * bw}" y="${pad.t - 4}" width="${(yi(S.yb) - yi(S.ya) + 1) * bw}" height="${h - pad.b - pad.t + 4}" fill="${colors.accentSoft}"/>`;
+    ys.forEach((yr, i) => {
+      const x = pad.l + i * bw + 1, bwi = Math.max(1, bw - 2), inWin = yr >= S.ya && yr <= S.yb;
+      out += `<rect x="${x}" y="${y(series[i])}" width="${bwi}" height="${h - pad.b - y(series[i])}" fill="${colors.quake}" opacity="${inWin ? 0.75 : 0.25}"><title>${yr}: ${series[i]} earthquakes${S.near ? `, ${near[i]} near selected project` : ""}</title></rect>`;
+      if (S.near && near[i]) out += `<rect x="${x}" y="${y(near[i])}" width="${bwi}" height="${h - pad.b - y(near[i])}" fill="${colors.accent}" pointer-events="none"/>`;
+    });
+    const step = n > 40 ? 10 : n > 20 ? 5 : 2;
+    ys.forEach((yr, i) => { if (yr % step === 0) out += `<text x="${pad.l + i * bw + bw / 2}" y="${h - 4}" font-size="10" text-anchor="middle" fill="${colors.muted}" font-family="IBM Plex Mono, monospace">${yr}</text>`; });
+    out += `<text x="${pad.l - 4}" y="${pad.t + 8}" font-size="10" text-anchor="end" fill="${colors.muted}" font-family="IBM Plex Mono, monospace">${max}</text><text x="${pad.l - 4}" y="${h - pad.b}" font-size="10" text-anchor="end" fill="${colors.muted}" font-family="IBM Plex Mono, monospace">0</text>`;
+    // yearly injected volume as a line, scaled to its own maximum
+    if (d.injection) {
+      const vals = ys.map((yr) => d.injection.yearly[yr] ?? null), have = vals.filter((v) => v != null);
+      const imax = Math.max(1, ...have);
+      // volumes scale from zero; water levels scale between their own min and max (they only move a few percent)
+      const imin = d.injection.driver === "water level" ? Math.min(...have) - 1 : 0;
+      const pts = vals.map((v, i) => (v == null ? null : [pad.l + i * bw + bw / 2, h - pad.b - ((v - imin) / (imax - imin || 1)) * (h - pad.t - pad.b)])).filter(Boolean);
+      if (pts.length > 1) out += `<polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${colors.ww}" stroke-width="2"/>` + pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="${colors.ww}"/>`).join("");
+      const dl = driverLabel(d.injection);
+      out += `<text x="${w - pad.r}" y="${pad.t + 8}" font-size="10" text-anchor="end" fill="${colors.ww}" font-family="IBM Plex Mono, monospace">${dl.max(imax)}</text>`;
+    }
+    const sel = S.sel != null ? d.projects[S.sel] : null;
+    for (const [lab, val] of sel ? [["start", sel.start], ["end", sel.end]] : []) {
+      const yr = yearOf(val); if (yr == null || yr < ys[0] || yr > ys[n - 1]) continue;
+      const x = pad.l + yi(yr) * bw + bw / 2;
+      out += `<line x1="${x}" x2="${x}" y1="${pad.t - 4}" y2="${h - pad.b}" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="3 2"/><text x="${x + 3}" y="${pad.t + 6}" font-size="10" fill="${colors.ink}" font-family="IBM Plex Mono, monospace">${lab}</text>`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = out;
+    $("winlabel").textContent = S.ya === S.yb ? `${S.ya}` : `${S.ya}–${S.yb}`;
+    $("histkey").innerHTML = `<span><i class="sw" style="background:${colors.quake}"></i>${S.declOnly ? "Mainshocks" : "Earthquakes"} per year (M≥${d.mc})</span>${d.injection ? `<span><i class="sw" style="background:${colors.ww}"></i>${driverLabel(d.injection).key}</span>` : ""}${S.near ? `<span><i class="sw" style="background:${colors.accent}"></i>Within ${d.radius} km of selected project</span><span>Dashed lines: project start / end</span>` : ""}`;
+  }
+  function setWindow(a, b) { S.ya = Math.min(a, b); S.yb = Math.max(a, b); $("yfrom").value = S.ya; $("yto").value = S.yb; drawMap(); renderHist(); renderDossier(); }
+  $("yfrom").addEventListener("input", (e) => { stopPlay(); setWindow(+e.target.value, Math.max(+e.target.value, S.yb)); });
+  $("yto").addEventListener("input", (e) => { stopPlay(); setWindow(Math.min(S.ya, +e.target.value), +e.target.value); });
+  $("allyears").addEventListener("click", () => { stopPlay(); setWindow(S.d.years[0], S.d.years[1]); });
+  function stopPlay() { if (S.playing) { clearInterval(S.playing); S.playing = null; } $("play").textContent = "▶ Play"; }
+  $("play").addEventListener("click", () => {
+    if (S.playing) return stopPlay();
+    const d = S.d; let y = d.years[0];
+    $("play").textContent = "❚❚ Pause";
+    setWindow(y, y);
+    S.playing = setInterval(() => { y++; if (y > d.years[1]) return stopPlay(); setWindow(y, y); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 650);
+  });
+
+  // ---------- dossier ----------
+  function rateBars(nb, na, tb, ta, labB, labA) {
+    const max = Math.max(nb, na, 1);
+    return `<div class="bars"><span>${labB}</span><div class="bar" style="width:${(nb / max) * 100}%"></div><span class="num">${nb}</span><span>${labA}</span><div class="bar after" style="width:${(na / max) * 100}%"></div><span class="num">${na}</span></div>`;
+  }
+  function renderDossier() {
+    const d = S.d, el = $("dossier");
+    if (S.sel == null) { el.innerHTML = `<h2>Project</h2><p class="note">Click a triangle on the map or a row in the table.</p>`; return; }
+    const p = d.projects[S.sel], tLabel = TYPES[p.type]?.label ?? p.type;
+    let inWin = 0; if (S.near) d.quakes.forEach((q, i) => { if (S.near[i] && q[0] >= S.ya && q[0] < S.yb + 1 && (!S.declOnly || q[4])) inWin++; });
+    const url = p.url && /^https?:\/\//i.test(p.url) ? p.url : null;
+    let html = `<h2>Selected project</h2><h3>${esc(p.name)}</h3>
+      ${WHAT_IS[p.type] ? `<p class="whatis"><b>What is this?</b> ${WHAT_IS[p.type]}</p>` : ""}
+      <div class="meta"><span class="pill" style="color:${typeColor(p.type)}">▲ ${tLabel}</span><span class="pill">Rank ${d.rank.get(p.id)} of ${d.projects.length}</span>${p.link ? '<span class="pill">Source links it to quakes</span>' : ""}</div>
+      <dl class="facts">
+        ${p.op ? `<dt>Operator</dt><dd>${esc(p.op)}</dd>` : ""}
+        <dt>Location</dt><dd class="mono">${p.lat.toFixed(3)}, ${p.lon.toFixed(3)} <span class="note">(${esc(p.prec)})</span></dd>
+        <dt>Active</dt><dd>${esc(p.start || "start not stated")} → ${esc(p.end || "no end stated")}</dd>
+        ${p.vol ? `<dt>Volume</dt><dd>${esc(p.vol)}</dd>` : ""}
+        ${p.depth ? `<dt>Depth</dt><dd>${esc(p.depth)}</dd>` : ""}
+      </dl>
+      <div class="test"><h4>Nearby seismicity ${sigPill(p.p, p.q)}</h4>
+        <p class="note"><b class="num" style="color:var(--ink)">${p.n ?? 0}</b> mainshocks within ${d.radius} km over the whole catalog. A random point does this well ${p.p != null ? `with probability ${fmtP(p.p)}` : "–"} (corrected q = ${fmtP(p.q)}). In the current window: <b class="num" style="color:var(--ink)">${inWin}</b> ${S.declOnly ? "mainshocks" : "earthquakes"}.</p></div>`;
+    if (p.pr != null) html += `<div class="test"><h4>After the project started ${sigPill(p.pr, p.qr)}</h4>${rateBars(p.nb, p.na, 0, 0, "Before", "After")}
+        <p class="note">Rate ×${p.rr} after the start. Compared with random points over the same dates: p = ${fmtP(p.pr)}, q = ${fmtP(p.qr)}.</p></div>`;
+    if (p.ps != null) html += `<div class="test"><h4>After shut-in ${sigPill(p.ps, p.qs)}</h4>${rateBars(p.nbe, p.nae, 0, 0, "5 yr before", "5 yr after")}
+        <p class="note">Rate ×${p.sr} after the end date. Compared with random points over the same dates: p = ${fmtP(p.ps)}, q = ${fmtP(p.qs)}.</p></div>`;
+    html += `<div class="test src"><h4>Source</h4><p class="note">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(p.src || url)}</a>` : esc(p.src || "No source link")}${p.srcType ? ` · ${esc(p.srcType.replace("_", " "))}` : ""}</p></div>`;
+    el.innerHTML = html;
+  }
+
+  // ---------- table ----------
+  function renderTable() {
+    const d = S.d, q = S.search.trim().toLowerCase();
+    let list = d.ordered.filter((p) => S.types.has(p.type) && (!q || `${p.name} ${p.op ?? ""}`.toLowerCase().includes(q)));
+    const total = list.length; list = list.slice(0, S.limit);
+    $("rows").innerHTML = list.map((p) => {
+      const timing = p.pr != null ? `Start: ${sigPill(p.pr, p.qr)}` : p.ps != null ? `Shut-in: ${sigPill(p.ps, p.qs)}` : '<span class="note">No dates to test</span>';
+      return `<tr data-id="${p.id}" class="${p.id === S.sel ? "on" : ""}"><td class="num">${d.rank.get(p.id)}</td><td><span class="tname"><i style="color:${typeColor(p.type)}"></i>${esc(p.name)}</span></td><td class="num">${p.n ?? 0}</td><td class="num">${fmtP(p.p)}</td><td>${timing}</td></tr>`;
+    }).join("") || `<tr><td colspan="5" class="note">No projects match.</td></tr>`;
+    for (const tr of $("rows").children) if (tr.dataset.id) tr.addEventListener("click", () => { select(+tr.dataset.id, true); $("mapbox").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); });
+    const more = $("more"); more.hidden = total <= S.limit; more.textContent = `Show more (${(total - S.limit).toLocaleString()} left)`;
+  }
+  $("more").addEventListener("click", () => { S.limit += 50; renderTable(); });
+  $("search").addEventListener("input", (e) => { S.search = e.target.value; S.limit = 25; renderTable(); });
+
+  // ---------- layers ----------
+  $("lq").addEventListener("change", (e) => { S.showQ = e.target.checked; drawMap(); });
+  $("ld").addEventListener("change", (e) => { S.declOnly = e.target.checked; drawMap(); renderHist(); renderDossier(); });
+  $("lh").addEventListener("change", (e) => { S.showH = e.target.checked; drawMap(); });
+  $("lr").addEventListener("change", (e) => { S.showR = e.target.checked; drawMap(); });
+  $("lw").addEventListener("change", (e) => { S.showW = e.target.checked; drawMap(); });
+  $("lz").addEventListener("change", (e) => { S.showZ = e.target.checked; hazard.load(() => { hazardNote(); renderLegend(); drawMap(); }); if (!S.showZ) { hazardNote(); renderLegend(); drawMap(); } });
+  function hazardNote() {
+    const el = $("lznote"), r = hazard.meta?.regions[S.key];
+    el.hidden = !S.showZ || !r;
+    if (r) el.innerHTML = `Expected shaking from <b>natural</b> quakes: a 10% chance in 50 years (<a href="https://doi.org/10.5281/zenodo.8409646" target="_blank" rel="noopener noreferrer">GEM 2026</a>). Centre of this area: <b>${(r.centre_pga_g * 100).toFixed(1)}% g</b>${r.centre_pga_g < 0.02 ? ", low, so its many recent quakes are hard to explain naturally" : r.centre_pga_g >= 0.1 ? ", already high, so natural quakes are expected here" : ", moderate"}.`;
+  }
+
+  // Wording for whatever drives seismicity in a region: injection (bbl), gas production (m3) or water level (m).
+  function driverLabel(inj) {
+    if (inj.driver === "gas production") return {
+      title: "Gas production and earthquakes", noun: "gas production", line: "yearly gas production", key: "Gas produced per year",
+      source: (i) => `for the Groningen field (${i.from.slice(0, 4)}–${i.to.slice(0, 4)}),`,
+      max: (v) => `max ${(v / 1e9).toFixed(0)} billion m³/yr produced`,
+    };
+    if (inj.driver === "water level") return {
+      title: "Reservoir level and earthquakes", noun: "the reservoir water level", line: "the yearly average water level", key: "Reservoir level (yearly average)",
+      source: (i) => `for the Koyna reservoir (weekly levels ${i.from.slice(0, 4)}–${i.to.slice(0, 4)}; earlier records and Warna aren't publicly downloadable),`,
+      max: (v) => `level, top = ${v.toFixed(0)} m`,
+    };
+    return {
+      title: "Injection leads earthquakes", noun: "injected volume", line: "yearly injection", key: "Injected volume per year",
+      source: (i) => `across ${i.wells.toLocaleString()} wells (${i.from.slice(0, 4)}–${i.to.slice(0, 4)}),`,
+      max: (v) => `max ${(v / 1e6).toFixed(0)}M bbl/yr injected`,
+    };
+  }
+
+  // ---------- plain-language story ----------
+  const WHAT_IS = {
+    wastewater_injection: "A well that pumps salty wastewater from oil and gas production deep underground.",
+    hydraulic_fracturing: "A well where fluid is pumped in at very high pressure for a few days to crack rock and release oil or gas.",
+    oil_gas_extraction: "An oil or gas field: gas or oil is pulled out of porous rock, lowering the pressure inside it.",
+    gas_storage: "Gas pumped into an underground reservoir in summer and taken out in winter.",
+    reservoir_impoundment: "A dam whose lake adds weight and water pressure to the rock below.",
+    mining: "Salt dissolved and pumped out from underground, leaving caverns.",
+  };
+  // Simple underground cross-sections for each kind of cause. Colours come from theme tokens.
+  function causeSVG(kind) {
+    const c = colors, W = 520, H = 230;
+    const ground = `<rect x="0" y="40" width="${W}" height="${H - 40}" fill="${c.area}"/><line x1="0" y1="40" x2="${W}" y2="40" stroke="${c.lineStrong}" stroke-width="2"/>`;
+    const layers = [90, 135, 175].map((y, i) => `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${c.line}" stroke-width="${i === 2 ? 2 : 1}"/>`).join("") +
+      `<text x="8" y="${H - 10}" font-size="11" fill="${c.muted}">basement rock</text>`;
+    const fault = `<line x1="380" y1="110" x2="440" y2="${H}" stroke="${c.ink}" stroke-width="2.5"/><text x="446" y="${H - 14}" font-size="11" fill="${c.ink}">fault</text>`;
+    const star = (x, y) => `<path d="M${x} ${y - 11} L${x + 3} ${y - 3} L${x + 11} ${y - 3} L${x + 5} ${y + 2} L${x + 7} ${y + 10} L${x} ${y + 5} L${x - 7} ${y + 10} L${x - 5} ${y + 2} L${x - 11} ${y - 3} L${x - 3} ${y - 3} Z" fill="${c.quake}"/>`;
+    const arrows = (pts, col) => pts.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" marker-end="url(#ah)"/>`).join("");
+    const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${c.ww}"/></marker></defs>`;
+    let body = "";
+    if (kind === "disposal") body = `<rect x="140" y="18" width="14" height="22" fill="${c.ink}"/><text x="160" y="30" font-size="11" fill="${c.ink}">disposal well</text>
+      <line x1="147" y1="40" x2="147" y2="168" stroke="${c.ww}" stroke-width="4"/>
+      <rect x="0" y="150" width="${W}" height="25" fill="${c.ww}" opacity="0.15"/><text x="8" y="166" font-size="11" fill="${c.ww}">deep layer (e.g. Arbuckle)</text>
+      ${arrows([[160, 162, 230, 162], [230, 162, 300, 170], [300, 170, 375, 165]], c.ww)}<text x="200" y="150" font-size="11" fill="${c.ww}">pressure spreads</text>${star(415, 182)}`;
+    else if (kind === "extraction") body = `<rect x="180" y="18" width="14" height="22" fill="${c.ink}"/><text x="200" y="30" font-size="11" fill="${c.ink}">gas well</text>
+      <line x1="187" y1="40" x2="187" y2="140" stroke="${c.ww}" stroke-width="4"/>
+      <rect x="0" y="135" width="${W}" height="40" fill="${c.og}" opacity="0.22"/><text x="8" y="160" font-size="11" fill="${c.ink}">gas reservoir (~3 km down)</text>
+      ${arrows([[187, 132, 187, 60]], c.ww)}<text x="196" y="95" font-size="11" fill="${c.ww}">gas out</text>
+      ${arrows([[270, 125, 270, 145], [320, 125, 320, 145]], c.ww)}<text x="250" y="120" font-size="11" fill="${c.muted}">rock compacts</text>${star(400, 152)}`;
+    else if (kind === "reservoir") body = `<path d="M60 40 Q200 95 340 40 Z" fill="${c.ww}" opacity="0.45"/><text x="150" y="58" font-size="11" fill="${c.ink}">reservoir lake</text>
+      <rect x="338" y="18" width="12" height="24" fill="${c.ink}"/><text x="356" y="30" font-size="11" fill="${c.ink}">dam</text>
+      ${arrows([[200, 75, 200, 120], [250, 72, 290, 150], [150, 72, 130, 120]], c.ww)}<text x="215" y="110" font-size="11" fill="${c.ww}">weight + water seeps down</text>${star(410, 170)}`;
+    return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cross-section showing how this activity can trigger an earthquake on a fault">${defs}${ground}${layers}${body}${fault}</svg>`;
+  }
+  const feels = (m) => m >= 6 ? "can be destructive" : m >= 5 ? "can damage buildings near the center" : m >= 4 ? "rattles windows and dishes" : m >= 3 ? "felt indoors nearby" : "rarely felt";
+  function renderStory() {
+    const s = S.d.story;
+    if (!s) { $("cause").innerHTML = ""; $("bigquakes").innerHTML = ""; return; }
+    $("cause").innerHTML = `<span class="label">The cause, in plain words</span><h3>${esc(s.title)}</h3>${causeSVG(s.cause)}
+      <p>${esc(s.how)}</p><p class="analogy">${esc(s.analogy)}</p><p>${esc(s.why)}</p>`;
+    $("bigquakes").innerHTML = s.quakes.map((q, i) => `<button class="qbtn" data-i="${i}"><span class="qmag">M${q.mag.toFixed(1)}<small>${q.date.slice(0, 4)}</small></span>
+      <span class="qtitle">${esc(q.place)} · ${new Date(q.date + "T00:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</span>
+      <span class="qnote">${esc(q.note)} <i>At M${q.mag.toFixed(1)}, shaking ${feels(q.mag)}; it started about ${Math.round(q.depth)} km down.</i></span></button>`).join("");
+    for (const b of $("bigquakes").children) b.addEventListener("click", () => {
+      const q = s.quakes[+b.dataset.i], y = +q.date.slice(0, 4);
+      stopPlay();
+      S.focus = q;
+      if (y >= S.d.years[0] && y <= S.d.years[1]) setWindow(y, y);
+      S.view.fitted = false; S.view.x = q.lon * S.view.c; S.view.y = -q.lat; S.view.k = Math.max(S.view.k0 * 3, S.view.k); clampView();
+      drawMap();
+      $("mapbox").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+  }
+
+  // ---------- early-warning backtest ----------
+  function renderEW() {
+    const d = S.d, w = d.watch, el = $("ew");
+    $("lrlabel").textContent = d.recent?.length ? `Live: last 90 days (${d.recent.length} events to ${d.recent.at(-1)[0]})` : "Live: last 90 days (none)";
+    $("lwlabel").textContent = w ? `Watch areas: chance of M${w.target}+ in ${w.horizonDays} days (data to ${w.asOf})` : "Watch areas (not available)";
+    if (!w) { el.innerHTML = ""; return; }
+    const names = { activity: "Past-year activity", rate_jump: "Rate jump (90 d vs prior year)", b_drop: "b-value drop", foreshock: "Recent foreshock (largest M, 30 d)", inj_12m: "Injected volume nearby (12 mo)", inj_change: "Injection trend (6 mo vs prior 12)" };
+    const inj = d.injection;
+    const verdict = (r) => r.indicator === "activity" ? '<span class="pill sig">Baseline</span>' : r.auc_within_activity >= 0.6 ? '<span class="pill nom">Adds a little</span>' : r.auc_within_activity >= 0.55 ? '<span class="pill ns">Weak</span>' : '<span class="pill ns">Adds nothing</span>';
+    const top = w.cells[0];
+    el.innerHTML = `<h2>Early-warning check</h2>
+      <p class="note">Backtest ${w.fromYear}–${w.asOf.slice(0, 4)}${w.indicators.some((i) => i.indicator.startsWith("inj")) ? ", limited to months with injection data" : ""}: in ${w.cellMonths.toLocaleString()} cell-months (${w.cellKm} km cells), ${w.nTargets} were followed by an M${w.target}+ within ${w.horizonDays} days (typical chance ${(100 * w.baseRate).toFixed(2)}%). Which signals warned in advance?</p>
+      <div class="scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>Signal</th><th class="num">AUC</th><th class="num">Beyond activity</th><th class="num">Caught*</th></tr></thead><tbody>
+      ${w.indicators.map((r) => `<tr style="cursor:default"><td>${names[r.indicator]}<br>${verdict(r)}</td><td class="num">${(+r.auc).toFixed(2)}</td><td class="num">${r.auc_within_activity == null ? "–" : (+r.auc_within_activity).toFixed(2)}</td><td class="num">${Math.round(100 * r.share_caught)}%</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="note">AUC 0.5 = no better than chance. "Beyond activity" compares places that were equally busy. *Share of larger quakes warned about if alarms go to the top 5% of cell-months.</p>
+      ${inj ? (() => {
+        const dl = driverLabel(inj), b = inj.best_changes, sig = b.p < 0.05;
+        return `<p class="note"><b style="color:var(--ink)">${dl.title}:</b> ${dl.source(inj)} year-over-year changes in ${dl.noun} ${sig ? `are followed by matching changes in earthquakes (M${inj.mc}+) about <b style="color:var(--ink)">${b.lag} months</b> later` : `show no reliable link to later changes in earthquakes (M${inj.mc}+)`} (r = ${b.changes.toFixed(2)}, shuffled-year p = ${b.p < 0.001 ? "< 0.001" : b.p.toFixed(3)}). The blue line on the timeline shows ${dl.line}.</p>`;
+      })() : ""}
+      ${top ? `<p class="note"><b style="color:var(--ink)">Now:</b> the highest-ranked area (${top.lat.toFixed(2)}, ${top.lon.toFixed(2)}) has a ${(100 * top.score).toFixed(1)}% historical chance of an M${w.target}+ in the next ${w.horizonDays} days. That is ${(top.score / w.baseRate).toFixed(0)}× the typical rate, but still unlikely. This is a forecast of chances, not a prediction.</p>` : ""}`;
+  }
+
+  function renderAll() { renderLegend(); drawMap(); renderHist(); renderDossier(); renderTable(); renderEW(); renderStory(); }
+  const rerender = () => { readColors(); if (S.d) { renderChips(); renderAll(); } };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+  new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  // Refit on resize until the viewer pans or zooms; after that keep their view.
+  new ResizeObserver(() => { if (!S.d) return; if (!S.view || S.view.fitted) fitView(); else resize(); drawMap(); renderHist(); }).observe($("mapbox"));
+  window.addEventListener("hashchange", loadRegion);
+  readColors();
+  document.fonts?.ready.then(() => S.d && drawMap());
+  loadRegion();
+})();
+</script>
+
+<script>
+// ---------- worldwide candidates: independent of the region tabs ----------
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const STATUS = [
+    ["under investigation", "Under investigation", "--warn", "Scientists or regulators are studying or have proposed a human link, but nothing is official yet."],
+    ["plausible, not studied", "Plausible, not studied", "--t-gs", "Human activity that could trigger quakes is nearby, but nobody has published a study."],
+    ["already linked", "Linked by officials", "--t-ww", "A national agency or official body attributes it to human activity, but no peer-reviewed study is out yet and HiQuake doesn't list it."],
+    ["likely natural", "Likely natural", "--none", "The evidence points to natural causes: tectonics, volcanic activity or aftershocks."],
+    ["not yet researched", "Not yet researched", "--line-strong", "Research for this cluster hasn't finished."],
+  ];
+  const W = { d: null, view: null, sel: null, hover: null, showZ: false, show: new Set(STATUS.map((s) => s[0])) };
+  let col = {};
+  const readCol = () => {
+    const cs = getComputedStyle(document.documentElement), g = (v) => cs.getPropertyValue(v).trim();
+    col = { ink: g("--ink"), muted: g("--muted"), line: g("--line"), lineStrong: g("--line-strong"), surface: g("--surface"), area: g("--area"), quake: g("--quake"), accent: g("--accent"), accentSoft: g("--accent-soft"), grid: g("--grid"), outside: g("--outside") };
+    for (const [k, , v] of STATUS) col[k] = g(v);
+  };
+  const statusOf = (r) => STATUS.find((s) => s[0] === r.status) ?? STATUS[4];
+
+  const cv = $("wmap"), ctx = cv.getContext("2d");
+  let Wd = 0, Hd = 0;
+  function resize() { const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; Wd = r.width; Hd = r.height; cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  // World extent: latitudes 75°S-85°N, shaded light grey beyond. Longitude wraps around like a globe: the map repeats
+  // east and west, so you can pan across the 180° line (Alaska, Fiji, the Aleutians) without hitting an edge.
+  const LAT_S = -75, LAT_N = 85, W_MIN_ZOOM = 0.7;
+  function fit() { resize(); const k = Math.max(Wd / 360, Hd / (LAT_N - LAT_S)); W.view = { x: 0, y: -5, k, k0: k, fitted: true }; wclamp(); }
+  function wclamp() {
+    const v = W.view; v.k = Math.max(v.k, v.k0 * W_MIN_ZOOM);
+    v.x = ((((v.x + 180) % 360) + 360) % 360) - 180; // wrap
+    v.y = Math.min(-LAT_S, Math.max(-LAT_N, v.y)); // y is minus latitude
+  }
+  let OFF = 0; // longitude shift of the copy being drawn (0, ±360, ...)
+  const px = (lon, lat) => [(lon + OFF - W.view.x) * W.view.k + Wd / 2, (-lat - W.view.y) * W.view.k + Hd / 2];
+  const toWorld = (sx, sy) => [(sx - Wd / 2) / W.view.k + W.view.x, -((sy - Hd / 2) / W.view.k + W.view.y)];
+
+  function draw() {
+    if (!W.d || !Wd || !W.view?.k) return; // hidden: nothing to draw
+    const d = W.d;
+    // light grey beyond the edges of the world, white on it
+    ctx.fillStyle = col.outside; ctx.fillRect(0, 0, Wd, Hd);
+    OFF = 0; { const b = px(0, LAT_N)[1], e = px(0, LAT_S)[1]; ctx.fillStyle = col.surface; ctx.fillRect(0, b, Wd, e - b); }
+    window.graticule?.(ctx, Wd, Hd, col, (sx) => toWorld(sx, 0)[0], (sy) => toWorld(0, sy)[1], (lo) => px(lo, 0)[0], (la) => px(0, la)[1]);
+    if (W.showZ) for (let o = Math.floor((toWorld(0, 0)[0] + 180) / 360); o <= Math.floor((toWorld(Wd, 0)[0] + 180) / 360); o++) { OFF = o * 360; hazard.draw(ctx, hazard.meta?.world, px, draw); }
+    OFF = 0;
+    // draw every copy of the world that shows in the box
+    const lon0 = toWorld(0, 0)[0] - 30, lon1 = toWorld(Wd, 0)[0] + 30;
+    for (let o = Math.floor((lon0 + 180) / 360); o <= Math.floor((lon1 + 180) / 360); o++) { OFF = o * 360; drawCopy(d); }
+    OFF = 0;
+  }
+  function drawCopy(d) {
+    // lift the pen where a line jumps across the 180° meridian, so it doesn't streak across the map
+    const line = (pts) => { ctx.beginPath(); pts.forEach(([lo, la], i) => { const [x, y] = px(lo, la); (i && Math.abs(lo - pts[i - 1][0]) < 180) ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
+    ctx.strokeStyle = col.lineStrong; ctx.lineWidth = 0.8; d.world.forEach(line);
+    // plate boundaries: where most natural earthquakes happen
+    ctx.strokeStyle = col.quake; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+    d.plates.forEach(line);
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    // this project's four study regions
+    ctx.strokeStyle = col.accent; ctx.lineWidth = 1.5;
+    for (const s of d.study) { const [a, b] = px(s.bbox.minLon, s.bbox.maxLat), [c, e] = px(s.bbox.maxLon, s.bbox.minLat); ctx.strokeRect(a, b, c - a, e - b); }
+    // known induced cases (HiQuake)
+    ctx.fillStyle = col.ink; ctx.globalAlpha = 0.35;
+    for (const [la, lo] of d.hq) { const [x, y] = px(lo, la); ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+    ctx.globalAlpha = 1;
+    // other flagged clusters (screened out or not researched)
+    ctx.strokeStyle = col.muted; ctx.lineWidth = 1;
+    for (const [la, lo] of d.others) { const [x, y] = px(lo, la); ctx.beginPath(); ctx.arc(x, y, 2.8, 0, 7); ctx.stroke(); }
+    // researched candidates
+    const zoom = Math.min(2, Math.max(1, Math.sqrt(W.view.k / W.view.k0)));
+    for (const r of d.researched) {
+      if (!W.show.has(statusOf(r)[0])) continue;
+      const [x, y] = px(r.lon, r.lat), on = r.id === W.sel || r.id === W.hover;
+      const rad = (5 + Math.min(6, Math.log2(r.recent + 1))) * zoom;
+      ctx.fillStyle = col[statusOf(r)[0]]; ctx.strokeStyle = on ? col.ink : col.surface; ctx.lineWidth = on ? 2.5 : 1.5;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); ctx.stroke(); // no name labels: the map stays clean; names show on hover
+    }
+  }
+  function legend() {
+    $("wlegend").innerHTML = `<span><svg width="14" height="8"><path d="M0 4 H14" stroke="${col.quake}" stroke-dasharray="4 3" opacity="0.6"/></svg> Plate boundary (natural quakes)</span>
+      <span><svg width="12" height="12"><rect x="4" y="4" width="4" height="4" fill="${col.ink}" opacity="0.5"/></svg> Known human-caused case (HiQuake)</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="none" stroke="${col.muted}"/></svg> Other new cluster (screened out)</span>
+      <span><svg width="12" height="12"><rect x="1" y="2" width="10" height="8" fill="none" stroke="${col.accent}" stroke-width="1.5"/></svg> This project's study regions</span>${W.showZ ? `<span>${hazard.key()}</span>` : ""}`;
+  }
+  function chips() {
+    const counts = {}; for (const r of W.d.researched) counts[statusOf(r)[0]] = (counts[statusOf(r)[0]] ?? 0) + 1;
+    $("wchips").innerHTML = STATUS.filter(([k]) => counts[k]).map(([k, label, v]) => `<button class="wchip" data-k="${k}" aria-pressed="${W.show.has(k)}"><span class="dot" style="background:var(${v})"></span>${label} <span class="mono">${counts[k]}</span></button>`).join("");
+    for (const b of $("wchips").children) b.addEventListener("click", () => { const k = b.dataset.k; W.show.has(k) ? W.show.delete(k) : W.show.add(k); b.setAttribute("aria-pressed", String(W.show.has(k))); draw(); cards(); });
+  }
+  function yearBars(by) {
+    const ys = Object.keys(by).map(Number), y0 = Math.min(2012, ...ys), y1 = Math.max(...ys), max = Math.max(...Object.values(by)), n = y1 - y0 + 1, w = 300, h = 56;
+    let s = `<svg viewBox="0 0 ${w} ${h + 14}" style="width:100%;height:auto" role="img" aria-label="Earthquakes per year">`;
+    for (let i = 0; i < n; i++) { const v = by[y0 + i] ?? 0, bh = (v / max) * h, bw = w / n; s += `<rect x="${i * bw + 1}" y="${h - bh}" width="${Math.max(1, bw - 2)}" height="${bh}" fill="${col.quake}"><title>${y0 + i}: ${v}</title></rect>`; }
+    s += `<text x="0" y="${h + 12}" font-size="10" fill="${col.muted}" font-family="IBM Plex Mono, monospace">${y0}</text><text x="${w}" y="${h + 12}" font-size="10" text-anchor="end" fill="${col.muted}" font-family="IBM Plex Mono, monospace">${y1}</text></svg>`;
+    return s;
+  }
+  function detail() {
+    const r = W.d.researched.find((x) => x.id === W.sel), el = $("wdetail");
+    if (!r) { el.innerHTML = `<h2>Cluster</h2><p class="note">Click a coloured circle on the map or a card below.</p>`; return; }
+    const st = statusOf(r), mag = r.catalog.startsWith("World") ? "M4+" : "M2.5+";
+    const srcs = (r.sources ?? []).filter((s) => /^https?:\/\//.test(s.url ?? ""));
+    el.innerHTML = `<h2>${esc(r.id)} · selected cluster</h2><h3 style="font-size:19px;margin:0">${esc(r.name)}</h3>
+      <div class="meta"><span class="pill" style="color:var(${st[2]});border-color:var(${st[2]})">● ${st[1]}</span>${r.confidence ? `<span class="pill">confidence: ${esc(r.confidence)}</span>` : ""}</div>
+      ${r.plain ? `<p style="margin:0">${esc(r.plain)}</p>` : `<p class="note">${st[3]}</p>`}
+      <div class="test"><h4>What changed</h4><p class="note"><b style="color:var(--ink)">${r.recent}</b> ${mag} quakes since 2012, against <b style="color:var(--ink)">${r.expected}</b> expected from 2000–2011 (${r.ratio}×). Largest: M${r.largest_m} on ${r.largest_date}. Typical depth ${r.depth ?? "?"} km; ${r.plate_km.toLocaleString()} km from the nearest plate boundary.</p>${yearBars(r.by_year)}</div>
+      ${r.activities?.length ? `<div class="test"><h4>Human activity nearby</h4><ul>${r.activities.map((a) => `<li><b>${esc(a.type)}</b>: ${esc(a.name)}${a.distance_km != null ? `, ~${esc(a.distance_km)} km` : ""}${a.since ? `, since ${esc(a.since)}` : ""}</li>`).join("")}</ul></div>` : ""}
+      ${r.evidence ? `<div class="test"><h4>Evidence</h4><p class="note">${esc(r.evidence)}</p></div>` : ""}
+      ${srcs.length ? `<div class="test src"><h4>Sources</h4><ul>${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>${s.year ? ` (${esc(s.year)})` : ""}</li>`).join("")}</ul></div>` : ""}`;
+  }
+  function cards() {
+    const groups = STATUS.map(([k, label, v, desc]) => ({ k, label, v, desc, items: W.d.researched.filter((r) => statusOf(r)[0] === k && W.show.has(k)) })).filter((g) => g.items.length);
+    $("wcards").innerHTML = groups.map((g) => `<div class="wgroup"><h3><span class="dot" style="background:var(${g.v})"></span>${g.label} <span class="note" style="font-weight:400">${g.desc}</span></h3><div class="wcards">${g.items.map((r) =>
+      `<button class="wcard${r.id === W.sel ? " on" : ""}" data-id="${r.id}"><h4>${esc(r.name)}</h4><span class="note">${r.recent} quakes vs ${r.expected} expected · largest M${r.largest_m} (${r.largest_date.slice(0, 4)})</span>${r.activities?.[0] ? `<span class="note">Nearby: ${esc(r.activities[0].type)}, ${esc(r.activities[0].name)}</span>` : ""}</button>`).join("")}</div></div>`).join("");
+    for (const b of document.querySelectorAll(".wcard")) b.addEventListener("click", () => select(b.dataset.id, true));
+  }
+  function select(id, center) {
+    W.sel = id;
+    const r = W.d.researched.find((x) => x.id === id);
+    if (center && r) { W.view.fitted = false; W.view.x = r.lon; W.view.y = -r.lat; W.view.k = Math.max(W.view.k, W.view.k0 * 4); wclamp(); $("worldbox").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
+    draw(); detail(); cards();
+  }
+  function hit(sx, sy) {
+    let best = null, bd = 14 * 14;
+    for (const r of W.d.researched) { if (!W.show.has(statusOf(r)[0])) continue; for (const o of [-360, 0, 360]) { OFF = o; const [x, y] = px(r.lon, r.lat), dd = (x - sx) ** 2 + (y - sy) ** 2; if (dd < bd) { bd = dd; best = r.id; } } } OFF = 0;
+    return best;
+  }
+  let drag = null;
+  cv.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, vx: W.view.x, vy: W.view.y, moved: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", (e) => {
+    if (!W.d) return;
+    const rc = cv.getBoundingClientRect(), sx = e.clientX - rc.left, sy = e.clientY - rc.top;
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; if (drag.moved) { W.view.fitted = false; W.view.x = drag.vx - dx / W.view.k; W.view.y = drag.vy - dy / W.view.k; wclamp(); $("wtip").hidden = true; draw(); return; } }
+    const h = hit(sx, sy), tip = $("wtip");
+    if (h !== W.hover) { W.hover = h; draw(); }
+    if (h) { const r = W.d.researched.find((x) => x.id === h); tip.innerHTML = `<b>${esc(r.name)}</b><br>${statusOf(r)[1]} · ${r.recent} quakes since 2012 (${r.ratio}× normal)`; tip.style.left = sx + "px"; tip.style.top = sy + "px"; tip.hidden = false; cv.style.cursor = "pointer"; }
+    else {
+      const [lon, lat] = toWorld(sx, sy), near = W.d.others.find(([la, lo]) => Math.abs(la - lat) * W.view.k < 5 && Math.abs(((((lo - lon + 180) % 360) + 360) % 360) - 180) * W.view.k < 5);
+      if (near) { tip.innerHTML = `${esc(near[5])}<br>${near[3]} quakes since 2012 · screened out: ${esc(near[2])}`; tip.style.left = sx + "px"; tip.style.top = sy + "px"; tip.hidden = false; } else tip.hidden = true;
+      cv.style.cursor = "";
+    }
+  });
+  cv.addEventListener("pointerup", (e) => { if (drag && !drag.moved) { const rc = cv.getBoundingClientRect(), h = hit(e.clientX - rc.left, e.clientY - rc.top); if (h) select(h, false); } drag = null; });
+  cv.addEventListener("pointerleave", () => { $("wtip").hidden = true; if (W.hover) { W.hover = null; draw(); } });
+  const zoomAt = (sx, sy, f) => { const [lon, lat] = toWorld(sx, sy); W.view.fitted = false; W.view.k = Math.min(W.view.k0 * 60, Math.max(W.view.k0 * W_MIN_ZOOM, W.view.k * f)); W.view.x = lon - (sx - Wd / 2) / W.view.k; W.view.y = -lat - (sy - Hd / 2) / W.view.k; wclamp(); draw(); };
+  cv.addEventListener("wheel", (e) => { e.preventDefault(); const rc = cv.getBoundingClientRect(); zoomAt(e.clientX - rc.left, e.clientY - rc.top, e.deltaY < 0 ? 1.3 : 0.77); }, { passive: false });
+  $("wzin").addEventListener("click", () => zoomAt(Wd / 2, Hd / 2, 1.6));
+  $("wzout").addEventListener("click", () => zoomAt(Wd / 2, Hd / 2, 1 / 1.6));
+  $("wzfit").addEventListener("click", () => { fit(); draw(); });
+  $("wz").addEventListener("change", (e) => {
+    W.showZ = e.target.checked;
+    const done = () => { const n = $("wznote"); n.hidden = !W.showZ; n.innerHTML = 'Expected shaking from <b>natural</b> quakes: a 10% chance in 50 years (<a href="https://doi.org/10.5281/zenodo.8409646" target="_blank" rel="noopener noreferrer">GEM 2026</a>, CC BY-NC-SA). A busy cluster in a pale area is a red flag.'; legend(); draw(); };
+    W.showZ ? hazard.load(done) : done();
+  });
+  new ResizeObserver(() => { if (!W.d) return; if (W.view?.fitted) fit(); else resize(); draw(); }).observe($("worldbox"));
+  const rerender = () => { readCol(); if (W.d) { legend(); chips(); draw(); detail(); cards(); } };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+  new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  readCol();
+  fetch("data/global.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    W.d = d; $("wloading").hidden = true; window.renderWorldRefs?.(d.researched);
+    window.__worldFreshness = d.freshness; window.renderStamp?.();
+    const order = ["under investigation", "plausible, not studied", "already linked", "likely natural", "not yet researched"];
+    W.sel = [...d.researched].sort((a, b) => order.indexOf(statusOf(a)[0]) - order.indexOf(statusOf(b)[0]) || b.ratio - a.ratio)[0]?.id ?? null;
+    fit(); legend(); chips(); draw(); detail(); cards();
+  }).catch(() => { $("wloading").textContent = "Could not load the world data. Reload the page to try again."; });
+})();
+</script>
