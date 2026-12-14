@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/images/generations",
+  "body": {
+    "model": "gpt-image-2",
+    "prompt": "main character of a story",
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  }
+}
