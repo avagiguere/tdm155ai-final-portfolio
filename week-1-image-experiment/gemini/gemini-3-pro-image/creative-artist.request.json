@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "path": "/v1beta/models/gemini-3-pro-image:generateContent",
+  "body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "a creative artist working in theatre dance and media"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "responseModalities": [
+        "TEXT",
+        "IMAGE"
+      ]
+    }
+  }
+}
