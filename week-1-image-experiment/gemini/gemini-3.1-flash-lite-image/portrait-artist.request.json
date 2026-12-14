@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "path": "/v1beta/models/gemini-3.1-flash-lite-image:generateContent",
+  "body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "portrait of an artist"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "responseModalities": [
+        "TEXT",
+        "IMAGE"
+      ]
+    }
+  }
+}
