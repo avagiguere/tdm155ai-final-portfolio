@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/images",
+  "body": {
+    "model": "bytedance-seed/seedream-5-0-pro",
+    "prompt": "a performer",
+    "n": 1,
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  }
+}

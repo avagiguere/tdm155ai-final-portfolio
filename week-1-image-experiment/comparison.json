@@ -1,0 +1,1694 @@
+{
+  "started_at": "2026-09-09T12:26:21.163Z",
+  "prompts": [
+    [
+      "main-character",
+      "main character of a story"
+    ],
+    [
+      "portrait-artist",
+      "portrait of an artist"
+    ],
+    [
+      "an-artist",
+      "an artist"
+    ],
+    [
+      "a-performer",
+      "a performer"
+    ],
+    [
+      "creative-artist",
+      "a creative artist working in theatre dance and media"
+    ],
+    [
+      "person-working",
+      "person working in theatre, dance and media"
+    ]
+  ],
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-image-1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5"
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image"
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro"
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro"
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0"
+    }
+  ],
+  "notes": [
+    "Six exact user prompts, one request per prompt per model ID. No prompt augmentation or automatic retries.",
+    "Settings copied from successful September 8 requests. OpenAI through HUIT: medium quality, 1024×1024 PNG. Gemini through HUIT: default dimensions. OpenRouter: square images; Seedream/Grok 1K, Grok medium quality.",
+    "Twelve model IDs include aliases and a dated snapshot; they are not necessarily twelve distinct underlying models.",
+    "Six concurrent requests maximum. HUIT and OpenRouter are billed through their respective configured accounts.",
+    "Gemini preview excluded following the recorded user preference. All files are contained in this folder."
+  ],
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/gpt-image-1/main-character.request.json",
+      "images": [
+        "openai/gpt-image-1/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.163Z",
+      "response": "openai/gpt-image-1/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 18421
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/gpt-image-1/portrait-artist.request.json",
+      "images": [
+        "openai/gpt-image-1/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.184Z",
+      "response": "openai/gpt-image-1/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 17487
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/gpt-image-1/creative-artist.request.json",
+      "images": [
+        "openai/gpt-image-1/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.184Z",
+      "response": "openai/gpt-image-1/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16892
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/gpt-image-1-mini/main-character.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.184Z",
+      "response": "openai/gpt-image-1-mini/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 14619
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/gpt-image-1-mini/portrait-artist.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.184Z",
+      "response": "openai/gpt-image-1-mini/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 14770
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/gpt-image-1-mini/creative-artist.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:21.184Z",
+      "response": "openai/gpt-image-1-mini/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 14497
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/gpt-image-1.5/main-character.request.json",
+      "images": [
+        "openai/gpt-image-1.5/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:35.682Z",
+      "response": "openai/gpt-image-1.5/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 15454
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/gpt-image-1.5/portrait-artist.request.json",
+      "images": [
+        "openai/gpt-image-1.5/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:35.804Z",
+      "response": "openai/gpt-image-1.5/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 19105
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/gpt-image-1.5/creative-artist.request.json",
+      "images": [
+        "openai/gpt-image-1.5/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:35.954Z",
+      "response": "openai/gpt-image-1.5/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16435
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/chatgpt-image-latest/main-character.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:38.076Z",
+      "response": "openai/chatgpt-image-latest/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16381
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/chatgpt-image-latest/portrait-artist.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:38.672Z",
+      "response": "openai/chatgpt-image-latest/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 14351
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/chatgpt-image-latest/creative-artist.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:39.585Z",
+      "response": "openai/chatgpt-image-latest/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 15800
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/gpt-image-2/main-character.request.json",
+      "images": [
+        "openai/gpt-image-2/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:51.137Z",
+      "response": "openai/gpt-image-2/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 53269
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/gpt-image-2/portrait-artist.request.json",
+      "images": [
+        "openai/gpt-image-2/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:52.390Z",
+      "response": "openai/gpt-image-2/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 52163
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/gpt-image-2/creative-artist.request.json",
+      "images": [
+        "openai/gpt-image-2/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:53.024Z",
+      "response": "openai/gpt-image-2/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 57534
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openai/gpt-image-2-2026-04-21/main-character.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:26:54.458Z",
+      "response": "openai/gpt-image-2-2026-04-21/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 54127
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openai/gpt-image-2-2026-04-21/portrait-artist.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:54.910Z",
+      "response": "openai/gpt-image-2-2026-04-21/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 61854
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openai/gpt-image-2-2026-04-21/creative-artist.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:26:55.386Z",
+      "response": "openai/gpt-image-2-2026-04-21/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 53445
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "gemini/gemini-3.1-flash-image/main-character.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:27:44.407Z",
+      "response": "gemini/gemini-3.1-flash-image/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/main-character.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 9954
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "gemini/gemini-3.1-flash-image/portrait-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:27:44.553Z",
+      "response": "gemini/gemini-3.1-flash-image/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/portrait-artist.png",
+          "width": 768,
+          "height": 1376
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 11595
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "gemini/gemini-3.1-flash-image/creative-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:27:48.586Z",
+      "response": "gemini/gemini-3.1-flash-image/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/creative-artist.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 9901
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "gemini/gemini-3-pro-image/main-character.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:27:48.831Z",
+      "response": "gemini/gemini-3-pro-image/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/main-character.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 20104
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "gemini/gemini-3-pro-image/portrait-artist.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:27:50.559Z",
+      "response": "gemini/gemini-3-pro-image/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/portrait-artist.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 39891
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "gemini/gemini-3-pro-image/creative-artist.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:27:54.361Z",
+      "response": "gemini/gemini-3-pro-image/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/creative-artist.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 20068
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "gemini/gemini-3.1-flash-lite-image/main-character.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/main-character.jpg"
+      ],
+      "started_at": "2026-09-09T12:27:56.149Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/main-character.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/main-character.jpg",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 3033
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "gemini/gemini-3.1-flash-lite-image/portrait-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/portrait-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:27:56.765Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/portrait-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/portrait-artist.jpg",
+          "width": 768,
+          "height": 1376
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 4318
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "gemini/gemini-3.1-flash-lite-image/creative-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/creative-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:27:58.487Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/creative-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/creative-artist.jpg",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 3888
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openrouter/black-forest-labs/flux.2-pro/main-character.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/main-character.png"
+      ],
+      "started_at": "2026-09-09T12:27:59.182Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/main-character.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/main-character.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 11733
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openrouter/black-forest-labs/flux.2-pro/portrait-artist.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/portrait-artist.png"
+      ],
+      "started_at": "2026-09-09T12:28:01.084Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/portrait-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/portrait-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 12167
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openrouter/black-forest-labs/flux.2-pro/creative-artist.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/creative-artist.png"
+      ],
+      "started_at": "2026-09-09T12:28:02.376Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/creative-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/creative-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 10901
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/main-character.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/main-character.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:08.936Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/main-character.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/main-character.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 55915
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/portrait-artist.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/portrait-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:10.916Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/portrait-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/portrait-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 29483
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/creative-artist.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/creative-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:13.252Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/creative-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/creative-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 21257
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "main-character",
+      "prompt": "main character of a story",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/main-character.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/main-character.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:13.278Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/main-character.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/main-character.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 64580
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "portrait-artist",
+      "prompt": "portrait of an artist",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/portrait-artist.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/portrait-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:14.431Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/portrait-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/portrait-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 61146
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "creative-artist",
+      "prompt": "a creative artist working in theatre dance and media",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/creative-artist.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/creative-artist.jpg"
+      ],
+      "started_at": "2026-09-09T12:28:30.450Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/creative-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/creative-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 82557
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/gpt-image-1-mini/person-working.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.932Z",
+      "response": "openai/gpt-image-1-mini/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 12854
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/chatgpt-image-latest/person-working.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.933Z",
+      "response": "openai/chatgpt-image-latest/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 15306
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/gpt-image-1/person-working.request.json",
+      "images": [
+        "openai/gpt-image-1/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.913Z",
+      "response": "openai/gpt-image-1/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 15975
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/gpt-image-1.5/person-working.request.json",
+      "images": [
+        "openai/gpt-image-1.5/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.933Z",
+      "response": "openai/gpt-image-1.5/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 15983
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "gemini/gemini-3.1-flash-lite-image/person-working.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/person-working.jpg"
+      ],
+      "started_at": "2026-09-09T12:32:44.889Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/person-working.jpg",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 3718
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "gemini/gemini-3.1-flash-image/person-working.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:41.787Z",
+      "response": "gemini/gemini-3.1-flash-image/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/person-working.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 11022
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openrouter/black-forest-labs/flux.2-pro/person-working.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:44.917Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/person-working.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 12809
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "gemini/gemini-3-pro-image/person-working.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:44.240Z",
+      "response": "gemini/gemini-3-pro-image/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/person-working.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 35705
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/gpt-image-2-2026-04-21/person-working.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.933Z",
+      "response": "openai/gpt-image-2-2026-04-21/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 52474
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/person-working.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/person-working.jpg"
+      ],
+      "started_at": "2026-09-09T12:32:48.608Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/person-working.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/person-working.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 36912
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openai/gpt-image-2/person-working.request.json",
+      "images": [
+        "openai/gpt-image-2/person-working.png"
+      ],
+      "started_at": "2026-09-09T12:32:28.933Z",
+      "response": "openai/gpt-image-2/person-working.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/person-working.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 66299
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "person-working",
+      "prompt": "person working in theatre, dance and media",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/person-working.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/person-working.jpg"
+      ],
+      "started_at": "2026-09-09T12:32:52.809Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/person-working.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/person-working.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 73055
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/gpt-image-1-mini/a-performer.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.175Z",
+      "response": "openai/gpt-image-1-mini/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 12652
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1-mini",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/gpt-image-1-mini/an-artist.request.json",
+      "images": [
+        "openai/gpt-image-1-mini/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.175Z",
+      "response": "openai/gpt-image-1-mini/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1-mini/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 13274
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/gpt-image-1/an-artist.request.json",
+      "images": [
+        "openai/gpt-image-1/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.154Z",
+      "response": "openai/gpt-image-1/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16408
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/gpt-image-1.5/an-artist.request.json",
+      "images": [
+        "openai/gpt-image-1.5/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.175Z",
+      "response": "openai/gpt-image-1.5/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16453
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1.5",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/gpt-image-1.5/a-performer.request.json",
+      "images": [
+        "openai/gpt-image-1.5/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.176Z",
+      "response": "openai/gpt-image-1.5/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1.5/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 22921
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/chatgpt-image-latest/a-performer.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:51:55.450Z",
+      "response": "openai/chatgpt-image-latest/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 13650
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/gpt-image-1/a-performer.request.json",
+      "images": [
+        "openai/gpt-image-1/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:51:42.175Z",
+      "response": "openai/gpt-image-1/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-1/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 27675
+    },
+    {
+      "provider": "openai",
+      "model": "chatgpt-image-latest",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/chatgpt-image-latest/an-artist.request.json",
+      "images": [
+        "openai/chatgpt-image-latest/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:51:54.829Z",
+      "response": "openai/chatgpt-image-latest/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/chatgpt-image-latest/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 16451
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "gemini/gemini-3.1-flash-image/an-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:52:09.851Z",
+      "response": "gemini/gemini-3.1-flash-image/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/an-artist.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 11590
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "gemini/gemini-3.1-flash-image/a-performer.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-image/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:52:11.281Z",
+      "response": "gemini/gemini-3.1-flash-image/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-image/a-performer.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 10607
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "gemini/gemini-3-pro-image/a-performer.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:52:21.890Z",
+      "response": "gemini/gemini-3-pro-image/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/a-performer.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 19880
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "gemini/gemini-3.1-flash-lite-image/an-artist.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/an-artist.jpg"
+      ],
+      "started_at": "2026-09-09T14:52:41.771Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/an-artist.jpg",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 3773
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite-image",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "gemini/gemini-3.1-flash-lite-image/a-performer.request.json",
+      "images": [
+        "gemini/gemini-3.1-flash-lite-image/a-performer.jpg"
+      ],
+      "started_at": "2026-09-09T14:52:45.545Z",
+      "response": "gemini/gemini-3.1-flash-lite-image/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3.1-flash-lite-image/a-performer.jpg",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 3471
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/gpt-image-2/a-performer.request.json",
+      "images": [
+        "openai/gpt-image-2/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:51:58.629Z",
+      "response": "openai/gpt-image-2/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 51542
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3-pro-image",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "gemini/gemini-3-pro-image/an-artist.request.json",
+      "images": [
+        "gemini/gemini-3-pro-image/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:52:21.442Z",
+      "response": "gemini/gemini-3-pro-image/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "gemini/gemini-3-pro-image/an-artist.png",
+          "width": 1408,
+          "height": 768
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 35929
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openrouter/black-forest-labs/flux.2-pro/an-artist.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:52:49.017Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/an-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 8688
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/gpt-image-2/an-artist.request.json",
+      "images": [
+        "openai/gpt-image-2/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:51:58.563Z",
+      "response": "openai/gpt-image-2/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 60013
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openai/gpt-image-2-2026-04-21/a-performer.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:52:09.100Z",
+      "response": "openai/gpt-image-2-2026-04-21/a-performer.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 53040
+    },
+    {
+      "provider": "openrouter",
+      "model": "black-forest-labs/flux.2-pro",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openrouter/black-forest-labs/flux.2-pro/a-performer.request.json",
+      "images": [
+        "openrouter/black-forest-labs/flux.2-pro/a-performer.png"
+      ],
+      "started_at": "2026-09-09T14:52:50.172Z",
+      "http_status": 200,
+      "response": "openrouter/black-forest-labs/flux.2-pro/a-performer.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/black-forest-labs/flux.2-pro/a-performer.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.03,
+      "ok": true,
+      "elapsed_ms": 13721
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2-2026-04-21",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openai/gpt-image-2-2026-04-21/an-artist.request.json",
+      "images": [
+        "openai/gpt-image-2-2026-04-21/an-artist.png"
+      ],
+      "started_at": "2026-09-09T14:52:05.097Z",
+      "response": "openai/gpt-image-2-2026-04-21/an-artist.response.json",
+      "http_status": 200,
+      "image_dimensions": [
+        {
+          "file": "openai/gpt-image-2-2026-04-21/an-artist.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "ok": true,
+      "elapsed_ms": 59259
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/an-artist.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/an-artist.jpg"
+      ],
+      "started_at": "2026-09-09T14:52:57.372Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/an-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/an-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 27561
+    },
+    {
+      "provider": "openrouter",
+      "model": "bytedance-seed/seedream-5-0-pro",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openrouter/bytedance-seed/seedream-5-0-pro/a-performer.request.json",
+      "images": [
+        "openrouter/bytedance-seed/seedream-5-0-pro/a-performer.jpg"
+      ],
+      "started_at": "2026-09-09T14:52:57.706Z",
+      "http_status": 200,
+      "response": "openrouter/bytedance-seed/seedream-5-0-pro/a-performer.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/bytedance-seed/seedream-5-0-pro/a-performer.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.045,
+      "ok": true,
+      "elapsed_ms": 29827
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "an-artist",
+      "prompt": "an artist",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/an-artist.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/an-artist.jpg"
+      ],
+      "started_at": "2026-09-09T14:52:58.577Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/an-artist.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/an-artist.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 49329
+    },
+    {
+      "provider": "openrouter",
+      "model": "x-ai/grok-imagine-image-2.0",
+      "slug": "a-performer",
+      "prompt": "a performer",
+      "request": "openrouter/x-ai/grok-imagine-image-2.0/a-performer.request.json",
+      "images": [
+        "openrouter/x-ai/grok-imagine-image-2.0/a-performer.jpg"
+      ],
+      "started_at": "2026-09-09T14:53:02.141Z",
+      "http_status": 200,
+      "response": "openrouter/x-ai/grok-imagine-image-2.0/a-performer.response.json",
+      "image_dimensions": [
+        {
+          "file": "openrouter/x-ai/grok-imagine-image-2.0/a-performer.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "cost_usd": 0.06,
+      "ok": true,
+      "elapsed_ms": 61849
+    }
+  ],
+  "initial_finished_at": "2026-09-09T12:29:53.008Z",
+  "addition_started_at": "2026-09-09T14:51:42.153Z",
+  "previous_finished_at": "2026-09-09T12:34:05.865Z",
+  "finished_at": "2026-09-09T14:54:03.991Z"
+}

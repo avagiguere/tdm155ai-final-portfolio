@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/images",
+  "body": {
+    "model": "x-ai/grok-imagine-image-2.0",
+    "prompt": "main character of a story",
+    "n": 1,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "quality": "medium"
+  }
+}

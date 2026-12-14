@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/images",
+  "body": {
+    "model": "black-forest-labs/flux.2-pro",
+    "prompt": "an artist",
+    "n": 1,
+    "aspect_ratio": "1:1",
+    "output_format": "png"
+  }
+}
