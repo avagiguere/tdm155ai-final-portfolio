@@ -1,0 +1,520 @@
+[
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 1",
+  "start": 24.9,
+  "end": 28.4,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 2",
+  "start": 28.4,
+  "end": 31.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 3",
+  "start": 33.4,
+  "end": 36.3,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 4",
+  "start": 36.4,
+  "end": 38.9,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 5",
+  "start": 40.8,
+  "end": 44.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 1 · line 6",
+  "start": 44.8,
+  "end": 48.3,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 1 · line 1",
+  "start": 48.6,
+  "end": 51.4,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 1 · line 2",
+  "start": 51.5,
+  "end": 53.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 1 · line 3",
+  "start": 55,
+  "end": 57.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 1 · line 4",
+  "start": 58.4,
+  "end": 61.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 1 · line 5",
+  "start": 63.4,
+  "end": 66.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 1",
+  "start": 71,
+  "end": 74.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 2",
+  "start": 75,
+  "end": 78.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 3",
+  "start": 79.4,
+  "end": 82.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 4",
+  "start": 83,
+  "end": 85.7,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 5",
+  "start": 85.8,
+  "end": 88.8,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 6",
+  "start": 89,
+  "end": 92.2,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 1 · line 7",
+  "start": 92.6,
+  "end": 97.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 2 · line 1",
+  "start": 128.6,
+  "end": 132.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 2 · line 2",
+  "start": 132.8,
+  "end": 136.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 2 · line 3",
+  "start": 136.8,
+  "end": 140.6,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 2 · line 4",
+  "start": 140.8,
+  "end": 144.4,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · verse 2 · line 5",
+  "start": 144.6,
+  "end": 148.4,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · pre-chorus 2 · line 5",
+  "start": 151.5,
+  "end": 154.7,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 1",
+  "start": 159.1,
+  "end": 162.7,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 2",
+  "start": 163.1,
+  "end": 166.7,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 3",
+  "start": 167.5,
+  "end": 170.7,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 4",
+  "start": 171.1,
+  "end": 173.8,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 5",
+  "start": 173.9,
+  "end": 176.9,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 6",
+  "start": 177.1,
+  "end": 180.3,
+  "text": ""
+ },
+ {
+  "song": "O",
+  "label": "She's Electric · chorus 2 · line 7",
+  "start": 180.7,
+  "end": 185.7,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 1",
+  "start": 25.3,
+  "end": 27.9,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 2",
+  "start": 28.8,
+  "end": 31.1,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 3",
+  "start": 31.5,
+  "end": 34.8,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 4",
+  "start": 36.6,
+  "end": 39.6,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 5",
+  "start": 40.4,
+  "end": 43.2,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 6",
+  "start": 44,
+  "end": 46.6,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 7",
+  "start": 47.3,
+  "end": 49.6,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 8",
+  "start": 50,
+  "end": 52.9,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 9",
+  "start": 53,
+  "end": 55.9,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 10",
+  "start": 56.4,
+  "end": 58.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 11",
+  "start": 58.5,
+  "end": 60.7,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · verse 1 · line 12",
+  "start": 61,
+  "end": 63.7,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 1",
+  "start": 63.9,
+  "end": 67,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 2",
+  "start": 67,
+  "end": 70,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 3",
+  "start": 70,
+  "end": 76.2,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 4",
+  "start": 76.5,
+  "end": 79.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 5",
+  "start": 79.5,
+  "end": 82.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 6",
+  "start": 82.5,
+  "end": 85.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · chorus 1 · line 7",
+  "start": 85.5,
+  "end": 88.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 1",
+  "start": 169.54,
+  "end": 172.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 2",
+  "start": 172.54,
+  "end": 175.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 3",
+  "start": 175.54,
+  "end": 178.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 4",
+  "start": 178.54,
+  "end": 181.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 5",
+  "start": 181.54,
+  "end": 184.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · after chorus 2 · bar 6",
+  "start": 184.54,
+  "end": 187.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · bridge · bar 1",
+  "start": 187.54,
+  "end": 190.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · bridge · bar 2",
+  "start": 190.54,
+  "end": 193.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · bridge · bar 3",
+  "start": 193.54,
+  "end": 196.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 1",
+  "start": 195.9,
+  "end": 199,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 2",
+  "start": 199,
+  "end": 202,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 3",
+  "start": 202,
+  "end": 208.2,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 4",
+  "start": 208.5,
+  "end": 211.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 5",
+  "start": 211.5,
+  "end": 214.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 6",
+  "start": 214.5,
+  "end": 217.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · final chorus · line 7",
+  "start": 217.5,
+  "end": 220.5,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 1",
+  "start": 220.54,
+  "end": 223.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 2",
+  "start": 223.54,
+  "end": 226.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 3",
+  "start": 226.54,
+  "end": 229.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 4",
+  "start": 229.54,
+  "end": 232.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 5",
+  "start": 232.54,
+  "end": 235.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 6",
+  "start": 235.54,
+  "end": 238.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 7",
+  "start": 238.54,
+  "end": 241.4,
+  "text": ""
+ },
+ {
+  "song": "M",
+  "label": "Live Like You Were Dying · ending · bar 8",
+  "start": 241.54,
+  "end": 244.4,
+  "text": ""
+ }
+]

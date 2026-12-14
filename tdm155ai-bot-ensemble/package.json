@@ -1,0 +1,21 @@
+{
+  "name": "tdm155ai-bot-ensemble",
+  "version": "0.1.0",
+  "description": "A Slack Bolt (JS) app for the TDM 155AI workspace — image-to-markdown and audio transcription bots, with Airtable as the backend.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "NODE_ENV=development node --watch app.js",
+    "transcribe": "node scripts/transcribe-local.js"
+  },
+  "engines": {
+    "node": "24"
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.4.0",
+    "dotenv": "^16.4.5",
+    "undici": "^8.10.0"
+  },
+  "packageManager": "pnpm@10.12.1"
+}

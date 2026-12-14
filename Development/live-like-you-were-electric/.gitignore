@@ -1,0 +1,8 @@
+# Big media stays out of git: 1080p masters, shoot recordings, songs, photos
+*.mov
+*.MOV
+*.wav
+*.f32
+*.mkv
+node_modules/
+.DS_Store

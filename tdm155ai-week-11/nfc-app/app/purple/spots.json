@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1",
+    "name": "The fridge",
+    "riddles": [
+      "I hum all night and never sleep, and keep the cold things that you keep.",
+      "Open my door and a light comes on, but close it fast or the chill is gone."
+    ]
+  },
+  {
+    "id": "2",
+    "name": "The bookshelf",
+    "riddles": [
+      "I have many spines but not one bone, and many stories though I'm never shown.",
+      "Rows of leaves but I'm not a tree. Pull one out and read with me."
+    ]
+  },
+  {
+    "id": "3",
+    "name": "The front door",
+    "riddles": [
+      "Everyone passes me coming and going. I have a knob but nothing worth knowing.",
+      "Knock on me and I won't reply, but I'm the first thing a guest walks by."
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Under a couch cushion",
+    "riddles": [
+      "Coins and crumbs and the remote all go missing here. Sit down and look beneath.",
+      "I'm soft on top and dark below. Lift me up to find what you need to know."
+    ]
+  }
+]

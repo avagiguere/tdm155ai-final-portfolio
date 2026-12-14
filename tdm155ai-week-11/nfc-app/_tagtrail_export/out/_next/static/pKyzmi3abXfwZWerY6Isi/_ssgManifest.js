@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fpurple\u002Fs\u002F[spot]","\u002Fpurple\u002Fteam\u002F[team]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
